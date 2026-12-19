@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T19:24:53.265Z",
+  "title": "Design System: Juan's TOEIC Coach",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Specimen Paper",
+        "tonalRamp": [
+          "oklch(15% 0.003 100)",
+          "oklch(25% 0.003 100)",
+          "oklch(35% 0.008 100)",
+          "oklch(45% 0.008 100)",
+          "oklch(55% 0.008 100)",
+          "oklch(70% 0.008 100)",
+          "oklch(85% 0.008 100)",
+          "oklch(95% 0.003 100)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(25% 0.000 0)",
+          "oklch(35% 0.000 0)",
+          "oklch(45% 0.000 0)",
+          "oklch(55% 0.000 0)",
+          "oklch(70% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Proof Grey",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(25% 0.002 100)",
+          "oklch(35% 0.006 100)",
+          "oklch(45% 0.006 100)",
+          "oklch(55% 0.006 100)",
+          "oklch(70% 0.006 100)",
+          "oklch(85% 0.006 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "foundry-blue": {
+        "role": "primary",
+        "displayName": "Foundry Blue",
+        "tonalRamp": [
+          "oklch(15% 0.068 265)",
+          "oklch(25% 0.068 265)",
+          "oklch(35% 0.170 265)",
+          "oklch(45% 0.170 265)",
+          "oklch(55% 0.170 265)",
+          "oklch(70% 0.170 265)",
+          "oklch(85% 0.170 265)",
+          "oklch(95% 0.068 265)"
+        ]
+      },
+      "foundry-blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Foundry Blue",
+        "tonalRamp": [
+          "oklch(15% 0.060 265)",
+          "oklch(25% 0.060 265)",
+          "oklch(35% 0.150 265)",
+          "oklch(45% 0.150 265)",
+          "oklch(55% 0.150 265)",
+          "oklch(70% 0.150 265)",
+          "oklch(85% 0.150 265)",
+          "oklch(95% 0.060 265)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Tester Surface",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(25% 0.002 100)",
+          "oklch(35% 0.006 100)",
+          "oklch(45% 0.006 100)",
+          "oklch(55% 0.006 100)",
+          "oklch(70% 0.006 100)",
+          "oklch(85% 0.006 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(25% 0.002 100)",
+          "oklch(35% 0.004 100)",
+          "oklch(45% 0.004 100)",
+          "oklch(55% 0.004 100)",
+          "oklch(70% 0.004 100)",
+          "oklch(85% 0.004 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Steel",
+        "tonalRamp": [
+          "oklch(15% 0.008 255)",
+          "oklch(25% 0.008 255)",
+          "oklch(35% 0.020 255)",
+          "oklch(45% 0.020 255)",
+          "oklch(55% 0.020 255)",
+          "oklch(70% 0.020 255)",
+          "oklch(85% 0.020 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      },
+      "struck-red": {
+        "role": "tertiary",
+        "displayName": "Struck Red",
+        "tonalRamp": [
+          "oklch(15% 0.072 29)",
+          "oklch(25% 0.072 29)",
+          "oklch(35% 0.180 29)",
+          "oklch(45% 0.180 29)",
+          "oklch(55% 0.180 29)",
+          "oklch(70% 0.180 29)",
+          "oklch(85% 0.180 29)",
+          "oklch(95% 0.072 29)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Specimen Word",
+        "purpose": "Hero word and view titles; wght from mastery, wdth from length, size fit to column."
+      },
+      "headline": {
+        "displayName": "Section Head",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Meaning Line",
+        "purpose": "Office-meaning line under the hero word; bold runs at wght 760."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running and supporting text, tabular numerals."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "App name in header/rail only."
+      },
+      "label": {
+        "displayName": "Mono Readout",
+        "purpose": "Codes, counts, state labels, desktop rail links; uppercase."
+      },
+      "readout-value": {
+        "displayName": "Readout Value",
+        "purpose": "Score numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "knob-ring",
+        "value": "0 0 0 1px #1E40AF",
+        "purpose": "Stroke ring around axis knobs; the system has no elevation shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Long damped ease for weight, axis fill and knob, nav bar scale."
+      },
+      {
+        "name": "weight-settle",
+        "value": "0.9s",
+        "purpose": "Registered --w property interpolates hero wght from 100 to mastery value; axis fill/knob match."
+      },
+      {
+        "name": "nav-bar",
+        "value": "0.35s",
+        "purpose": "Active nav bar scale-in."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Background/color hover transitions."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0s",
+        "purpose": "All transitions snap under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "640px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Bar",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single call to action: blue bar, label left, mono count and arrow right.",
+      "html": "<a class=\"ds-primary\" href=\"#\">Học ngay · 3 phút <span class=\"ds-mono\">8 thẻ</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-primary{display:flex;align-items:center;gap:12px;min-height:58px;max-width:360px;padding:0 18px 0 20px;background:#1E40AF;color:#FAFAF8;border-radius:2px;text-decoration:none;font-family:\"Roboto Flex\",system-ui,sans-serif;font-size:18px;font-variation-settings:\"wght\" 720,\"wdth\" 104;transition:background .2s}.ds-primary:hover{background:#17338C}.ds-primary:active{background:#0D0D0D}.ds-primary:focus-visible{outline:2px solid #1E40AF;outline-offset:3px}.ds-primary .ds-mono{margin-left:auto;color:#C9D3F2;font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}.ds-primary svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Glyph Cells",
+      "kind": "custom",
+      "refersTo": "glyph-cell",
+      "description": "Ruled grid of today's words, each set at its mastery weight.",
+      "html": "<ul class=\"ds-cells\"><li><a href=\"#\"><span class=\"ds-w\" style=\"--w:200\">meet</span><span class=\"ds-mono\">Hộp 0</span></a></li><li><a href=\"#\"><span class=\"ds-w\" style=\"--w:480\">decline</span><span class=\"ds-mono\">Hộp 2</span></a></li><li class=\"ds-done\"><a href=\"#\"><span class=\"ds-w\" style=\"--w:620\">invoice</span><span class=\"ds-mono\">Xong</span></a></li></ul>",
+      "css": ".ds-cells{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #0D0D0D;border-left:1px solid #0D0D0D;background:#FAFAF8}.ds-cells li{border-right:1px solid #0D0D0D;border-bottom:1px solid #0D0D0D}.ds-cells a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:92px;padding:12px 10px 10px;color:#0D0D0D;text-decoration:none;transition:background .2s}.ds-cells a:hover{background:#F0F0EE}.ds-cells a:focus-visible{outline:2px solid #1E40AF;outline-offset:3px}.ds-w{font-family:\"Roboto Flex\",system-ui,sans-serif;font-size:23px;line-height:1;letter-spacing:-.02em;font-variation-settings:\"wght\" var(--w),\"opsz\" 24}.ds-mono{font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#4A4A47}.ds-done .ds-w{color:#4A4A47;text-decoration:line-through;text-decoration-color:#1E40AF;text-decoration-thickness:2px}"
+    },
+    {
+      "name": "Mastery Axis",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Read-only slider under the hero word; knob at (wght − 150) / 750 between Mảnh 150 and 900 Thuộc.",
+      "html": "<div class=\"ds-axis\"><span class=\"ds-mono\">Mảnh 150</span><div class=\"ds-track\" style=\"--p:.067\"><span class=\"ds-fill\"></span><span class=\"ds-knob\"></span></div><span class=\"ds-mono\">900 Thuộc</span></div>",
+      "css": ".ds-axis{display:flex;align-items:center;gap:12px;color:#4A4A47}.ds-track{position:relative;flex:1;height:2px;background:#D8D8D6}.ds-fill{position:absolute;inset:0 auto 0 0;width:calc(var(--p)*100%);background:#1E40AF;transition:width .9s cubic-bezier(.16,1,.3,1)}.ds-knob{position:absolute;top:50%;left:calc(var(--p)*100%);width:16px;height:16px;border-radius:50%;background:#1E40AF;border:3px solid #FAFAF8;box-shadow:0 0 0 1px #1E40AF;transform:translate(-50%,-50%);box-sizing:border-box}.ds-mono{font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Score Readout",
+      "kind": "custom",
+      "refersTo": "readout-value",
+      "description": "Score row: label, mono value, axis with baseline tick, delta note.",
+      "html": "<div class=\"ds-score\"><span class=\"ds-label\">Từ vựng</span><span class=\"ds-value\">5.4</span><div class=\"ds-track\"><span class=\"ds-fill\"></span><span class=\"ds-tick\"></span></div><span class=\"ds-note\">Gốc 5.0 · <span class=\"ds-up\">+0.4</span> so với lúc đầu</span></div>",
+      "css": ".ds-score{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:10px;padding:14px 0 16px;border-top:1px solid #0D0D0D;max-width:320px;font-family:\"Roboto Flex\",system-ui,sans-serif;color:#0D0D0D}.ds-label{font-size:16px;font-variation-settings:\"wght\" 560}.ds-value{font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:26px;font-weight:600;letter-spacing:-.02em}.ds-track{grid-column:1/-1;position:relative;height:2px;background:#D8D8D6}.ds-fill{position:absolute;inset:0 auto 0 0;width:54%;background:#1E40AF}.ds-tick{position:absolute;top:-5px;left:50%;width:1px;height:12px;background:#0D0D0D}.ds-note{grid-column:1/-1;color:#4A4A47;font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}.ds-up{color:#1E40AF}"
+    },
+    {
+      "name": "Pending Card",
+      "kind": "card",
+      "refersTo": "pending-card",
+      "description": "Ruled box for translations awaiting laptop grading.",
+      "html": "<a class=\"ds-pending\" href=\"#\"><strong>3 bài dịch chờ chấm</strong><p>Mở app trên laptop có Ollama là chấm được hết.</p></a>",
+      "css": ".ds-pending{display:grid;gap:6px;max-width:320px;padding:16px;border:1px solid #0D0D0D;color:#0D0D0D;text-decoration:none;font-family:\"Roboto Flex\",system-ui,sans-serif}.ds-pending:focus-visible{outline:2px solid #1E40AF;outline-offset:3px}.ds-pending strong{font-size:18px;font-weight:normal;font-variation-settings:\"wght\" 740}.ds-pending p{margin:0;font-size:15px;color:#4A4A47}"
+    },
+    {
+      "name": "Bottom Nav",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Phone 5-tab bar; active tab gets a blue top bar and blue icon.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\"><path d=\"M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z\"/></svg><span>Học nhanh</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M2.5 5.5h6a3.5 3.5 0 0 1 3.5 3.5v11a2.5 2.5 0 0 0-2.5-2.5h-7z\"/><path d=\"M21.5 5.5h-6A3.5 3.5 0 0 0 12 9v11a2.5 2.5 0 0 1 2.5-2.5h7z\"/></svg><span>Reading</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 20.5h18M6.5 16.5v-4M11.5 16.5v-9M16.5 16.5v-6M21 3.5l-4.5 3.5-5-2.5-5 3\"/></svg><span>Tiến độ</span></a></nav>",
+      "css": ".ds-nav{display:grid;grid-template-columns:repeat(3,1fr);max-width:390px;background:#FAFAF8;border-top:1px solid #0D0D0D;font-family:\"Roboto Flex\",system-ui,sans-serif}.ds-nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;color:#4A4A47;text-decoration:none;font-size:11.5px;font-variation-settings:\"wght\" 480,\"wdth\" 92;transition:color .2s}.ds-nav a::before{content:\"\";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:#1E40AF;transform:scaleX(0);transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover{color:#0D0D0D}.ds-nav a:focus-visible{outline:2px solid #1E40AF;outline-offset:-4px}.ds-nav a[aria-current=page]{color:#0D0D0D;font-variation-settings:\"wght\" 820,\"wdth\" 92}.ds-nav a[aria-current=page]::before{transform:scaleX(1)}.ds-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ds-nav a[aria-current=page] svg{color:#1E40AF;stroke-width:2.2}"
+    },
+    {
+      "name": "Demo Tag",
+      "kind": "chip",
+      "refersTo": "demo-tag",
+      "description": "Static mono label in the header when demo data is loaded.",
+      "html": "<span class=\"ds-demo\">Dữ liệu mẫu</span>",
+      "css": ".ds-demo{display:inline-block;background:#0D0D0D;color:#FAFAF8;padding:2px 6px;font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Type Specimen",
+    "overview": "The app is a foundry specimen sheet for one learner's vocabulary. Every word is set in Roboto Flex, and its weight axis carries its mastery: a new word is a 150 hairline, a word in Leitner box 5 is 900 black. The hero word is set huge, the day's words sit in a ruled glyph-cell grid, and scores read like axis sliders on a type tester. Mastery is shown by the type itself, not by badges or streak flames.\n\nThe material is paper and ink: flat warm-white paper, near-black 1px rules, a single foundry blue for action and progress, and JetBrains Mono uppercase for every code, count and readout. Density is calm on the phone (one word, one action, one grid) and spreads on the laptop into a left mono rail, a centre stage with a vertical axis, and a right readout panel over faint 12-column hairlines.\n\nMotion has one job: when a view settles, the hero word's `wght` interpolates from 100 to its mastery value and the axis knob travels with it, over 0.9s on a long damped ease. Reduced motion snaps.",
+    "keyCharacteristics": [
+      "Variable-font axes as data: `wght` from mastery, `wdth` from word length, `opsz` from size.",
+      "Paper, ink and one blue; red only for a struck wrong meaning.",
+      "1px ink rules and ≤2px corners; no shadows.",
+      "Mono uppercase readouts for every number, code and state label.",
+      "Glyph-cell grids instead of card lists."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Foundry Blue is the only accent; anything interactive or progressing is blue, nothing decorative is.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Strike Rule",
+        "body": "Red appears only as a struck-through wrong meaning. It is never a warning color, badge or button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Is Data Rule",
+        "body": "Display weight is never chosen for style: it comes from the mastery map (new 150; box 0–5 → 200, 340, 480, 620, 760, 900). Width condenses long words before size shrinks (`wdth = clamp(25, 155 − 11 × length, 125)`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Readout Rule",
+        "body": "Every number, code, count and state label is mono uppercase. Readouts sit beside or below what they annotate, never as an eyebrow above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Diacritic Rule",
+        "body": "Phone tab labels stay in Roboto Flex (11.5px, wght 480, wdth 92) rather than mono caps so Vietnamese diacritics stay legible in sun.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled-Not-Lifted Rule",
+        "body": "Separate things with a 1px rule, never with a shadow or a floating card.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Knockout Rule",
+        "body": "Text never sits on a column hairline. Text blocks over `<main>` carry a paper fill so the hairlines stop at them: the readout and meaning line shrink to their text (`width: fit-content`), section-head children, score rows, the pending card and the coming-soon copy and list are all paper-backed.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do drive display `wght` from the mastery map (150, then 200–900 by box) and `wdth` from word length; never pick a weight by taste.",
+      "Do use 1px ink rules for structure and Hairline for soft division.",
+      "Do set every number, code and state in JetBrains Mono uppercase at 10.5–12.5px.",
+      "Do keep corners at 0–2px and grids ruled with shared borders.",
+      "Do give any text block placed over the column hairlines a paper fill, sized to its text where it is a single line.",
+      "Do animate weight changes with `cubic-bezier(.16, 1, .3, 1)` over 0.9s and snap under reduced motion."
+    ],
+    "donts": [
+      "Don't add shadows, floating cards or rounded pill buttons.",
+      "Don't use a second accent; red is only for a struck wrong meaning.",
+      "Don't add mascot gamification: streak flames, gems, chunky green buttons.",
+      "Don't fall back to a grey SaaS card list for words; use glyph cells.",
+      "Don't put a mono label above a heading as an eyebrow."
+    ]
+  }
+}

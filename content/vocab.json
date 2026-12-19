@@ -1,0 +1,11 @@
+[
+  { "id": "v-meet", "word": "meet", "pos": "verb", "office_vi": "đáp ứng, kịp (hạn, yêu cầu)", "common_vi": "gặp", "example": "We met the production deadline.", "example_vi": "Chúng tôi đã kịp hạn sản xuất.", "tags": ["polysemy"] },
+  { "id": "v-board", "word": "board", "pos": "noun", "office_vi": "hội đồng quản trị", "common_vi": "cái bảng", "example": "The board is considering a merger.", "example_vi": "Hội đồng quản trị đang cân nhắc một vụ sáp nhập.", "tags": ["polysemy"] },
+  { "id": "v-decline", "word": "decline", "pos": "noun", "office_vi": "sự sụt giảm", "common_vi": "từ chối", "example": "Shareholders worry about the decline in profits.", "example_vi": "Cổ đông lo ngại về việc lợi nhuận sụt giảm.", "tags": ["polysemy"] },
+  { "id": "v-recall", "word": "recall", "pos": "verb", "office_vi": "thu hồi (sản phẩm)", "common_vi": "gọi lại, nhớ lại", "example": "The company had to recall thousands of units.", "example_vi": "Công ty đã phải thu hồi hàng nghìn sản phẩm.", "tags": ["polysemy"] },
+  { "id": "v-invoice", "word": "invoice", "pos": "noun", "office_vi": "hóa đơn", "common_vi": "", "example": "Could you send me a copy of the invoice?", "example_vi": "Anh/chị gửi giúp tôi bản sao hóa đơn được không?", "tags": ["vocab"] },
+  { "id": "v-headquarters", "word": "headquarters", "pos": "noun", "office_vi": "trụ sở chính", "common_vi": "", "example": "They moved the headquarters to Da Nang.", "example_vi": "Họ đã chuyển trụ sở chính ra Đà Nẵng.", "tags": ["vocab"] },
+  { "id": "v-flaw", "word": "flaw", "pos": "noun", "office_vi": "lỗi, khiếm khuyết", "common_vi": "", "example": "Engineers found a design flaw.", "example_vi": "Kỹ sư phát hiện một lỗi thiết kế.", "tags": ["vocab"] },
+  { "id": "v-merger", "word": "merger", "pos": "noun", "office_vi": "vụ sáp nhập", "common_vi": "", "example": "The merger will be announced this quarter.", "example_vi": "Vụ sáp nhập sẽ được công bố trong quý này.", "tags": ["vocab"] },
+  { "id": "v-firm", "word": "firm", "pos": "noun", "office_vi": "công ty", "common_vi": "chắc chắn", "example": "The firm introduced a new return policy.", "example_vi": "Công ty đã ban hành chính sách đổi trả mới.", "tags": ["polysemy"] }
+]

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAF8">
+<meta name="description" content="Học TOEIC từ chính lỗi của bạn.">
+<title>Juan's TOEIC Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="config.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-quick" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="13" height="13" rx="1"/><path d="M7.5 7.5v-4h13v13h-4"/></symbol>
+    <symbol id="i-reading" viewBox="0 0 24 24"><path d="M2.5 5.5h6a3.5 3.5 0 0 1 3.5 3.5v11a2.5 2.5 0 0 0-2.5-2.5h-7z"/><path d="M21.5 5.5h-6A3.5 3.5 0 0 0 12 9v11a2.5 2.5 0 0 1 2.5-2.5h7z"/></symbol>
+    <symbol id="i-listening" viewBox="0 0 24 24"><path d="M3.5 15v-3a8.5 8.5 0 0 1 17 0v3"/><rect x="3.5" y="14.5" width="4" height="6" rx="1"/><rect x="16.5" y="14.5" width="4" height="6" rx="1"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><path d="M3 20.5h18M6.5 16.5v-4M11.5 16.5v-9M16.5 16.5v-6M21 3.5l-4.5 3.5-5-2.5-5 3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#/quick">Juan's TOEIC Coach</a>
+    <span class="mono countdown" id="countdown"></span>
+  </header>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="#/quick" data-route="quick"><svg><use href="#i-quick"/></svg><span>Học nhanh</span></a>
+    <a href="#/review" data-route="review"><svg><use href="#i-review"/></svg><span>Ôn thẻ</span></a>
+    <a href="#/reading" data-route="reading"><svg><use href="#i-reading"/></svg><span>Reading</span></a>
+    <a href="#/listening" data-route="listening"><svg><use href="#i-listening"/></svg><span>Listening</span></a>
+    <a href="#/progress" data-route="progress"><svg><use href="#i-progress"/></svg><span>Tiến độ</span></a>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<noscript>App cần bật JavaScript để chạy.</noscript>
+</body>
+</html>

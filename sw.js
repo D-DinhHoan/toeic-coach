@@ -1,0 +1,59 @@
+importScripts("config.js");
+
+const CACHE = `toeic-coach-${self.APP_CONFIG.CACHE_VERSION}`;
+const SHELL = [
+  "./",
+  "index.html",
+  "config.js",
+  "manifest.webmanifest",
+  "css/fonts.css",
+  "css/style.css",
+  "js/app.js",
+  "js/mastery.js",
+  "js/state.js",
+  "js/store.js",
+  "js/grader.js",
+  "js/views/quick.js",
+  "js/views/soon.js",
+  "content/vocab.json",
+  "assets/fonts/roboto-flex-latin.woff2",
+  "assets/fonts/roboto-flex-latin-ext.woff2",
+  "assets/fonts/roboto-flex-vietnamese.woff2",
+  "assets/fonts/jetbrains-mono-latin.woff2",
+  "assets/fonts/jetbrains-mono-latin-ext.woff2",
+  "assets/fonts/jetbrains-mono-vietnamese.woff2",
+  "assets/icons/icon-192.png",
+  "assets/icons/icon-512.png",
+  "assets/icons/icon-maskable-512.png"
+];
+const SDK = "https://www.gstatic.com/firebasejs/13.5.1";
+const SDK_FILES = ["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map((file) => `${SDK}/${file}`);
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...SHELL, ...SDK_FILES])).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("toeic-coach-") && key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET" || (new URL(request.url).origin !== location.origin && !request.url.startsWith(SDK))) return;
+  event.respondWith(
+    caches.open(CACHE).then(async (cache) => {
+      const cached = await cache.match(request, { ignoreSearch: request.mode === "navigate" });
+      const network = fetch(request)
+        .then((response) => {
+          if (response.ok) cache.put(request, response.clone());
+          return response;
+        })
+        .catch(() => cached || cache.match("index.html"));
+      return cached || network;
+    })
+  );
+});

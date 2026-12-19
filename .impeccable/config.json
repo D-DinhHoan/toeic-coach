@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-18T19:16:35.450Z",
+        "reason": "agent decision: the face is Roboto Flex, chosen for its 100-1000 wght plus wdth and opsz axes with a Vietnamese subset; the weight axis carries the mastery signature move, and the user picked the decision sketch built on it"
+      }
+    ]
+  }
+}

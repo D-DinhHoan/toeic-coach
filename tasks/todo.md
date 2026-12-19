@@ -1,0 +1,211 @@
+# TODO: TOEIC Coach V1
+
+Plan: [tasks/plan.md](plan.md) · Spec: [spec/SPEC.md](../spec/SPEC.md)
+
+Cách kiểm tra chung cho mọi task:
+- `node --test` xanh.
+- Mở `python -m http.server 8000`, kiểm tra bằng Chrome DevTools: console không lỗi, giao diện ở 390px.
+
+---
+
+## Phase 0: Chứng minh 3 tích hợp rủi ro
+
+### T1: Khung PWA chạy offline ✅ (2026-12-19)
+App mở được, có thanh điều hướng giữa các màn (tạm thời để trống), cài được lên màn hình chính, và mở lại được khi offline.
+- **Tiêu chí đạt:**
+  - [x] DevTools → Application: manifest hợp lệ (3 icon, standalone), service worker activated, cache 21 file.
+  - [x] Bật Offline rồi tải lại trang: app vẫn hiện, console không lỗi.
+  - [x] `config.js` có `OLLAMA_URL`, `MODEL`, `CACHE_VERSION`.
+  - [x] Thêm: giao diện thế giới "bản mẫu chữ" (impeccable), font tự host có tiếng Việt, icon Tc, màn Học nhanh, `?demo` để xem dữ liệu mẫu.
+- **Kiểm tra:** thủ công bằng DevTools; `node --test` (mastery 5/5).
+- **Phụ thuộc:** —
+- **File:** `index.html`, `manifest.webmanifest`, `sw.js`, `css/style.css`, `css/fonts.css`, `js/app.js`, `js/mastery.js`, `js/state.js`, `js/views/*.js`, `config.js`, `assets/`
+- **Cỡ:** M
+
+### T2: Firebase đăng nhập và đồng bộ, kể cả khi offline ✅ (2026-12-20; phần offline→sync kiểm ở T4 trên điện thoại)
+Đăng nhập Google, ghi và đọc dữ liệu trong `users/{uid}`, bật lưu offline, và đặt rules để chỉ chính bạn truy cập được.
+- **Tiêu chí đạt:**
+  - [x] Đăng nhập xong thấy tên tài khoản. Đăng nhập lỗi khi app đã cài lên màn hình chính thì tự chuyển cách đăng nhập khác.
+  - [ ] Ghi một document khi offline; bật mạng lại thì document có trên Firestore console.
+  - [x] `firestore.rules`: chỉ `request.auth.uid == uid` được đọc và ghi.
+  - [x] SDK Firebase được service worker cache, nên app vẫn mở được khi offline.
+  - [x] Thêm: `run.bat` để tự chạy app trên laptop; app vẫn chạy khi chưa có cấu hình Firebase.
+- **Kiểm tra:** thủ công bằng DevTools offline và Firestore console.
+- **Phụ thuộc:** T1, cùng với việc bạn tạo project Firebase.
+- **File:** `js/store.js`, `config.js`, `sw.js`, `firestore.rules`, `docs/setup.md`
+- **Cỡ:** M
+
+### T3: Chấm bài bằng Ollama từ trình duyệt ✅ (2026-12-20)
+Hàm `gradeTranslation()` gọi Ollama với JSON schema, kiểm tra kết quả trả về, thử lại 1 lần, và trả `pending` nếu lỗi.
+- **Tiêu chí đạt:**
+  - [x] `grader.test.js` cover các trường hợp: kết quả hợp lệ, sai schema rồi thử lại, fetch lỗi trả `pending` (mock fetch).
+  - [x] Từ trang `localhost:8000`, chấm câu 24 của bài placement ra 3 điểm và danh sách lỗi.
+  - [x] Đã đặt `OLLAMA_ORIGINS` và khởi động lại Ollama. (Warm-up 12s, chấm 26s; bắt đúng board/headquarters/chủ động-bị động.)
+- **Kiểm tra:** `node --test` và kiểm tra thủ công.
+- **Phụ thuộc:** T1
+- **File:** `js/grader.js`, `tests/grader.test.js`, `config.js`
+- **Cỡ:** S
+
+### T4: Deploy lên GitHub Pages, kiểm tra trên điện thoại ⏳ (đã lên Pages 2026-12-20, chờ thử trên điện thoại thật)
+- **Tiêu chí đạt:**
+  - [x] `git init`, có `.gitignore` và `README.md` bản tạm; push lên `D-DinhHoan/toeic-coach`; bật Pages. Trang Pages: SW active, cache 26 file, mở được khi offline (DevTools 390px), console sạch.
+  - [ ] Điện thoại mở link, cài lên màn hình chính, đăng nhập; bật chế độ máy bay rồi mở lại vẫn chạy.
+  - [x] Laptop (Chrome), tại `d-dinhhoan.github.io`: gọi được Ollama (CORS ok) (nếu không được thì ghi lại và chuyển sang dự phòng `localhost:8000`); `speechSynthesis.getVoices()` có giọng tiếng Anh.
+- **Kiểm tra:** thủ công trên điện thoại thật và Brave.
+- **Phụ thuộc:** T1–T3, cùng với việc bạn tạo repo.
+- **File:** `.gitignore`, `README.md`, `docs/setup.md`
+- **Cỡ:** S
+
+### Checkpoint A
+- [ ] Điện thoại offline ghi được dữ liệu → bật mạng thì đồng bộ → laptop thấy đúng dữ liệu → laptop chấm được một câu.
+- [ ] **Bạn xem kết quả trước khi đi tiếp.**
+
+---
+
+## Phase 1: Ôn từ vựng
+
+### T5: Lịch ôn Leitner và giới hạn từ mới
+- **Tiêu chí đạt:**
+  - [ ] `nextReview(box, correct, today)`: đúng thì lên hộp, sai thì về hộp 0, không vượt hộp cuối.
+  - [ ] `dueCards(cards, today)` và `newCardsToday(settings, dueCount, introducedToday)`: trả 0 khi đang tồn hơn 50 thẻ đến hạn.
+- **Kiểm tra:** `node --test`
+- **Phụ thuộc:** —
+- **File:** `js/srs.js`, `tests/srs.test.js`
+- **Cỡ:** S
+
+### T6: Content từ vựng và cấu trúc, kèm test kiểm tra content
+- **Tiêu chí đạt:**
+  - [ ] `vocab.json` có ≥ 200 thẻ, đủ khoảng 40 từ sai trong bài placement, và ≥ 40 thẻ có tag `polysemy`.
+  - [ ] `grammar.json` có ≥ 20 cấu trúc, phủ 4 nhóm điểm yếu.
+  - [ ] `content.js` kiểm tra content đúng dạng; `content.test.js` kiểm tra `id` không trùng và đủ số lượng tối thiểu.
+- **Kiểm tra:** `node --test`
+- **Phụ thuộc:** —
+- **File:** `content/vocab.json`, `content/grammar.json`, `js/content.js`, `tests/content.test.js`
+- **Cỡ:** M
+
+### T7: Màn ôn thẻ (giao diện điện thoại trước)
+Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công sở, nghĩa thường gặp và câu dịch. Có 2 nút "Nhớ" / "Quên". Thẻ từ mới và thẻ đến hạn trộn chung.
+- **Tiêu chí đạt:**
+  - [ ] Mỗi lần trả lời là ghi vào `cards/{id}` trên Firestore, kể cả khi offline.
+  - [ ] Nút bấm ≥ 44px, không cuộn ngang ở 390px.
+- **Kiểm tra:** thủ công. Ôn thẻ khi offline, rồi kiểm tra trên thiết bị khác.
+- **Phụ thuộc:** T2, T5, T6
+- **File:** `js/views/review.js`, `js/store.js`, `js/app.js`, `style.css`
+- **Cỡ:** M
+
+### Checkpoint B
+- [ ] Đạt Success Criteria 1–2 với thẻ thật.
+- [ ] `node --test` xanh.
+
+---
+
+## Phase 2: Reading
+
+### T8: Part 5 và màn trắc nghiệm dùng chung
+- **Tiêu chí đạt:**
+  - [ ] `part5.json` có ≥ 60 câu, gắn tags điểm yếu.
+  - [ ] Màn `reading.js` dùng chung cho mọi bài trắc nghiệm: chọn đáp án → hiện đúng/sai và giải thích tiếng Việt → lưu attempt.
+  - [ ] Mỗi bài khoảng 10 câu; dừng giữa chừng thì câu đã làm vẫn được lưu.
+- **Kiểm tra:** `node --test` và thủ công.
+- **Phụ thuộc:** T7
+- **File:** `content/part5.json`, `js/views/reading.js`, `js/store.js`, `tests/content.test.js`
+- **Cỡ:** M
+
+### T9: Part 6 và Part 7
+- **Tiêu chí đạt:**
+  - [ ] `part6.json` có ≥ 8 đoạn, mỗi đoạn 4 chỗ trống.
+  - [ ] `part7.json` có ≥ 12 bài (có cả bài đơn và bài kép).
+  - [ ] Màn `reading.js` hiện đoạn văn phía trên câu hỏi; đoạn văn cuộn được trên điện thoại.
+- **Kiểm tra:** `node --test` và thủ công.
+- **Phụ thuộc:** T8
+- **File:** `content/part6.json`, `content/part7.json`, `js/views/reading.js`, `tests/content.test.js`
+- **Cỡ:** M
+
+### T10: Dịch câu, lưu bài chờ chấm
+- **Tiêu chí đạt:**
+  - [ ] `translate.json` có ≥ 80 câu, từ B1 đến B2+, gắn tags.
+  - [ ] Nộp bài thì hiện bản dịch tham chiếu ngay, và lưu attempt với `status: "pending"`.
+  - [ ] Đang trên laptop và Ollama sẵn sàng thì chấm luôn.
+- **Kiểm tra:** `node --test` và thủ công trên điện thoại và laptop.
+- **Phụ thuộc:** T3, T7
+- **File:** `content/translate.json`, `js/views/translate.js`, `js/store.js`, `tests/content.test.js`
+- **Cỡ:** M
+
+### T11: Hàng chờ chấm
+- **Tiêu chí đạt:**
+  - [ ] Mở app trên laptop thì gửi warm-up cho model, rồi hiện banner "N bài chờ chấm".
+  - [ ] Bấm "Chấm hết" thì chấm lần lượt từng bài và cập nhật trạng thái.
+  - [ ] Bài chấm lỗi vẫn giữ `pending`, không bị mất.
+  - [ ] Xem lại được kết quả chấm của từng bài.
+- **Kiểm tra:** thủ công theo Success Criteria 4 (tắt rồi bật Ollama).
+- **Phụ thuộc:** T10
+- **File:** `js/grader.js`, `js/views/translate.js`, `js/app.js`
+- **Cỡ:** S
+
+### Checkpoint C
+- [ ] Đạt Success Criteria 4–5.
+- [ ] `node --test` xanh.
+
+---
+
+## Phase 3: Listening và Writing
+
+### T12: Listening Part 2/3/4
+- **Tiêu chí đạt:**
+  - [ ] `listening.json` có Part 2: 40, Part 3: 10, Part 4: 8. Mỗi bài có người nói, transcript và câu hỏi.
+  - [ ] Hội thoại Part 3 dùng 2–3 giọng khác nhau.
+  - [ ] Chọn giọng và tốc độ (0.8 / 1 / 1.2); lựa chọn được lưu vào `settings`.
+  - [ ] Transcript chỉ hiện sau khi trả lời.
+- **Kiểm tra:** `node --test` và thủ công trên Brave, Chrome và điện thoại offline.
+- **Phụ thuộc:** T8
+- **File:** `content/listening.json`, `js/views/listening.js`, `tests/content.test.js`, `style.css`
+- **Cỡ:** M
+
+### T13: Writing
+- **Tiêu chí đạt:**
+  - [ ] `writing.json` có 10 đề viết câu với từ cho sẵn, 4 đề email, 4 đề viết ý kiến.
+  - [ ] Có prompt chấm riêng cho Writing (vẫn ra 3 cột điểm và danh sách lỗi), dùng chung hàng chờ `pending`.
+  - [ ] Writing không xuất hiện trong màn "Học nhanh".
+- **Kiểm tra:** `node --test` và thủ công.
+- **Phụ thuộc:** T11
+- **File:** `content/writing.json`, `js/views/writing.js`, `js/grader.js`, `tests/grader.test.js`
+- **Cỡ:** M
+
+---
+
+## Phase 4: Học nhanh và tiến độ
+
+### T14: Màn "Học nhanh"
+Hàm thuần `pickNext(state)` quyết định bài tiếp theo theo thứ tự: thẻ đến hạn → từ mới → điểm yếu (tag sai nhiều nhất) → Part ít làm nhất, xen kẽ Reading và Listening.
+- **Tiêu chí đạt:**
+  - [ ] `quick.test.js` kiểm tra thứ tự ưu tiên ở trên.
+  - [ ] Màn mở trong ≤ 2 giây; 1 chạm là vào bài; mỗi bài khoảng 5 phút.
+- **Kiểm tra:** `node --test` và thủ công.
+- **Phụ thuộc:** T7, T9, T10, T12
+- **File:** `js/quick.js`, `js/views/quick.js`, `tests/quick.test.js`
+- **Cỡ:** M
+
+### T15: Dashboard và xuất báo cáo
+- **Tiêu chí đạt:**
+  - [ ] `report.js` tính từ dữ liệu attempts và cards: 3 cột điểm theo tuần, tỉ lệ đúng theo Part, top tag lỗi, số từ đã thuộc (hộp ≥ 3) so với mục tiêu 1.500, và tạo file Markdown báo cáo.
+  - [ ] Dashboard vẽ đường điểm bằng SVG, có baseline.
+  - [ ] Nút "Xuất báo cáo" tải về file `.md`.
+- **Kiểm tra:** `node --test` và thủ công.
+- **Phụ thuộc:** T14
+- **File:** `js/report.js`, `js/views/progress.js`, `tests/report.test.js`
+- **Cỡ:** M
+
+### T16: Baseline, README, kiểm tra cuối
+- **Tiêu chí đạt:**
+  - [ ] Lần đăng nhập đầu tiên thì ghi `baseline` 5 / 6.5 / 5.
+  - [ ] `README.md` (tiếng Anh, để làm portfolio GitHub) có mô tả, ảnh chụp màn hình, kiến trúc, cách chạy.
+  - [ ] Đã kiểm tra màn 390px cho mọi view; đã tăng `CACHE_VERSION`.
+- **Kiểm tra:** đi lần lượt 11 Success Criteria.
+- **Phụ thuộc:** T15
+- **File:** `js/store.js`, `README.md`, `sw.js`, `style.css`
+- **Cỡ:** S
+
+### Checkpoint cuối
+- [ ] Đạt đủ 11 Success Criteria.
+- [ ] `node --test` xanh.
+- [ ] Bạn dùng thử 2–3 ngày trước khi chốt V1.

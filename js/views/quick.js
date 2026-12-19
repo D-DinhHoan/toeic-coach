@@ -1,0 +1,129 @@
+import { weightForBox, progressForBox, widthForWord, todayWords } from "../mastery.js";
+
+const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
+
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+
+function heroLine(entry) {
+  const office = `Nghĩa công sở: <b>${escapeHtml(entry.office_vi)}</b>.`;
+  return entry.common_vi ? `${office} Không phải <s>${escapeHtml(entry.common_vi)}</s> nha.` : office;
+}
+
+function scoreRow([key, label], scores, baseline) {
+  const value = scores[key];
+  const delta = Math.round((value - baseline[key]) * 10) / 10;
+  const deltaText = delta > 0 ? `<span class="up">+${delta.toFixed(1)}</span> so với lúc đầu` : delta < 0 ? `${delta.toFixed(1)} so với lúc đầu` : "bằng lúc đầu";
+  return `
+    <div class="score">
+      <span class="label">${label}</span>
+      <span class="value">${value.toFixed(1)}</span>
+      <div class="track" style="--p:${value / 10}" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${value}">
+        <span class="fill"></span><span class="tick" style="--b:${baseline[key] / 10}"></span><span class="knob"></span>
+      </div>
+      <span class="note mono">Gốc ${baseline[key].toFixed(1)} · ${deltaText}</span>
+    </div>`;
+}
+
+function pendingBlock(count) {
+  if (!count) {
+    return `<div class="pending empty"><strong>Không có bài nào chờ chấm</strong><p>Bài dịch làm trên điện thoại sẽ nằm đây cho tới khi laptop chấm xong.</p></div>`;
+  }
+  return `<a class="pending" href="#/reading"><strong>${count} bài dịch chờ chấm</strong><p>Mở app trên laptop có Ollama là chấm được hết.</p></a>`;
+}
+
+function accountBlock(account) {
+  if (account.status === "local") {
+    return `<p class="mono account-line">Chưa nối Firebase · tiến độ chỉ lưu tạm trên máy này</p>`;
+  }
+  if (account.status === "loading") {
+    return `<p class="mono account-line">Đang kiểm tra đăng nhập…</p>`;
+  }
+  if (account.status === "signed-out") {
+    return `
+      <div class="account-card">
+        <strong>Đăng nhập để giữ tiến độ</strong>
+        <p>Học trên điện thoại hay laptop đều chung một tiến độ, kể cả lúc không có mạng.</p>
+        <button class="secondary" type="button" data-action="sign-in">Đăng nhập với Google<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        ${account.error ? `<p class="account-error" role="alert">${escapeHtml(account.error)}</p>` : ""}
+      </div>`;
+  }
+  const sync = account.online ? "Đã đồng bộ" : "Đang offline · có mạng sẽ tự đồng bộ";
+  return `
+    <p class="mono account-line"><span>${sync} · ${escapeHtml(account.name)} · ${account.days} ngày học</span>
+      <button class="link" type="button" data-action="sign-out">Đăng xuất</button></p>`;
+}
+
+export function renderQuick({ vocab, state, today, config, account }) {
+  const words = todayWords(vocab, state.cards, today, config.NEW_PER_DAY);
+  const remaining = words.filter((v) => !state.doneToday.includes(v.id));
+  const hero = remaining[0] || words[0] || vocab[0];
+  const heroBox = state.cards[hero.id]?.box ?? null;
+  const dueCount = words.filter((v) => state.cards[v.id]).length;
+  const newCount = words.length - dueCount;
+  const minutes = Math.max(2, Math.round(remaining.length * 0.4));
+  const boxText = heroBox == null ? "Từ mới" : `Hộp ${heroBox}/5`;
+
+  const cells = words.map((v) => {
+    const box = state.cards[v.id]?.box ?? null;
+    const done = state.doneToday.includes(v.id);
+    return `
+      <li class="${done ? "done" : ""}">
+        <a href="#/review/${v.id}" style="--w:${weightForBox(box)};--wd:${widthForWord(v.word)};--len:${v.word.length}">
+          <span class="w" lang="en">${escapeHtml(v.word)}</span>
+          <span class="mono">${done ? "Xong" : box == null ? "Mới" : `Hộp ${box}`}</span>
+        </a>
+      </li>`;
+  }).join("");
+  const padsFor = (cols) => (cols - (words.length % cols)) % cols;
+  const padCount = Math.max(padsFor(3), padsFor(4), padsFor(6));
+  const pads = Array.from({ length: padCount }, (_, i) =>
+    `<li class="pad ${[3, 4, 6].filter((c) => i < padsFor(c)).map((c) => `p${c}`).join(" ")}" aria-hidden="true"></li>`).join("");
+
+  return `
+    <div class="quick">
+      <section class="account" aria-label="Tài khoản">${accountBlock(account)}</section>
+      <section class="stage" aria-labelledby="hero-word">
+        <div class="stage-body">
+          <h1 id="hero-word" class="word" lang="en" data-weight="${weightForBox(heroBox)}" data-progress="${progressForBox(heroBox)}" style="--w:100;--len:${hero.word.length};--wd:${widthForWord(hero.word)}">${escapeHtml(hero.word)}</h1>
+          <div class="axis" aria-hidden="true">
+            <span class="mono">Mảnh 150</span>
+            <div class="track" style="--p:0"><span class="fill"></span><span class="knob"></span></div>
+            <span class="mono">900 Thuộc</span>
+          </div>
+        </div>
+        <p class="readout mono">${escapeHtml(hero.id)} · ${boxText} · wght ${weightForBox(heroBox)} · <b>${dueCount} đến hạn, ${newCount} mới</b></p>
+        <p class="meaning">${heroLine(hero)}</p>
+        <a class="primary" href="#/review">Học ngay · ${minutes} phút <span class="mono">${remaining.length} thẻ</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="words" aria-labelledby="words-title">
+        <div class="section-head"><h2 id="words-title">Từ hôm nay</h2><span class="mono">Nét càng đậm, càng thuộc</span></div>
+        <ul class="cells">${cells}${pads}</ul>
+      </section>
+      <section class="panel" aria-labelledby="scores-title">
+        <div class="section-head"><h2 id="scores-title">Điểm của bạn</h2><span class="mono">Thang 10</span></div>
+        ${SCORE_LABELS.map((pair) => scoreRow(pair, state.scores, config.BASELINE)).join("")}
+        ${pendingBlock(state.pending)}
+      </section>
+    </div>`;
+}
+
+export function fitCells(root) {
+  root.querySelectorAll(".cells .w").forEach((word) => {
+    word.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(word).fontSize);
+    while (word.scrollWidth > word.clientWidth && size > 12) {
+      size -= 1;
+      word.style.fontSize = `${size}px`;
+    }
+  });
+}
+
+export function settleQuick(root) {
+  const hero = root.querySelector("#hero-word");
+  if (!hero) return;
+  document.fonts.ready.then(() => fitCells(root));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    hero.style.setProperty("--w", hero.dataset.weight);
+    root.querySelector(".axis .track").style.setProperty("--p", hero.dataset.progress);
+  }));
+}

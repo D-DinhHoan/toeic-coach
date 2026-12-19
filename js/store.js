@@ -1,0 +1,55 @@
+export const SDK = "https://www.gstatic.com/firebasejs/13.5.1";
+
+let api = null;
+
+export async function initStore(firebaseConfig) {
+  if (!firebaseConfig) return false;
+  const [app, auth, fs] = await Promise.all([
+    import(`${SDK}/firebase-app.js`),
+    import(`${SDK}/firebase-auth.js`),
+    import(`${SDK}/firebase-firestore.js`)
+  ]);
+  const firebaseApp = app.initializeApp(firebaseConfig);
+  const db = fs.initializeFirestore(firebaseApp, {
+    localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() })
+  });
+  api = { auth: auth.getAuth(firebaseApp), lib: auth, db, fs };
+  return true;
+}
+
+export function onUser(callback) {
+  api.lib.onAuthStateChanged(api.auth, callback);
+}
+
+export async function signIn() {
+  const provider = new api.lib.GoogleAuthProvider();
+  try {
+    await api.lib.signInWithPopup(api.auth, provider);
+  } catch (error) {
+    if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
+      return api.lib.signInWithRedirect(api.auth, provider);
+    }
+    if (error.code !== "auth/popup-closed-by-user" && error.code !== "auth/cancelled-popup-request") throw error;
+  }
+}
+
+export function signOut() {
+  return api.lib.signOut(api.auth);
+}
+
+export function markDay(uid, day, device) {
+  const { doc, setDoc, serverTimestamp } = api.fs;
+  setDoc(doc(api.db, "users", uid, "days", day), { device, openedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+}
+
+export async function loadProgress(uid) {
+  const { collection, getDocs } = api.fs;
+  const [cards, days] = await Promise.all([
+    getDocs(collection(api.db, "users", uid, "cards")),
+    getDocs(collection(api.db, "users", uid, "days"))
+  ]);
+  return {
+    cards: Object.fromEntries(cards.docs.map((d) => [d.id, d.data()])),
+    days: days.size
+  };
+}
