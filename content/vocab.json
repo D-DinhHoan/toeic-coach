@@ -1,11 +1,2678 @@
 [
-  { "id": "v-meet", "word": "meet", "pos": "verb", "office_vi": "đáp ứng, kịp (hạn, yêu cầu)", "common_vi": "gặp", "example": "We met the production deadline.", "example_vi": "Chúng tôi đã kịp hạn sản xuất.", "tags": ["polysemy"] },
-  { "id": "v-board", "word": "board", "pos": "noun", "office_vi": "hội đồng quản trị", "common_vi": "cái bảng", "example": "The board is considering a merger.", "example_vi": "Hội đồng quản trị đang cân nhắc một vụ sáp nhập.", "tags": ["polysemy"] },
-  { "id": "v-decline", "word": "decline", "pos": "noun", "office_vi": "sự sụt giảm", "common_vi": "từ chối", "example": "Shareholders worry about the decline in profits.", "example_vi": "Cổ đông lo ngại về việc lợi nhuận sụt giảm.", "tags": ["polysemy"] },
-  { "id": "v-recall", "word": "recall", "pos": "verb", "office_vi": "thu hồi (sản phẩm)", "common_vi": "gọi lại, nhớ lại", "example": "The company had to recall thousands of units.", "example_vi": "Công ty đã phải thu hồi hàng nghìn sản phẩm.", "tags": ["polysemy"] },
-  { "id": "v-invoice", "word": "invoice", "pos": "noun", "office_vi": "hóa đơn", "common_vi": "", "example": "Could you send me a copy of the invoice?", "example_vi": "Anh/chị gửi giúp tôi bản sao hóa đơn được không?", "tags": ["vocab"] },
-  { "id": "v-headquarters", "word": "headquarters", "pos": "noun", "office_vi": "trụ sở chính", "common_vi": "", "example": "They moved the headquarters to Da Nang.", "example_vi": "Họ đã chuyển trụ sở chính ra Đà Nẵng.", "tags": ["vocab"] },
-  { "id": "v-flaw", "word": "flaw", "pos": "noun", "office_vi": "lỗi, khiếm khuyết", "common_vi": "", "example": "Engineers found a design flaw.", "example_vi": "Kỹ sư phát hiện một lỗi thiết kế.", "tags": ["vocab"] },
-  { "id": "v-merger", "word": "merger", "pos": "noun", "office_vi": "vụ sáp nhập", "common_vi": "", "example": "The merger will be announced this quarter.", "example_vi": "Vụ sáp nhập sẽ được công bố trong quý này.", "tags": ["vocab"] },
-  { "id": "v-firm", "word": "firm", "pos": "noun", "office_vi": "công ty", "common_vi": "chắc chắn", "example": "The firm introduced a new return policy.", "example_vi": "Công ty đã ban hành chính sách đổi trả mới.", "tags": ["polysemy"] }
+ {
+  "id": "v-meet",
+  "word": "meet",
+  "pos": "verb",
+  "office_vi": "đáp ứng, kịp (hạn, yêu cầu)",
+  "common_vi": "gặp",
+  "example": "We met the production deadline.",
+  "example_vi": "Chúng tôi đã kịp hạn sản xuất.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-board",
+  "word": "board",
+  "pos": "noun",
+  "office_vi": "hội đồng quản trị",
+  "common_vi": "cái bảng",
+  "example": "The board approved the new budget.",
+  "example_vi": "Hội đồng quản trị đã duyệt ngân sách mới.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-decline",
+  "word": "decline",
+  "pos": "noun",
+  "office_vi": "sự sụt giảm",
+  "common_vi": "từ chối",
+  "example": "Sales showed a sharp decline in March.",
+  "example_vi": "Doanh số sụt giảm mạnh vào tháng Ba.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-recall",
+  "word": "recall",
+  "pos": "verb",
+  "office_vi": "thu hồi (sản phẩm)",
+  "common_vi": "nhớ lại, gọi lại",
+  "example": "The company recalled 3,000 faulty heaters.",
+  "example_vi": "Công ty đã thu hồi 3.000 máy sưởi bị lỗi.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-firm",
+  "word": "firm",
+  "pos": "noun",
+  "office_vi": "công ty",
+  "common_vi": "chắc chắn",
+  "example": "She works for a law firm in District 1.",
+  "example_vi": "Cô ấy làm cho một công ty luật ở Quận 1.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-terms",
+  "word": "terms",
+  "pos": "noun",
+  "office_vi": "điều khoản",
+  "common_vi": "thuật ngữ",
+  "example": "Please read the terms of the contract carefully.",
+  "example_vi": "Vui lòng đọc kỹ các điều khoản của hợp đồng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-cover",
+  "word": "cover",
+  "pos": "verb",
+  "office_vi": "chi trả (chi phí); bao quát (chủ đề); làm thay ca",
+  "common_vi": "che, phủ",
+  "example": "The insurance covers all repair costs.",
+  "example_vi": "Bảo hiểm chi trả mọi chi phí sửa chữa.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-launch",
+  "word": "launch",
+  "pos": "verb",
+  "office_vi": "ra mắt (sản phẩm)",
+  "common_vi": "phóng (tên lửa)",
+  "example": "We will launch the new app in May.",
+  "example_vi": "Chúng tôi sẽ ra mắt ứng dụng mới vào tháng Năm.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-promote",
+  "word": "promote",
+  "pos": "verb",
+  "office_vi": "thăng chức; quảng bá",
+  "common_vi": "thúc đẩy",
+  "example": "Ms. Lee was promoted to sales director.",
+  "example_vi": "Chị Lee được thăng chức giám đốc kinh doanh.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-address",
+  "word": "address",
+  "pos": "verb",
+  "office_vi": "giải quyết (vấn đề); phát biểu trước (ai)",
+  "common_vi": "địa chỉ",
+  "example": "The manager will address the complaint today.",
+  "example_vi": "Quản lý sẽ giải quyết khiếu nại ngay hôm nay.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-charge",
+  "word": "charge",
+  "pos": "noun",
+  "office_vi": "phí, khoản tính tiền",
+  "common_vi": "sạc pin",
+  "example": "There is no charge for delivery.",
+  "example_vi": "Giao hàng không tính phí.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-claim",
+  "word": "claim",
+  "pos": "noun",
+  "office_vi": "yêu cầu bồi thường, hoàn tiền",
+  "common_vi": "lời khẳng định",
+  "example": "Submit your claim within 30 days.",
+  "example_vi": "Hãy nộp yêu cầu bồi hoàn trong vòng 30 ngày.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-conduct",
+  "word": "conduct",
+  "pos": "verb",
+  "office_vi": "tiến hành (khảo sát, phỏng vấn)",
+  "common_vi": "chỉ huy (dàn nhạc)",
+  "example": "We conducted a customer survey last month.",
+  "example_vi": "Tháng trước chúng tôi đã tiến hành khảo sát khách hàng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-credit",
+  "word": "credit",
+  "pos": "noun",
+  "office_vi": "tiền ghi có, tín dụng",
+  "common_vi": "tín chỉ (học)",
+  "example": "Store credit can be used within one year.",
+  "example_vi": "Tiền ghi có tại cửa hàng dùng được trong một năm.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-deliver",
+  "word": "deliver",
+  "pos": "verb",
+  "office_vi": "trình bày (bài nói); mang lại (kết quả)",
+  "common_vi": "giao hàng",
+  "example": "The CEO delivered a speech at the banquet.",
+  "example_vi": "Giám đốc điều hành đã phát biểu tại buổi tiệc.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-draft",
+  "word": "draft",
+  "pos": "noun",
+  "office_vi": "bản nháp",
+  "common_vi": "gió lùa",
+  "example": "Please send me the first draft by Friday.",
+  "example_vi": "Gửi tôi bản nháp đầu tiên chậm nhất thứ Sáu nhé.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-due",
+  "word": "due",
+  "pos": "adjective",
+  "office_vi": "đến hạn (nộp, trả)",
+  "common_vi": "do, bởi vì (due to)",
+  "example": "The report is due on Monday.",
+  "example_vi": "Báo cáo phải nộp vào thứ Hai.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-figure",
+  "word": "figure",
+  "pos": "noun",
+  "office_vi": "số liệu",
+  "common_vi": "hình dáng, nhân vật",
+  "example": "The sales figures look promising.",
+  "example_vi": "Số liệu bán hàng có vẻ khả quan.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-file",
+  "word": "file",
+  "pos": "verb",
+  "office_vi": "nộp (đơn, khiếu nại); lưu hồ sơ",
+  "common_vi": "tập tin",
+  "example": "She filed a complaint with the HR department.",
+  "example_vi": "Cô ấy đã nộp đơn khiếu nại lên phòng nhân sự.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-fill",
+  "word": "fill",
+  "pos": "verb",
+  "office_vi": "tuyển được người (cho vị trí)",
+  "common_vi": "đổ đầy",
+  "example": "The position has already been filled.",
+  "example_vi": "Vị trí này đã tuyển được người rồi.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-issue",
+  "word": "issue",
+  "pos": "verb",
+  "office_vi": "cấp, phát hành (thẻ, vé, hóa đơn)",
+  "common_vi": "vấn đề",
+  "example": "The bank will issue a new card next week.",
+  "example_vi": "Ngân hàng sẽ cấp thẻ mới vào tuần sau.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-line",
+  "word": "line",
+  "pos": "noun",
+  "office_vi": "dòng sản phẩm",
+  "common_vi": "đường kẻ, hàng",
+  "example": "Our new line of laptops is selling well.",
+  "example_vi": "Dòng laptop mới của chúng tôi đang bán chạy.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-minutes",
+  "word": "minutes",
+  "pos": "noun",
+  "office_vi": "biên bản cuộc họp",
+  "common_vi": "phút",
+  "example": "Who is taking the minutes today?",
+  "example_vi": "Hôm nay ai ghi biên bản cuộc họp?",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-order",
+  "word": "order",
+  "pos": "noun",
+  "office_vi": "đơn đặt hàng",
+  "common_vi": "thứ tự; mệnh lệnh",
+  "example": "Your order will ship tomorrow.",
+  "example_vi": "Đơn hàng của bạn sẽ được gửi đi ngày mai.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-party",
+  "word": "party",
+  "pos": "noun",
+  "office_vi": "bên (trong hợp đồng)",
+  "common_vi": "bữa tiệc",
+  "example": "Both parties signed the agreement.",
+  "example_vi": "Cả hai bên đã ký thỏa thuận.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-post",
+  "word": "post",
+  "pos": "verb",
+  "office_vi": "đăng (thông báo, tin tuyển dụng)",
+  "common_vi": "gửi bưu điện",
+  "example": "The job opening was posted on our website.",
+  "example_vi": "Tin tuyển dụng đã được đăng trên website.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-present",
+  "word": "present",
+  "pos": "verb",
+  "office_vi": "trình bày",
+  "common_vi": "món quà; hiện tại",
+  "example": "He will present the results at 3 p.m.",
+  "example_vi": "Anh ấy sẽ trình bày kết quả lúc 3 giờ chiều.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-process",
+  "word": "process",
+  "pos": "verb",
+  "office_vi": "xử lý (đơn, hồ sơ)",
+  "common_vi": "quá trình",
+  "example": "Refunds are processed within five business days.",
+  "example_vi": "Hoàn tiền được xử lý trong vòng năm ngày làm việc.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-run",
+  "word": "run",
+  "pos": "verb",
+  "office_vi": "điều hành, quản lý",
+  "common_vi": "chạy",
+  "example": "She runs a small catering business.",
+  "example_vi": "Cô ấy điều hành một doanh nghiệp nấu tiệc nhỏ.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-statement",
+  "word": "statement",
+  "pos": "noun",
+  "office_vi": "bản sao kê (ngân hàng)",
+  "common_vi": "lời phát biểu",
+  "example": "Check your monthly bank statement.",
+  "example_vi": "Hãy kiểm tra bản sao kê ngân hàng hằng tháng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-subject-to",
+  "word": "subject to",
+  "pos": "phrase",
+  "office_vi": "có thể bị, tùy thuộc vào",
+  "common_vi": "chủ đề, môn học",
+  "example": "All prices are subject to change.",
+  "example_vi": "Mọi mức giá đều có thể thay đổi.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-suit",
+  "word": "suit",
+  "pos": "verb",
+  "office_vi": "phù hợp với",
+  "common_vi": "bộ vest",
+  "example": "Choose a plan that suits your needs.",
+  "example_vi": "Hãy chọn gói phù hợp với nhu cầu của bạn.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-branch",
+  "word": "branch",
+  "pos": "noun",
+  "office_vi": "chi nhánh",
+  "common_vi": "cành cây",
+  "example": "We are opening a new branch in Hue.",
+  "example_vi": "Chúng tôi sắp mở chi nhánh mới ở Huế.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-bill",
+  "word": "bill",
+  "pos": "verb",
+  "office_vi": "gửi hóa đơn, tính tiền",
+  "common_vi": "tờ tiền",
+  "example": "You will be billed at the end of each month.",
+  "example_vi": "Bạn sẽ được gửi hóa đơn vào cuối mỗi tháng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-balance",
+  "word": "balance",
+  "pos": "noun",
+  "office_vi": "số tiền còn lại; số dư tài khoản",
+  "common_vi": "sự cân bằng",
+  "example": "Please pay the remaining balance by Friday.",
+  "example_vi": "Vui lòng thanh toán số tiền còn lại trước thứ Sáu.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-interest",
+  "word": "interest",
+  "pos": "noun",
+  "office_vi": "tiền lãi",
+  "common_vi": "sự quan tâm",
+  "example": "The loan has a low interest rate.",
+  "example_vi": "Khoản vay có lãi suất thấp.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-return",
+  "word": "return",
+  "pos": "noun",
+  "office_vi": "lợi nhuận (đầu tư)",
+  "common_vi": "sự trở lại",
+  "example": "The investment brought a high return.",
+  "example_vi": "Khoản đầu tư mang lại lợi nhuận cao.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-account",
+  "word": "account",
+  "pos": "noun",
+  "office_vi": "khách hàng (doanh nghiệp); tài khoản",
+  "common_vi": "bài tường thuật",
+  "example": "She manages our three biggest accounts.",
+  "example_vi": "Cô ấy quản lý ba khách hàng lớn nhất của chúng tôi.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-plant",
+  "word": "plant",
+  "pos": "noun",
+  "office_vi": "nhà máy",
+  "common_vi": "cây trồng",
+  "example": "The plant produces 500 cars a day.",
+  "example_vi": "Nhà máy sản xuất 500 xe mỗi ngày.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-fair",
+  "word": "fair",
+  "pos": "noun",
+  "office_vi": "hội chợ (thương mại)",
+  "common_vi": "công bằng",
+  "example": "We met many buyers at the trade fair.",
+  "example_vi": "Chúng tôi gặp nhiều người mua ở hội chợ thương mại.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-feature",
+  "word": "feature",
+  "pos": "verb",
+  "office_vi": "có, giới thiệu nổi bật",
+  "common_vi": "đặc điểm",
+  "example": "The hotel features an outdoor pool.",
+  "example_vi": "Khách sạn có hồ bơi ngoài trời.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-lead",
+  "word": "lead",
+  "pos": "noun",
+  "office_vi": "khách hàng tiềm năng",
+  "common_vi": "dẫn đầu; dây dắt",
+  "example": "The trade show gave us twenty new leads.",
+  "example_vi": "Triển lãm mang lại cho chúng tôi hai mươi khách hàng tiềm năng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-opening",
+  "word": "opening",
+  "pos": "noun",
+  "office_vi": "vị trí đang tuyển; lễ khai trương",
+  "common_vi": "sự mở ra",
+  "example": "We have an opening for an accountant.",
+  "example_vi": "Chúng tôi đang cần tuyển một kế toán.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-operate",
+  "word": "operate",
+  "pos": "verb",
+  "office_vi": "vận hành (máy móc); hoạt động kinh doanh",
+  "common_vi": "phẫu thuật",
+  "example": "Only trained staff may operate the forklift.",
+  "example_vi": "Chỉ nhân viên đã qua đào tạo mới được vận hành xe nâng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-position",
+  "word": "position",
+  "pos": "noun",
+  "office_vi": "vị trí công việc",
+  "common_vi": "tư thế, vị trí",
+  "example": "She applied for the manager position.",
+  "example_vi": "Cô ấy ứng tuyển vị trí quản lý.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-ship",
+  "word": "ship",
+  "pos": "verb",
+  "office_vi": "gửi hàng",
+  "common_vi": "con tàu",
+  "example": "Orders ship within 48 hours.",
+  "example_vi": "Đơn hàng được gửi đi trong vòng 48 giờ.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-stock",
+  "word": "stock",
+  "pos": "noun",
+  "office_vi": "hàng tồn kho; cổ phiếu",
+  "common_vi": "nước dùng",
+  "example": "This item is currently out of stock.",
+  "example_vi": "Mặt hàng này hiện đã hết hàng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-utilities",
+  "word": "utilities",
+  "pos": "noun",
+  "office_vi": "điện, nước, ga (tiện ích)",
+  "common_vi": "sự hữu ích",
+  "example": "The rent includes all utilities.",
+  "example_vi": "Tiền thuê đã gồm điện, nước, ga.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-assume",
+  "word": "assume",
+  "pos": "verb",
+  "office_vi": "đảm nhận (vai trò, trách nhiệm)",
+  "common_vi": "cho rằng",
+  "example": "Mr. Park will assume the role of CEO in June.",
+  "example_vi": "Ông Park sẽ đảm nhận vai trò CEO vào tháng Sáu.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-commission",
+  "word": "commission",
+  "pos": "noun",
+  "office_vi": "tiền hoa hồng",
+  "common_vi": "ủy ban",
+  "example": "Sales staff earn a 5% commission.",
+  "example_vi": "Nhân viên bán hàng nhận 5% hoa hồng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-check",
+  "word": "check",
+  "pos": "noun",
+  "office_vi": "hóa đơn (nhà hàng); tấm séc",
+  "common_vi": "kiểm tra",
+  "example": "Could we have the check, please?",
+  "example_vi": "Cho chúng tôi xin hóa đơn nhé.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-express",
+  "word": "express",
+  "pos": "adjective",
+  "office_vi": "chuyển phát nhanh",
+  "common_vi": "bày tỏ",
+  "example": "Please send the contract by express mail.",
+  "example_vi": "Vui lòng gửi hợp đồng bằng thư chuyển phát nhanh.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-observe",
+  "word": "observe",
+  "pos": "verb",
+  "office_vi": "tuân thủ (quy định)",
+  "common_vi": "quan sát",
+  "example": "All visitors must observe the safety rules.",
+  "example_vi": "Mọi khách tham quan phải tuân thủ quy định an toàn.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-secure",
+  "word": "secure",
+  "pos": "verb",
+  "office_vi": "giành được (hợp đồng, vốn)",
+  "common_vi": "an toàn",
+  "example": "We secured a contract with a Korean firm.",
+  "example_vi": "Chúng tôi đã giành được hợp đồng với một công ty Hàn Quốc.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-handle",
+  "word": "handle",
+  "pos": "verb",
+  "office_vi": "xử lý, phụ trách",
+  "common_vi": "tay cầm",
+  "example": "Ms. Ho handles all customer complaints.",
+  "example_vi": "Chị Hồ xử lý mọi khiếu nại của khách hàng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-reference",
+  "word": "reference",
+  "pos": "noun",
+  "office_vi": "người tham chiếu, thư giới thiệu",
+  "common_vi": "tài liệu tham khảo",
+  "example": "Please provide two professional references.",
+  "example_vi": "Vui lòng cung cấp hai người tham chiếu về công việc.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-sharp",
+  "word": "sharp",
+  "pos": "adverb",
+  "office_vi": "đúng (giờ)",
+  "common_vi": "sắc bén",
+  "example": "The meeting starts at 9 a.m. sharp.",
+  "example_vi": "Cuộc họp bắt đầu đúng 9 giờ sáng.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-outstanding",
+  "word": "outstanding",
+  "pos": "adjective",
+  "office_vi": "chưa thanh toán, còn tồn đọng",
+  "common_vi": "nổi bật, xuất sắc",
+  "example": "There is an outstanding invoice of $200.",
+  "example_vi": "Còn một hóa đơn 200 đô chưa thanh toán.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-quote",
+  "word": "quote",
+  "pos": "noun",
+  "office_vi": "bảng báo giá",
+  "common_vi": "câu trích dẫn",
+  "example": "Could you send us a quote for 500 units?",
+  "example_vi": "Anh/chị gửi chúng tôi báo giá cho 500 sản phẩm được không?",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-shift",
+  "word": "shift",
+  "pos": "noun",
+  "office_vi": "ca làm việc",
+  "common_vi": "sự thay đổi, dịch chuyển",
+  "example": "I work the night shift this week.",
+  "example_vi": "Tuần này tôi làm ca đêm.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-turnover",
+  "word": "turnover",
+  "pos": "noun",
+  "office_vi": "tỷ lệ nghỉ việc; doanh thu",
+  "common_vi": "lật (bánh)",
+  "example": "The company has a low staff turnover.",
+  "example_vi": "Công ty có tỷ lệ nhân viên nghỉ việc thấp.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-patron",
+  "word": "patron",
+  "pos": "noun",
+  "office_vi": "khách hàng (quen)",
+  "common_vi": "người bảo trợ",
+  "example": "The library is open to all patrons.",
+  "example_vi": "Thư viện mở cửa cho mọi bạn đọc.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-vacancy",
+  "word": "vacancy",
+  "pos": "noun",
+  "office_vi": "vị trí trống; phòng trống",
+  "common_vi": "sự trống rỗng",
+  "example": "The hotel has no vacancies this weekend.",
+  "example_vi": "Cuối tuần này khách sạn hết phòng trống.",
+  "tags": [
+   "polysemy"
+  ]
+ },
+ {
+  "id": "v-invoice",
+  "word": "invoice",
+  "pos": "noun",
+  "office_vi": "hóa đơn",
+  "common_vi": "",
+  "example": "Could you send me a copy of the invoice?",
+  "example_vi": "Anh/chị gửi giúp tôi bản sao hóa đơn được không?",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-front-desk",
+  "word": "front desk",
+  "pos": "noun",
+  "office_vi": "quầy lễ tân",
+  "common_vi": "",
+  "example": "You can pay in cash at the front desk.",
+  "example_vi": "Quý khách có thể trả tiền mặt tại quầy lễ tân.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-unload",
+  "word": "unload",
+  "pos": "verb",
+  "office_vi": "dỡ hàng xuống",
+  "common_vi": "",
+  "example": "Workers are unloading boxes from the truck.",
+  "example_vi": "Công nhân đang dỡ thùng hàng từ xe tải xuống.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-headquarters",
+  "word": "headquarters",
+  "pos": "noun",
+  "office_vi": "trụ sở chính",
+  "common_vi": "",
+  "example": "They moved the headquarters to Da Nang.",
+  "example_vi": "Họ đã chuyển trụ sở chính ra Đà Nẵng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-suspend",
+  "word": "suspend",
+  "pos": "verb",
+  "office_vi": "tạm ngưng, tạm khóa",
+  "common_vi": "",
+  "example": "Your account will be suspended if payment is late.",
+  "example_vi": "Tài khoản sẽ bị tạm khóa nếu thanh toán trễ.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-customs",
+  "word": "customs",
+  "pos": "noun",
+  "office_vi": "hải quan",
+  "common_vi": "",
+  "example": "The shipment was delayed at customs.",
+  "example_vi": "Lô hàng bị chậm ở khâu hải quan.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-shipment",
+  "word": "shipment",
+  "pos": "noun",
+  "office_vi": "lô hàng",
+  "common_vi": "",
+  "example": "The shipment arrived on schedule.",
+  "example_vi": "Lô hàng đã đến đúng lịch.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-brand",
+  "word": "brand",
+  "pos": "noun",
+  "office_vi": "thương hiệu",
+  "common_vi": "",
+  "example": "The team promotes the brand on social media.",
+  "example_vi": "Đội ngũ quảng bá thương hiệu trên mạng xã hội.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-proposal",
+  "word": "proposal",
+  "pos": "noun",
+  "office_vi": "bản đề xuất",
+  "common_vi": "",
+  "example": "The committee reviewed all the proposals.",
+  "example_vi": "Ủy ban đã xem xét tất cả các đề xuất.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-committee",
+  "word": "committee",
+  "pos": "noun",
+  "office_vi": "ủy ban",
+  "common_vi": "",
+  "example": "The committee meets every Tuesday.",
+  "example_vi": "Ủy ban họp vào mỗi thứ Ba.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-contractor",
+  "word": "contractor",
+  "pos": "noun",
+  "office_vi": "nhà thầu",
+  "common_vi": "",
+  "example": "We hired a contractor to repair the roof.",
+  "example_vi": "Chúng tôi đã thuê nhà thầu sửa mái nhà.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-bid",
+  "word": "bid",
+  "pos": "noun",
+  "office_vi": "giá thầu",
+  "common_vi": "",
+  "example": "The company with the lowest bid won the project.",
+  "example_vi": "Công ty có giá thầu thấp nhất đã thắng dự án.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-faulty",
+  "word": "faulty",
+  "pos": "adjective",
+  "office_vi": "bị lỗi",
+  "common_vi": "",
+  "example": "Please return any faulty items within 7 days.",
+  "example_vi": "Vui lòng trả lại sản phẩm lỗi trong vòng 7 ngày.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-equipment",
+  "word": "equipment",
+  "pos": "noun",
+  "office_vi": "thiết bị",
+  "common_vi": "",
+  "example": "The new equipment arrives next week.",
+  "example_vi": "Thiết bị mới sẽ đến vào tuần sau.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-merger",
+  "word": "merger",
+  "pos": "noun",
+  "office_vi": "vụ sáp nhập",
+  "common_vi": "",
+  "example": "The merger will be announced this quarter.",
+  "example_vi": "Vụ sáp nhập sẽ được công bố trong quý này.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-workshop",
+  "word": "workshop",
+  "pos": "noun",
+  "office_vi": "hội thảo, buổi tập huấn",
+  "common_vi": "",
+  "example": "Register for the workshop by Thursday.",
+  "example_vi": "Hãy đăng ký buổi tập huấn chậm nhất thứ Năm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-deadline",
+  "word": "deadline",
+  "pos": "noun",
+  "office_vi": "hạn chót",
+  "common_vi": "",
+  "example": "We cannot extend the deadline again.",
+  "example_vi": "Chúng tôi không thể gia hạn hạn chót thêm nữa.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-audit",
+  "word": "audit",
+  "pos": "noun",
+  "office_vi": "cuộc kiểm toán",
+  "common_vi": "",
+  "example": "The annual audit starts in January.",
+  "example_vi": "Đợt kiểm toán hằng năm bắt đầu vào tháng Một.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-sponsorship",
+  "word": "sponsorship",
+  "pos": "noun",
+  "office_vi": "sự tài trợ",
+  "common_vi": "",
+  "example": "The event depends on local sponsorship.",
+  "example_vi": "Sự kiện phụ thuộc vào tài trợ của địa phương.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-extend",
+  "word": "extend",
+  "pos": "verb",
+  "office_vi": "gia hạn; mở rộng",
+  "common_vi": "",
+  "example": "We extended the contract for two years.",
+  "example_vi": "Chúng tôi đã gia hạn hợp đồng thêm hai năm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-fluctuation",
+  "word": "fluctuation",
+  "pos": "noun",
+  "office_vi": "sự biến động",
+  "common_vi": "",
+  "example": "Price fluctuations worry small businesses.",
+  "example_vi": "Giá cả biến động khiến doanh nghiệp nhỏ lo lắng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-exchange-rate",
+  "word": "exchange rate",
+  "pos": "noun",
+  "office_vi": "tỷ giá hối đoái",
+  "common_vi": "",
+  "example": "The exchange rate changed sharply this week.",
+  "example_vi": "Tỷ giá thay đổi mạnh trong tuần này.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-management",
+  "word": "management",
+  "pos": "noun",
+  "office_vi": "ban lãnh đạo, ban quản lý",
+  "common_vi": "",
+  "example": "Management decided to postpone the project.",
+  "example_vi": "Ban lãnh đạo quyết định hoãn dự án.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-postpone",
+  "word": "postpone",
+  "pos": "verb",
+  "office_vi": "hoãn lại",
+  "common_vi": "",
+  "example": "The meeting was postponed until Friday.",
+  "example_vi": "Cuộc họp đã được hoãn đến thứ Sáu.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-facility",
+  "word": "facility",
+  "pos": "noun",
+  "office_vi": "cơ sở, nhà xưởng",
+  "common_vi": "",
+  "example": "The new facility will open in Binh Duong.",
+  "example_vi": "Cơ sở mới sẽ mở ở Bình Dương.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-qualifications",
+  "word": "qualifications",
+  "pos": "noun",
+  "office_vi": "bằng cấp, trình độ chuyên môn",
+  "common_vi": "",
+  "example": "Applicants must have the right qualifications.",
+  "example_vi": "Ứng viên phải có bằng cấp phù hợp.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-outline",
+  "word": "outline",
+  "pos": "verb",
+  "office_vi": "nêu ra, trình bày sơ lược",
+  "common_vi": "",
+  "example": "The requirements are outlined in the job description.",
+  "example_vi": "Các yêu cầu được nêu trong bản mô tả công việc.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-shareholder",
+  "word": "shareholder",
+  "pos": "noun",
+  "office_vi": "cổ đông",
+  "common_vi": "",
+  "example": "Shareholders will vote on the merger.",
+  "example_vi": "Cổ đông sẽ bỏ phiếu về vụ sáp nhập.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-quarterly",
+  "word": "quarterly",
+  "pos": "adjective",
+  "office_vi": "hàng quý",
+  "common_vi": "",
+  "example": "The quarterly report is due next week.",
+  "example_vi": "Báo cáo quý phải nộp vào tuần sau.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-around-the-clock",
+  "word": "around the clock",
+  "pos": "phrase",
+  "office_vi": "suốt ngày đêm, 24/7",
+  "common_vi": "",
+  "example": "Our support team works around the clock.",
+  "example_vi": "Đội hỗ trợ của chúng tôi làm việc 24/7.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-renovation",
+  "word": "renovation",
+  "pos": "noun",
+  "office_vi": "việc cải tạo, sửa sang",
+  "common_vi": "",
+  "example": "The lobby is closed for renovation.",
+  "example_vi": "Sảnh đang đóng cửa để cải tạo.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-disruption",
+  "word": "disruption",
+  "pos": "noun",
+  "office_vi": "sự gián đoạn",
+  "common_vi": "",
+  "example": "We apologize for any disruption to service.",
+  "example_vi": "Chúng tôi xin lỗi vì mọi gián đoạn dịch vụ.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-operations",
+  "word": "operations",
+  "pos": "noun",
+  "office_vi": "hoạt động (của công ty)",
+  "common_vi": "",
+  "example": "The storm affected daily operations.",
+  "example_vi": "Cơn bão ảnh hưởng đến hoạt động hằng ngày.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-flaw",
+  "word": "flaw",
+  "pos": "noun",
+  "office_vi": "lỗi, khiếm khuyết",
+  "common_vi": "",
+  "example": "Engineers found a flaw in the design.",
+  "example_vi": "Kỹ sư phát hiện một lỗi trong thiết kế.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-thorough",
+  "word": "thorough",
+  "pos": "adjective",
+  "office_vi": "kỹ lưỡng",
+  "common_vi": "",
+  "example": "We did a thorough review of the complaints.",
+  "example_vi": "Chúng tôi đã xem xét kỹ lưỡng các khiếu nại.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-fraudulent",
+  "word": "fraudulent",
+  "pos": "adjective",
+  "office_vi": "gian lận",
+  "common_vi": "",
+  "example": "The bank blocked several fraudulent payments.",
+  "example_vi": "Ngân hàng đã chặn vài khoản thanh toán gian lận.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-agenda",
+  "word": "agenda",
+  "pos": "noun",
+  "office_vi": "chương trình cuộc họp",
+  "common_vi": "",
+  "example": "Please send everyone the updated agenda.",
+  "example_vi": "Vui lòng gửi chương trình họp đã cập nhật cho mọi người.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-relevant",
+  "word": "relevant",
+  "pos": "adjective",
+  "office_vi": "liên quan, phù hợp",
+  "common_vi": "",
+  "example": "Two years of relevant experience is required.",
+  "example_vi": "Yêu cầu hai năm kinh nghiệm liên quan.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-malfunction",
+  "word": "malfunction",
+  "pos": "noun",
+  "office_vi": "sự trục trặc",
+  "common_vi": "",
+  "example": "A malfunction stopped the assembly line.",
+  "example_vi": "Một sự cố trục trặc đã làm dừng dây chuyền lắp ráp.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-reimbursement",
+  "word": "reimbursement",
+  "pos": "noun",
+  "office_vi": "sự hoàn trả chi phí",
+  "common_vi": "",
+  "example": "Submit receipts to get full reimbursement.",
+  "example_vi": "Nộp biên lai để được hoàn trả toàn bộ chi phí.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-expense",
+  "word": "expense",
+  "pos": "noun",
+  "office_vi": "chi phí, khoản chi",
+  "common_vi": "",
+  "example": "Travel expenses are paid by the company.",
+  "example_vi": "Chi phí công tác do công ty chi trả.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-assembly-line",
+  "word": "assembly line",
+  "pos": "noun",
+  "office_vi": "dây chuyền lắp ráp",
+  "common_vi": "",
+  "example": "The assembly line runs two shifts a day.",
+  "example_vi": "Dây chuyền lắp ráp chạy hai ca mỗi ngày.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-raw-materials",
+  "word": "raw materials",
+  "pos": "noun",
+  "office_vi": "nguyên liệu thô",
+  "common_vi": "",
+  "example": "The price of raw materials has risen.",
+  "example_vi": "Giá nguyên liệu thô đã tăng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-applicant",
+  "word": "applicant",
+  "pos": "noun",
+  "office_vi": "ứng viên",
+  "common_vi": "",
+  "example": "We received over 200 applicants.",
+  "example_vi": "Chúng tôi nhận được hơn 200 ứng viên.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-available",
+  "word": "available",
+  "pos": "adjective",
+  "office_vi": "còn trống, sẵn có",
+  "common_vi": "",
+  "example": "The meeting room is not available today.",
+  "example_vi": "Phòng họp hôm nay không còn trống.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-machinery",
+  "word": "machinery",
+  "pos": "noun",
+  "office_vi": "máy móc (nói chung)",
+  "common_vi": "",
+  "example": "Wear gloves when operating the machinery.",
+  "example_vi": "Hãy đeo găng tay khi vận hành máy móc.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-inspect",
+  "word": "inspect",
+  "pos": "verb",
+  "office_vi": "kiểm tra, thanh tra",
+  "common_vi": "",
+  "example": "An engineer will inspect the equipment.",
+  "example_vi": "Một kỹ sư sẽ kiểm tra thiết bị.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-supplier",
+  "word": "supplier",
+  "pos": "noun",
+  "office_vi": "nhà cung cấp",
+  "common_vi": "",
+  "example": "Our supplier raised its prices.",
+  "example_vi": "Nhà cung cấp của chúng tôi đã tăng giá.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-distribution-center",
+  "word": "distribution center",
+  "pos": "noun",
+  "office_vi": "trung tâm phân phối",
+  "common_vi": "",
+  "example": "The goods are stored at the distribution center.",
+  "example_vi": "Hàng được lưu ở trung tâm phân phối.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-refund",
+  "word": "refund",
+  "pos": "noun",
+  "office_vi": "khoản hoàn tiền",
+  "common_vi": "",
+  "example": "You will receive a full refund.",
+  "example_vi": "Quý khách sẽ được hoàn tiền toàn bộ.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-receipt",
+  "word": "receipt",
+  "pos": "noun",
+  "office_vi": "biên lai, hóa đơn mua hàng",
+  "common_vi": "",
+  "example": "Keep your receipt in case you need to return an item.",
+  "example_vi": "Hãy giữ biên lai phòng khi cần đổi trả hàng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-maintenance",
+  "word": "maintenance",
+  "pos": "noun",
+  "office_vi": "bảo trì",
+  "common_vi": "",
+  "example": "The elevator is closed for maintenance.",
+  "example_vi": "Thang máy đang ngừng để bảo trì.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-technician",
+  "word": "technician",
+  "pos": "noun",
+  "office_vi": "kỹ thuật viên",
+  "common_vi": "",
+  "example": "A technician will fix the printer this afternoon.",
+  "example_vi": "Kỹ thuật viên sẽ sửa máy in chiều nay.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-reliable",
+  "word": "reliable",
+  "pos": "adjective",
+  "office_vi": "đáng tin cậy, bền",
+  "common_vi": "",
+  "example": "This model is more reliable than the old one.",
+  "example_vi": "Mẫu này bền và đáng tin cậy hơn mẫu cũ.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-competitor",
+  "word": "competitor",
+  "pos": "noun",
+  "office_vi": "đối thủ cạnh tranh",
+  "common_vi": "",
+  "example": "Our main competitor lowered its prices.",
+  "example_vi": "Đối thủ chính của chúng tôi đã giảm giá.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-announce",
+  "word": "announce",
+  "pos": "verb",
+  "office_vi": "công bố, thông báo",
+  "common_vi": "",
+  "example": "The company announced record profits.",
+  "example_vi": "Công ty công bố lợi nhuận kỷ lục.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-annual",
+  "word": "annual",
+  "pos": "adjective",
+  "office_vi": "hằng năm",
+  "common_vi": "",
+  "example": "The annual report will be published next week.",
+  "example_vi": "Báo cáo thường niên sẽ được công bố vào tuần sau.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-recruit",
+  "word": "recruit",
+  "pos": "verb",
+  "office_vi": "tuyển dụng",
+  "common_vi": "",
+  "example": "We plan to recruit ten engineers.",
+  "example_vi": "Chúng tôi dự định tuyển mười kỹ sư.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-accommodate",
+  "word": "accommodate",
+  "pos": "verb",
+  "office_vi": "đáp ứng; có sức chứa",
+  "common_vi": "",
+  "example": "The hall can accommodate 300 guests.",
+  "example_vi": "Hội trường có sức chứa 300 khách.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-accounting",
+  "word": "accounting",
+  "pos": "noun",
+  "office_vi": "kế toán",
+  "common_vi": "",
+  "example": "She works in the accounting department.",
+  "example_vi": "Cô ấy làm ở phòng kế toán.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-acquire",
+  "word": "acquire",
+  "pos": "verb",
+  "office_vi": "mua lại (công ty)",
+  "common_vi": "",
+  "example": "The group acquired a local bakery chain.",
+  "example_vi": "Tập đoàn đã mua lại một chuỗi tiệm bánh địa phương.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-affordable",
+  "word": "affordable",
+  "pos": "adjective",
+  "office_vi": "giá phải chăng",
+  "common_vi": "",
+  "example": "We offer affordable housing near the factory.",
+  "example_vi": "Chúng tôi có nhà ở giá phải chăng gần nhà máy.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-agreement",
+  "word": "agreement",
+  "pos": "noun",
+  "office_vi": "thỏa thuận, hợp đồng",
+  "common_vi": "",
+  "example": "The two firms reached an agreement.",
+  "example_vi": "Hai công ty đã đạt được thỏa thuận.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-allocate",
+  "word": "allocate",
+  "pos": "verb",
+  "office_vi": "phân bổ",
+  "common_vi": "",
+  "example": "We allocated more money to marketing.",
+  "example_vi": "Chúng tôi đã phân bổ thêm tiền cho marketing.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-amenities",
+  "word": "amenities",
+  "pos": "noun",
+  "office_vi": "tiện nghi",
+  "common_vi": "",
+  "example": "The hotel amenities include a gym and a spa.",
+  "example_vi": "Tiện nghi khách sạn gồm phòng gym và spa.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-approve",
+  "word": "approve",
+  "pos": "verb",
+  "office_vi": "phê duyệt",
+  "common_vi": "",
+  "example": "The manager approved my leave request.",
+  "example_vi": "Quản lý đã duyệt đơn xin nghỉ của tôi.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-attach",
+  "word": "attach",
+  "pos": "verb",
+  "office_vi": "đính kèm",
+  "common_vi": "",
+  "example": "I have attached the contract to this email.",
+  "example_vi": "Tôi đã đính kèm hợp đồng trong email này.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-attendee",
+  "word": "attendee",
+  "pos": "noun",
+  "office_vi": "người tham dự",
+  "common_vi": "",
+  "example": "All attendees will receive a name badge.",
+  "example_vi": "Mọi người tham dự sẽ nhận thẻ tên.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-authorize",
+  "word": "authorize",
+  "pos": "verb",
+  "office_vi": "ủy quyền, cho phép",
+  "common_vi": "",
+  "example": "Only managers can authorize refunds.",
+  "example_vi": "Chỉ quản lý mới được duyệt hoàn tiền.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-banquet",
+  "word": "banquet",
+  "pos": "noun",
+  "office_vi": "tiệc lớn (trang trọng)",
+  "common_vi": "",
+  "example": "The awards banquet is on Saturday night.",
+  "example_vi": "Tiệc trao giải diễn ra tối thứ Bảy.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-beverage",
+  "word": "beverage",
+  "pos": "noun",
+  "office_vi": "đồ uống",
+  "common_vi": "",
+  "example": "Food and beverages are not allowed in the lab.",
+  "example_vi": "Không được mang đồ ăn và đồ uống vào phòng thí nghiệm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-brochure",
+  "word": "brochure",
+  "pos": "noun",
+  "office_vi": "tờ quảng cáo, sách giới thiệu",
+  "common_vi": "",
+  "example": "Pick up a free brochure at the entrance.",
+  "example_vi": "Lấy một cuốn giới thiệu miễn phí ở lối vào.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-budget",
+  "word": "budget",
+  "pos": "noun",
+  "office_vi": "ngân sách",
+  "common_vi": "",
+  "example": "The project is over budget.",
+  "example_vi": "Dự án đã vượt ngân sách.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-catering",
+  "word": "catering",
+  "pos": "noun",
+  "office_vi": "dịch vụ cung cấp đồ ăn (tiệc)",
+  "common_vi": "",
+  "example": "Who is handling the catering for the event?",
+  "example_vi": "Ai lo phần đồ ăn cho sự kiện?",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-colleague",
+  "word": "colleague",
+  "pos": "noun",
+  "office_vi": "đồng nghiệp",
+  "common_vi": "",
+  "example": "My colleague will cover my shift.",
+  "example_vi": "Đồng nghiệp sẽ làm thay ca cho tôi.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-commute",
+  "word": "commute",
+  "pos": "verb",
+  "office_vi": "đi làm hằng ngày (quãng đường xa)",
+  "common_vi": "",
+  "example": "I commute to work by bus.",
+  "example_vi": "Tôi đi làm bằng xe buýt.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-compensation",
+  "word": "compensation",
+  "pos": "noun",
+  "office_vi": "tiền lương thưởng; tiền bồi thường",
+  "common_vi": "",
+  "example": "The job offers competitive compensation.",
+  "example_vi": "Công việc có mức đãi ngộ cạnh tranh.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-complimentary",
+  "word": "complimentary",
+  "pos": "adjective",
+  "office_vi": "miễn phí (tặng kèm)",
+  "common_vi": "",
+  "example": "Guests receive a complimentary breakfast.",
+  "example_vi": "Khách được tặng bữa sáng miễn phí.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-comply",
+  "word": "comply",
+  "pos": "verb",
+  "office_vi": "tuân thủ",
+  "common_vi": "",
+  "example": "All products must comply with safety standards.",
+  "example_vi": "Mọi sản phẩm phải tuân thủ tiêu chuẩn an toàn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-confidential",
+  "word": "confidential",
+  "pos": "adjective",
+  "office_vi": "bảo mật, mật",
+  "common_vi": "",
+  "example": "This information is strictly confidential.",
+  "example_vi": "Thông tin này được bảo mật tuyệt đối.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-consecutive",
+  "word": "consecutive",
+  "pos": "adjective",
+  "office_vi": "liên tiếp",
+  "common_vi": "",
+  "example": "Profits rose for three consecutive quarters.",
+  "example_vi": "Lợi nhuận tăng ba quý liên tiếp.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-consult",
+  "word": "consult",
+  "pos": "verb",
+  "office_vi": "tham khảo ý kiến",
+  "common_vi": "",
+  "example": "Please consult your supervisor first.",
+  "example_vi": "Vui lòng hỏi ý kiến cấp trên trước.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-consumer",
+  "word": "consumer",
+  "pos": "noun",
+  "office_vi": "người tiêu dùng",
+  "common_vi": "",
+  "example": "Consumers want faster delivery.",
+  "example_vi": "Người tiêu dùng muốn giao hàng nhanh hơn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-coordinate",
+  "word": "coordinate",
+  "pos": "verb",
+  "office_vi": "điều phối",
+  "common_vi": "",
+  "example": "She coordinates the training schedule.",
+  "example_vi": "Cô ấy điều phối lịch đào tạo.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-courier",
+  "word": "courier",
+  "pos": "noun",
+  "office_vi": "dịch vụ chuyển phát, người giao hàng",
+  "common_vi": "",
+  "example": "The documents will be sent by courier.",
+  "example_vi": "Tài liệu sẽ được gửi bằng dịch vụ chuyển phát.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-defect",
+  "word": "defect",
+  "pos": "noun",
+  "office_vi": "khuyết tật, lỗi (sản phẩm)",
+  "common_vi": "",
+  "example": "Each unit is checked for defects.",
+  "example_vi": "Mỗi sản phẩm đều được kiểm tra lỗi.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-department",
+  "word": "department",
+  "pos": "noun",
+  "office_vi": "phòng, ban",
+  "common_vi": "",
+  "example": "Call the IT department if the printer breaks.",
+  "example_vi": "Gọi phòng IT nếu máy in hỏng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-deposit",
+  "word": "deposit",
+  "pos": "noun",
+  "office_vi": "tiền đặt cọc",
+  "common_vi": "",
+  "example": "A 20% deposit is required to book the venue.",
+  "example_vi": "Cần đặt cọc 20% để thuê địa điểm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-discount",
+  "word": "discount",
+  "pos": "noun",
+  "office_vi": "giảm giá",
+  "common_vi": "",
+  "example": "Members get a 10% discount.",
+  "example_vi": "Thành viên được giảm giá 10%.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-dispatch",
+  "word": "dispatch",
+  "pos": "verb",
+  "office_vi": "gửi đi, điều phối (hàng, người)",
+  "common_vi": "",
+  "example": "Your order was dispatched this morning.",
+  "example_vi": "Đơn hàng của bạn đã được gửi đi sáng nay.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-durable",
+  "word": "durable",
+  "pos": "adjective",
+  "office_vi": "bền",
+  "common_vi": "",
+  "example": "These boots are light but durable.",
+  "example_vi": "Đôi giày này nhẹ nhưng bền.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-efficient",
+  "word": "efficient",
+  "pos": "adjective",
+  "office_vi": "hiệu quả, tiết kiệm",
+  "common_vi": "",
+  "example": "The new system is more efficient.",
+  "example_vi": "Hệ thống mới hiệu quả hơn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-eligible",
+  "word": "eligible",
+  "pos": "adjective",
+  "office_vi": "đủ điều kiện",
+  "common_vi": "",
+  "example": "Full-time staff are eligible for the bonus.",
+  "example_vi": "Nhân viên toàn thời gian đủ điều kiện nhận thưởng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-enclose",
+  "word": "enclose",
+  "pos": "verb",
+  "office_vi": "gửi kèm (trong thư)",
+  "common_vi": "",
+  "example": "Please find enclosed a copy of the receipt.",
+  "example_vi": "Xin gửi kèm bản sao biên lai.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-enroll",
+  "word": "enroll",
+  "pos": "verb",
+  "office_vi": "đăng ký (khóa học)",
+  "common_vi": "",
+  "example": "Over 40 employees enrolled in the course.",
+  "example_vi": "Hơn 40 nhân viên đã đăng ký khóa học.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-estimate",
+  "word": "estimate",
+  "pos": "noun",
+  "office_vi": "bản ước tính chi phí",
+  "common_vi": "",
+  "example": "The contractor sent us a cost estimate.",
+  "example_vi": "Nhà thầu đã gửi bản ước tính chi phí.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-evaluate",
+  "word": "evaluate",
+  "pos": "verb",
+  "office_vi": "đánh giá",
+  "common_vi": "",
+  "example": "Managers evaluate staff twice a year.",
+  "example_vi": "Quản lý đánh giá nhân viên hai lần mỗi năm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-exceed",
+  "word": "exceed",
+  "pos": "verb",
+  "office_vi": "vượt quá",
+  "common_vi": "",
+  "example": "Sales exceeded our expectations.",
+  "example_vi": "Doanh số vượt kỳ vọng của chúng tôi.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-expire",
+  "word": "expire",
+  "pos": "verb",
+  "office_vi": "hết hạn",
+  "common_vi": "",
+  "example": "Your membership expires at the end of June.",
+  "example_vi": "Thẻ thành viên của bạn hết hạn vào cuối tháng Sáu.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-feedback",
+  "word": "feedback",
+  "pos": "noun",
+  "office_vi": "phản hồi, góp ý",
+  "common_vi": "",
+  "example": "We welcome feedback from our customers.",
+  "example_vi": "Chúng tôi luôn chào đón góp ý của khách hàng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-fee",
+  "word": "fee",
+  "pos": "noun",
+  "office_vi": "phí, lệ phí",
+  "common_vi": "",
+  "example": "The registration fee is $50.",
+  "example_vi": "Lệ phí đăng ký là 50 đô.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-freight",
+  "word": "freight",
+  "pos": "noun",
+  "office_vi": "hàng hóa vận chuyển; cước vận chuyển",
+  "common_vi": "",
+  "example": "Freight costs have doubled this year.",
+  "example_vi": "Cước vận chuyển đã tăng gấp đôi năm nay.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-fund",
+  "word": "fund",
+  "pos": "verb",
+  "office_vi": "cấp vốn, tài trợ",
+  "common_vi": "",
+  "example": "The project is funded by the city.",
+  "example_vi": "Dự án do thành phố cấp vốn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-implement",
+  "word": "implement",
+  "pos": "verb",
+  "office_vi": "triển khai, thực hiện",
+  "common_vi": "",
+  "example": "We will implement the new policy in July.",
+  "example_vi": "Chúng tôi sẽ áp dụng chính sách mới từ tháng Bảy.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-incentive",
+  "word": "incentive",
+  "pos": "noun",
+  "office_vi": "khoản khuyến khích, ưu đãi",
+  "common_vi": "",
+  "example": "Staff receive a bonus as an incentive.",
+  "example_vi": "Nhân viên nhận thưởng như một khoản khuyến khích.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-inquiry",
+  "word": "inquiry",
+  "pos": "noun",
+  "office_vi": "yêu cầu thông tin, câu hỏi",
+  "common_vi": "",
+  "example": "Thank you for your inquiry about our services.",
+  "example_vi": "Cảm ơn bạn đã hỏi về dịch vụ của chúng tôi.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-install",
+  "word": "install",
+  "pos": "verb",
+  "office_vi": "lắp đặt, cài đặt",
+  "common_vi": "",
+  "example": "A technician will install the air conditioner.",
+  "example_vi": "Kỹ thuật viên sẽ lắp máy lạnh.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-inventory",
+  "word": "inventory",
+  "pos": "noun",
+  "office_vi": "hàng tồn kho; kiểm kê",
+  "common_vi": "",
+  "example": "We count the inventory every month.",
+  "example_vi": "Chúng tôi kiểm kê hàng tồn mỗi tháng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-itinerary",
+  "word": "itinerary",
+  "pos": "noun",
+  "office_vi": "lịch trình chuyến đi",
+  "common_vi": "",
+  "example": "Your travel itinerary is attached.",
+  "example_vi": "Lịch trình chuyến công tác được đính kèm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-lease",
+  "word": "lease",
+  "pos": "noun",
+  "office_vi": "hợp đồng thuê",
+  "common_vi": "",
+  "example": "We signed a two-year lease on the office.",
+  "example_vi": "Chúng tôi đã ký hợp đồng thuê văn phòng hai năm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-logistics",
+  "word": "logistics",
+  "pos": "noun",
+  "office_vi": "hậu cần, vận chuyển kho bãi",
+  "common_vi": "",
+  "example": "She works in logistics for a shipping firm.",
+  "example_vi": "Cô ấy làm hậu cần cho một công ty vận tải.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-merchandise",
+  "word": "merchandise",
+  "pos": "noun",
+  "office_vi": "hàng hóa",
+  "common_vi": "",
+  "example": "All merchandise is 30% off this week.",
+  "example_vi": "Mọi hàng hóa được giảm 30% tuần này.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-negotiate",
+  "word": "negotiate",
+  "pos": "verb",
+  "office_vi": "đàm phán",
+  "common_vi": "",
+  "example": "We negotiated a lower price with the supplier.",
+  "example_vi": "Chúng tôi đã đàm phán giá thấp hơn với nhà cung cấp.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-notify",
+  "word": "notify",
+  "pos": "verb",
+  "office_vi": "thông báo",
+  "common_vi": "",
+  "example": "Please notify us of any change of address.",
+  "example_vi": "Vui lòng báo cho chúng tôi khi đổi địa chỉ.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-obtain",
+  "word": "obtain",
+  "pos": "verb",
+  "office_vi": "có được, xin được (giấy phép)",
+  "common_vi": "",
+  "example": "You must obtain a permit before construction.",
+  "example_vi": "Bạn phải xin giấy phép trước khi xây dựng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-occupancy",
+  "word": "occupancy",
+  "pos": "noun",
+  "office_vi": "tỷ lệ lấp đầy (phòng)",
+  "common_vi": "",
+  "example": "Hotel occupancy reached 90% in July.",
+  "example_vi": "Tỷ lệ lấp đầy khách sạn đạt 90% trong tháng Bảy.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-overtime",
+  "word": "overtime",
+  "pos": "noun",
+  "office_vi": "giờ làm thêm",
+  "common_vi": "",
+  "example": "Staff are paid extra for overtime.",
+  "example_vi": "Nhân viên được trả thêm cho giờ làm thêm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-packaging",
+  "word": "packaging",
+  "pos": "noun",
+  "office_vi": "bao bì",
+  "common_vi": "",
+  "example": "The new packaging uses less plastic.",
+  "example_vi": "Bao bì mới dùng ít nhựa hơn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-payroll",
+  "word": "payroll",
+  "pos": "noun",
+  "office_vi": "bảng lương",
+  "common_vi": "",
+  "example": "Payroll is processed on the 25th.",
+  "example_vi": "Bảng lương được xử lý vào ngày 25.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-permit",
+  "word": "permit",
+  "pos": "noun",
+  "office_vi": "giấy phép",
+  "common_vi": "",
+  "example": "You need a parking permit to use this lot.",
+  "example_vi": "Bạn cần giấy phép đỗ xe để dùng bãi này.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-personnel",
+  "word": "personnel",
+  "pos": "noun",
+  "office_vi": "nhân sự",
+  "common_vi": "",
+  "example": "Only authorized personnel may enter.",
+  "example_vi": "Chỉ nhân sự được phép mới được vào.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-premises",
+  "word": "premises",
+  "pos": "noun",
+  "office_vi": "khuôn viên, cơ sở (của công ty)",
+  "common_vi": "",
+  "example": "Smoking is not allowed on the premises.",
+  "example_vi": "Không được hút thuốc trong khuôn viên.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-preliminary",
+  "word": "preliminary",
+  "pos": "adjective",
+  "office_vi": "sơ bộ",
+  "common_vi": "",
+  "example": "The preliminary results look positive.",
+  "example_vi": "Kết quả sơ bộ có vẻ khả quan.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-productivity",
+  "word": "productivity",
+  "pos": "noun",
+  "office_vi": "năng suất",
+  "common_vi": "",
+  "example": "The new software improved productivity.",
+  "example_vi": "Phần mềm mới đã tăng năng suất.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-profit",
+  "word": "profit",
+  "pos": "noun",
+  "office_vi": "lợi nhuận",
+  "common_vi": "",
+  "example": "Profits rose 12% last year.",
+  "example_vi": "Lợi nhuận tăng 12% năm ngoái.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-prospective",
+  "word": "prospective",
+  "pos": "adjective",
+  "office_vi": "tiềm năng, sắp tới",
+  "common_vi": "",
+  "example": "We showed the office to prospective tenants.",
+  "example_vi": "Chúng tôi dẫn người thuê tiềm năng đi xem văn phòng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-purchase",
+  "word": "purchase",
+  "pos": "noun",
+  "office_vi": "việc mua, món hàng đã mua",
+  "common_vi": "",
+  "example": "Keep the receipt as proof of purchase.",
+  "example_vi": "Giữ biên lai làm bằng chứng mua hàng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-regulation",
+  "word": "regulation",
+  "pos": "noun",
+  "office_vi": "quy định",
+  "common_vi": "",
+  "example": "New safety regulations take effect in May.",
+  "example_vi": "Quy định an toàn mới có hiệu lực từ tháng Năm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-revenue",
+  "word": "revenue",
+  "pos": "noun",
+  "office_vi": "doanh thu",
+  "common_vi": "",
+  "example": "Online sales now bring half of our revenue.",
+  "example_vi": "Bán hàng trực tuyến giờ mang lại một nửa doanh thu.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-revise",
+  "word": "revise",
+  "pos": "verb",
+  "office_vi": "sửa đổi, điều chỉnh",
+  "common_vi": "",
+  "example": "The firm introduced a revised return policy.",
+  "example_vi": "Công ty đã ban hành chính sách đổi trả sửa đổi.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-shortage",
+  "word": "shortage",
+  "pos": "noun",
+  "office_vi": "sự thiếu hụt",
+  "common_vi": "",
+  "example": "A shortage of parts delayed production.",
+  "example_vi": "Thiếu linh kiện đã làm chậm sản xuất.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-specifications",
+  "word": "specifications",
+  "pos": "noun",
+  "office_vi": "thông số kỹ thuật",
+  "common_vi": "",
+  "example": "The product specifications are listed online.",
+  "example_vi": "Thông số kỹ thuật của sản phẩm có trên mạng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-submit",
+  "word": "submit",
+  "pos": "verb",
+  "office_vi": "nộp",
+  "common_vi": "",
+  "example": "Submit your expense report by Friday.",
+  "example_vi": "Nộp báo cáo chi phí chậm nhất thứ Sáu.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-subscription",
+  "word": "subscription",
+  "pos": "noun",
+  "office_vi": "gói đăng ký (định kỳ)",
+  "common_vi": "",
+  "example": "Your subscription renews automatically.",
+  "example_vi": "Gói đăng ký của bạn tự động gia hạn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-subsidiary",
+  "word": "subsidiary",
+  "pos": "noun",
+  "office_vi": "công ty con",
+  "common_vi": "",
+  "example": "The firm opened a subsidiary in Japan.",
+  "example_vi": "Công ty đã mở một công ty con ở Nhật.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-supervisor",
+  "word": "supervisor",
+  "pos": "noun",
+  "office_vi": "người giám sát, cấp trên trực tiếp",
+  "common_vi": "",
+  "example": "Ask your supervisor to sign the form.",
+  "example_vi": "Nhờ cấp trên ký vào mẫu đơn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-survey",
+  "word": "survey",
+  "pos": "noun",
+  "office_vi": "khảo sát",
+  "common_vi": "",
+  "example": "Please take a short customer survey.",
+  "example_vi": "Vui lòng làm một khảo sát khách hàng ngắn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-tenant",
+  "word": "tenant",
+  "pos": "noun",
+  "office_vi": "người thuê nhà, khách thuê",
+  "common_vi": "",
+  "example": "Tenants must pay rent by the 5th.",
+  "example_vi": "Người thuê phải trả tiền thuê trước ngày 5.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-transaction",
+  "word": "transaction",
+  "pos": "noun",
+  "office_vi": "giao dịch",
+  "common_vi": "",
+  "example": "Each transaction is recorded automatically.",
+  "example_vi": "Mỗi giao dịch được ghi lại tự động.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-transfer",
+  "word": "transfer",
+  "pos": "verb",
+  "office_vi": "chuyển (công tác, tiền)",
+  "common_vi": "",
+  "example": "He was transferred to the Hanoi branch.",
+  "example_vi": "Anh ấy được điều chuyển ra chi nhánh Hà Nội.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-upgrade",
+  "word": "upgrade",
+  "pos": "verb",
+  "office_vi": "nâng cấp",
+  "common_vi": "",
+  "example": "We upgraded all laptops last month.",
+  "example_vi": "Tháng trước chúng tôi đã nâng cấp toàn bộ laptop.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-venue",
+  "word": "venue",
+  "pos": "noun",
+  "office_vi": "địa điểm tổ chức",
+  "common_vi": "",
+  "example": "The venue can hold 500 people.",
+  "example_vi": "Địa điểm có thể chứa 500 người.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-warehouse",
+  "word": "warehouse",
+  "pos": "noun",
+  "office_vi": "nhà kho",
+  "common_vi": "",
+  "example": "The warehouse staff are unloading boxes.",
+  "example_vi": "Nhân viên kho đang dỡ thùng hàng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-warranty",
+  "word": "warranty",
+  "pos": "noun",
+  "office_vi": "bảo hành",
+  "common_vi": "",
+  "example": "The printer comes with a two-year warranty.",
+  "example_vi": "Máy in được bảo hành hai năm.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-wholesale",
+  "word": "wholesale",
+  "pos": "adjective",
+  "office_vi": "bán sỉ",
+  "common_vi": "",
+  "example": "We buy coffee beans at wholesale prices.",
+  "example_vi": "Chúng tôi mua hạt cà phê với giá sỉ.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-withdraw",
+  "word": "withdraw",
+  "pos": "verb",
+  "office_vi": "rút (tiền); rút lui",
+  "common_vi": "",
+  "example": "You can withdraw cash at any branch.",
+  "example_vi": "Bạn có thể rút tiền mặt ở bất kỳ chi nhánh nào.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-appraisal",
+  "word": "appraisal",
+  "pos": "noun",
+  "office_vi": "đánh giá (năng lực nhân viên)",
+  "common_vi": "",
+  "example": "Annual performance appraisals start next week.",
+  "example_vi": "Đợt đánh giá năng lực hằng năm bắt đầu tuần sau.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-reception",
+  "word": "reception",
+  "pos": "noun",
+  "office_vi": "tiệc chiêu đãi; quầy lễ tân",
+  "common_vi": "",
+  "example": "A reception will follow the ceremony.",
+  "example_vi": "Sau buổi lễ sẽ có tiệc chiêu đãi.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-reservation",
+  "word": "reservation",
+  "pos": "noun",
+  "office_vi": "sự đặt chỗ",
+  "common_vi": "",
+  "example": "I'd like to confirm my reservation for Friday.",
+  "example_vi": "Tôi muốn xác nhận chỗ đã đặt cho thứ Sáu.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-luggage",
+  "word": "luggage",
+  "pos": "noun",
+  "office_vi": "hành lý",
+  "common_vi": "",
+  "example": "Please do not leave your luggage unattended.",
+  "example_vi": "Vui lòng không để hành lý không người trông.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-boarding-pass",
+  "word": "boarding pass",
+  "pos": "noun",
+  "office_vi": "thẻ lên máy bay",
+  "common_vi": "",
+  "example": "Show your boarding pass at the gate.",
+  "example_vi": "Xuất trình thẻ lên máy bay tại cổng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-delay",
+  "word": "delay",
+  "pos": "noun",
+  "office_vi": "sự chậm trễ",
+  "common_vi": "",
+  "example": "We apologize for the delay.",
+  "example_vi": "Chúng tôi xin lỗi vì sự chậm trễ.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-cancel",
+  "word": "cancel",
+  "pos": "verb",
+  "office_vi": "hủy",
+  "common_vi": "",
+  "example": "The flight was canceled due to heavy rain.",
+  "example_vi": "Chuyến bay bị hủy vì mưa lớn.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-confirm",
+  "word": "confirm",
+  "pos": "verb",
+  "office_vi": "xác nhận",
+  "common_vi": "",
+  "example": "Please confirm your attendance by email.",
+  "example_vi": "Vui lòng xác nhận tham dự qua email.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-schedule",
+  "word": "schedule",
+  "pos": "verb",
+  "office_vi": "lên lịch",
+  "common_vi": "",
+  "example": "The interview is scheduled for 10 a.m.",
+  "example_vi": "Buổi phỏng vấn được lên lịch lúc 10 giờ sáng.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-reschedule",
+  "word": "reschedule",
+  "pos": "verb",
+  "office_vi": "dời lịch",
+  "common_vi": "",
+  "example": "Can we reschedule the meeting to Monday?",
+  "example_vi": "Mình dời cuộc họp sang thứ Hai được không?",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-attendance",
+  "word": "attendance",
+  "pos": "noun",
+  "office_vi": "sự có mặt; số người tham dự",
+  "common_vi": "",
+  "example": "Attendance at the meeting is required.",
+  "example_vi": "Bắt buộc phải có mặt tại cuộc họp.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-headcount",
+  "word": "headcount",
+  "pos": "noun",
+  "office_vi": "số lượng nhân sự",
+  "common_vi": "",
+  "example": "We plan to increase headcount next year.",
+  "example_vi": "Chúng tôi dự định tăng số nhân sự năm sau.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-intern",
+  "word": "intern",
+  "pos": "noun",
+  "office_vi": "thực tập sinh",
+  "common_vi": "",
+  "example": "The interns will join the marketing team.",
+  "example_vi": "Các thực tập sinh sẽ vào nhóm marketing.",
+  "tags": [
+   "vocab"
+  ]
+ },
+ {
+  "id": "v-resume",
+  "word": "résumé",
+  "pos": "noun",
+  "office_vi": "sơ yếu lý lịch, CV",
+  "common_vi": "",
+  "example": "Please attach your résumé to the application.",
+  "example_vi": "Vui lòng đính kèm CV vào đơn ứng tuyển.",
+  "tags": [
+   "vocab"
+  ]
+ }
 ]

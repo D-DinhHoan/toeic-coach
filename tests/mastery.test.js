@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { weightForBox, progressForBox, widthForWord, todayWords, daysUntil, NEW_WEIGHT } from "../js/mastery.js";
+import { weightForBox, progressForBox, widthForWord, daysUntil, NEW_WEIGHT } from "../js/mastery.js";
 
 test("weight grows with box and clamps", () => {
   assert.equal(weightForBox(null), NEW_WEIGHT);
@@ -24,12 +24,6 @@ test("long words get condensed, short words wide", () => {
   assert.ok(widthForWord("headquarters") <= 50);
 });
 
-test("today words put due cards before new ones and respect the limit", () => {
-  const vocab = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }];
-  const cards = { b: { box: 1, due: "2026-12-18" }, c: { box: 2, due: "2026-12-30" } };
-  const ids = todayWords(vocab, cards, "2026-12-19", 3).map((v) => v.id);
-  assert.deepEqual(ids, ["b", "a", "d"]);
-});
 
 test("days until exam never negative", () => {
   assert.equal(daysUntil("2026-12-20", "2026-12-19"), 1);

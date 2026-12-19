@@ -42,6 +42,11 @@ export function markDay(uid, day, device) {
   setDoc(doc(api.db, "users", uid, "days", day), { device, openedAt: serverTimestamp() }, { merge: true }).catch(() => {});
 }
 
+export function saveCard(uid, id, card) {
+  const { doc, setDoc } = api.fs;
+  setDoc(doc(api.db, "users", uid, "cards", id), card).catch(() => {});
+}
+
 export async function loadProgress(uid) {
   const { collection, getDocs } = api.fs;
   const [cards, days] = await Promise.all([

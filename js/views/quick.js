@@ -1,10 +1,12 @@
-import { weightForBox, progressForBox, widthForWord, todayWords } from "../mastery.js";
+import { weightForBox, progressForBox, widthForWord } from "../mastery.js";
+import { buildSession } from "../srs.js";
 
 const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
 
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 
 function heroLine(entry) {
+  if (entry.kind === "grammar") return `Cấu trúc: <b>${escapeHtml(entry.meaning_vi)}</b>.`;
   const office = `Nghĩa công sở: <b>${escapeHtml(entry.office_vi)}</b>.`;
   return entry.common_vi ? `${office} Không phải <s>${escapeHtml(entry.common_vi)}</s> nha.` : office;
 }
@@ -53,24 +55,25 @@ function accountBlock(account) {
       <button class="link" type="button" data-action="sign-out">Đăng xuất</button></p>`;
 }
 
-export function renderQuick({ vocab, state, today, config, account }) {
-  const words = todayWords(vocab, state.cards, today, config.NEW_PER_DAY);
-  const remaining = words.filter((v) => !state.doneToday.includes(v.id));
-  const hero = remaining[0] || words[0] || vocab[0];
+export function renderQuick({ deck, state, today, config, account }) {
+  const remaining = buildSession(deck, state.cards, today, config.NEW_PER_DAY);
+  const done = deck.filter((v) => state.cards[v.id]?.lastReview === today && !remaining.includes(v));
+  const words = [...remaining, ...done].slice(0, 12);
+  const hero = remaining[0] || done[0] || deck[0];
   const heroBox = state.cards[hero.id]?.box ?? null;
-  const dueCount = words.filter((v) => state.cards[v.id]).length;
-  const newCount = words.length - dueCount;
+  const dueCount = remaining.filter((v) => state.cards[v.id]).length;
+  const newCount = remaining.length - dueCount;
   const minutes = Math.max(2, Math.round(remaining.length * 0.4));
   const boxText = heroBox == null ? "Từ mới" : `Hộp ${heroBox}/5`;
 
   const cells = words.map((v) => {
     const box = state.cards[v.id]?.box ?? null;
-    const done = state.doneToday.includes(v.id);
+    const isDone = done.includes(v);
     return `
-      <li class="${done ? "done" : ""}">
-        <a href="#/review/${v.id}" style="--w:${weightForBox(box)};--wd:${widthForWord(v.word)};--len:${v.word.length}">
-          <span class="w" lang="en">${escapeHtml(v.word)}</span>
-          <span class="mono">${done ? "Xong" : box == null ? "Mới" : `Hộp ${box}`}</span>
+      <li class="${isDone ? "done" : ""}">
+        <a href="#/review/${v.id}" style="--w:${weightForBox(box)};--wd:${widthForWord(v.front)};--len:${v.front.length}">
+          <span class="w" lang="en">${escapeHtml(v.front)}</span>
+          <span class="mono">${isDone ? "Xong" : box == null ? "Mới" : `Hộp ${box}`}</span>
         </a>
       </li>`;
   }).join("");
@@ -84,7 +87,7 @@ export function renderQuick({ vocab, state, today, config, account }) {
       <section class="account" aria-label="Tài khoản">${accountBlock(account)}</section>
       <section class="stage" aria-labelledby="hero-word">
         <div class="stage-body">
-          <h1 id="hero-word" class="word" lang="en" data-weight="${weightForBox(heroBox)}" data-progress="${progressForBox(heroBox)}" style="--w:100;--len:${hero.word.length};--wd:${widthForWord(hero.word)}">${escapeHtml(hero.word)}</h1>
+          <h1 id="hero-word" class="word" lang="en" data-weight="${weightForBox(heroBox)}" data-progress="${progressForBox(heroBox)}" style="--w:100;--len:${hero.front.length};--wd:${widthForWord(hero.front)}">${escapeHtml(hero.front)}</h1>
           <div class="axis" aria-hidden="true">
             <span class="mono">Mảnh 150</span>
             <div class="track" style="--p:0"><span class="fill"></span><span class="knob"></span></div>
@@ -93,7 +96,9 @@ export function renderQuick({ vocab, state, today, config, account }) {
         </div>
         <p class="readout mono">${escapeHtml(hero.id)} · ${boxText} · wght ${weightForBox(heroBox)} · <b>${dueCount} đến hạn, ${newCount} mới</b></p>
         <p class="meaning">${heroLine(hero)}</p>
-        <a class="primary" href="#/review">Học ngay · ${minutes} phút <span class="mono">${remaining.length} thẻ</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        ${remaining.length
+          ? `<a class="primary" href="#/review">Học ngay · ${minutes} phút <span class="mono">${remaining.length} thẻ</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
+          : `<a class="primary" href="#/review">Hôm nay ôn xong rồi <span class="mono">Lịch ôn</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`}
       </section>
       <section class="words" aria-labelledby="words-title">
         <div class="section-head"><h2 id="words-title">Từ hôm nay</h2><span class="mono">Nét càng đậm, càng thuộc</span></div>

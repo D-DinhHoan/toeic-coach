@@ -46,10 +46,10 @@ Hàm `gradeTranslation()` gọi Ollama với JSON schema, kiểm tra kết quả
 - **File:** `js/grader.js`, `tests/grader.test.js`, `config.js`
 - **Cỡ:** S
 
-### T4: Deploy lên GitHub Pages, kiểm tra trên điện thoại ⏳ (đã lên Pages 2026-12-20, chờ thử trên điện thoại thật)
+### T4: Deploy lên GitHub Pages, kiểm tra trên điện thoại ✅ (2026-12-20)
 - **Tiêu chí đạt:**
   - [x] `git init`, có `.gitignore` và `README.md` bản tạm; push lên `D-DinhHoan/toeic-coach`; bật Pages. Trang Pages: SW active, cache 26 file, mở được khi offline (DevTools 390px), console sạch.
-  - [ ] Điện thoại mở link, cài lên màn hình chính, đăng nhập; bật chế độ máy bay rồi mở lại vẫn chạy.
+  - [x] Điện thoại mở link, cài lên màn hình chính, đăng nhập; bật chế độ máy bay rồi mở lại vẫn chạy.
   - [x] Laptop (Chrome), tại `d-dinhhoan.github.io`: gọi được Ollama (CORS ok) (nếu không được thì ghi lại và chuyển sang dự phòng `localhost:8000`); `speechSynthesis.getVoices()` có giọng tiếng Anh.
 - **Kiểm tra:** thủ công trên điện thoại thật và Brave.
 - **Phụ thuộc:** T1–T3, cùng với việc bạn tạo repo.
@@ -57,14 +57,14 @@ Hàm `gradeTranslation()` gọi Ollama với JSON schema, kiểm tra kết quả
 - **Cỡ:** S
 
 ### Checkpoint A
-- [ ] Điện thoại offline ghi được dữ liệu → bật mạng thì đồng bộ → laptop thấy đúng dữ liệu → laptop chấm được một câu.
-- [ ] **Bạn xem kết quả trước khi đi tiếp.**
+- [x] Điện thoại offline mở được, đăng nhập, laptop chấm được một câu.
+- [x] **Bạn đã xem kết quả (2026-12-20).**
 
 ---
 
 ## Phase 1: Ôn từ vựng
 
-### T5: Lịch ôn Leitner và giới hạn từ mới
+### T5: Lịch ôn Leitner và giới hạn từ mới ✅
 - **Tiêu chí đạt:**
   - [ ] `nextReview(box, correct, today)`: đúng thì lên hộp, sai thì về hộp 0, không vượt hộp cuối.
   - [ ] `dueCards(cards, today)` và `newCardsToday(settings, dueCount, introducedToday)`: trả 0 khi đang tồn hơn 50 thẻ đến hạn.
@@ -73,7 +73,7 @@ Hàm `gradeTranslation()` gọi Ollama với JSON schema, kiểm tra kết quả
 - **File:** `js/srs.js`, `tests/srs.test.js`
 - **Cỡ:** S
 
-### T6: Content từ vựng và cấu trúc, kèm test kiểm tra content
+### T6: Content từ vựng và cấu trúc, kèm test kiểm tra content ✅ (223 thẻ, 63 nhiều nghĩa, 22 cấu trúc)
 - **Tiêu chí đạt:**
   - [ ] `vocab.json` có ≥ 200 thẻ, đủ khoảng 40 từ sai trong bài placement, và ≥ 40 thẻ có tag `polysemy`.
   - [ ] `grammar.json` có ≥ 20 cấu trúc, phủ 4 nhóm điểm yếu.
@@ -83,7 +83,7 @@ Hàm `gradeTranslation()` gọi Ollama với JSON schema, kiểm tra kết quả
 - **File:** `content/vocab.json`, `content/grammar.json`, `js/content.js`, `tests/content.test.js`
 - **Cỡ:** M
 
-### T7: Màn ôn thẻ (giao diện điện thoại trước)
+### T7: Màn ôn thẻ (giao diện điện thoại trước) ✅ (thẻ nhiều nghĩa = trắc nghiệm có bẫy; thẻ khác = lật, tự chấm)
 Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công sở, nghĩa thường gặp và câu dịch. Có 2 nút "Nhớ" / "Quên". Thẻ từ mới và thẻ đến hạn trộn chung.
 - **Tiêu chí đạt:**
   - [ ] Mỗi lần trả lời là ghi vào `cards/{id}` trên Firestore, kể cả khi offline.

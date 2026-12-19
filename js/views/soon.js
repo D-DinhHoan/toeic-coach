@@ -1,9 +1,4 @@
 const SOON = {
-  review: {
-    title: "Ôn thẻ",
-    body: "Lật thẻ, bấm Nhớ hay Quên. Từ nào nhớ thì nét đậm lên, quên thì về lại nét mảnh. Chạy được cả khi không có mạng.",
-    items: [["200 thẻ từ vựng công sở", "T6"], ["20 cấu trúc câu hay nhầm", "T6"], ["Màn ôn thẻ", "T7"]]
-  },
   reading: {
     title: "Reading",
     body: "Part 5, 6, 7 chấm tự động, có giải thích tiếng Việt. Dịch câu thì có AI trên laptop chấm.",
