@@ -15,8 +15,7 @@ function aiBlock(entry) {
   if (entry.grade === "grading") {
     return `
       <div class="ai-grade is-busy">
-        <p class="mono">AI đang chấm · khoảng 30 giây</p>
-        <div class="track busy"><span class="fill"></span></div>
+        <p class="mono">AI đang chấm · <b class="ai-elapsed">${Math.round((Date.now() - entry.startedAt) / 1000)}</b> / ~30 giây</p>
         <p class="ai-note">Bài đã được lưu. Bạn sang câu tiếp cũng được, AI vẫn chấm tiếp và tự lưu điểm.</p>
       </div>`;
   }
@@ -133,8 +132,14 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
       return refreshAi(entry);
     }
     entry.grade = "grading";
+    entry.startedAt = Date.now();
     refreshAi(entry);
+    const ticker = setInterval(() => {
+      const slot = alive && entries[index] === entry ? root.querySelector(".ai-elapsed") : null;
+      if (slot) slot.textContent = Math.round((Date.now() - entry.startedAt) / 1000);
+    }, 1000);
     const result = await gradeTranslation({ en: entry.item.en, reference_vi: entry.item.reference_vi }, entry.attempt.answerText, { url: config.OLLAMA_URL, model: config.MODEL });
+    clearInterval(ticker);
     if (result.status === "done") {
       entry.attempt = gradedAttempt(entry.attempt, result.ai);
       entry.ai = result.ai;

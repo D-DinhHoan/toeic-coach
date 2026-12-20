@@ -296,9 +296,7 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
 .ai-grade { display: grid; gap: 12px; padding-top: 14px; border-top: 1px solid var(--ink); background: var(--paper); }
 .ai-grade > .mono { color: var(--ink-2); }
 .ai-grade.is-busy > .mono { color: var(--blue); }
-.track.busy { overflow: hidden; }
-.track.busy .fill { width: 30%; animation: busy 1.4s var(--ease) infinite; }
-@keyframes busy { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.ai-elapsed { font-weight: 700; }
 .ai-note { font-size: 15px; color: var(--ink-2); }
 .ai-scores { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--divider); }
 .ai-scores div { padding: 10px 10px 12px; border-right: 1px solid var(--divider); border-bottom: 1px solid var(--divider); display: grid; gap: 4px; }
