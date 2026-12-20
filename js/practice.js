@@ -60,3 +60,29 @@ export function translateStats(attempts) {
   const average = graded.length ? Math.round((graded.reduce((sum, a) => sum + meanScore(a.ai), 0) / graded.length) * 10) / 10 : null;
   return { done: new Set(mine.map((a) => a.itemId)).size, pending: mine.filter((a) => a.status === "pending").length, graded: graded.length, average };
 }
+
+export function translationQueue(attempts) {
+  const jobs = Object.entries(attempts).filter(([, a]) => a.part === "translate").map(([id, attempt]) => ({ id, attempt }));
+  const pending = jobs.filter((j) => j.attempt.status === "pending").sort((x, y) => x.attempt.ts - y.attempt.ts);
+  const graded = jobs.filter((j) => j.attempt.status !== "pending").sort((x, y) => y.attempt.ts - x.attempt.ts);
+  return [...pending, ...graded];
+}
+
+export async function gradeAll(jobs, gradeOne, { onUpdate = () => {}, shouldStop = () => false } = {}) {
+  let done = 0;
+  let failed = 0;
+  for (const job of jobs) {
+    if (shouldStop()) return { done, failed, stopped: "user" };
+    onUpdate(job, "grading");
+    const result = await gradeOne(job);
+    if (result.status === "done") {
+      done += 1;
+      onUpdate(job, "done", result);
+    } else {
+      failed += 1;
+      onUpdate(job, "pending", result);
+      if (result.offline) return { done, failed, stopped: "offline" };
+    }
+  }
+  return { done, failed, stopped: shouldStop() ? "user" : null };
+}

@@ -131,12 +131,12 @@ Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công
 - **File:** `content/translate.json`, `js/views/translate.js`, `js/store.js`, `tests/content.test.js`
 - **Cỡ:** M
 
-### T11: Hàng chờ chấm
+### T11: Hàng chờ chấm ✅
 - **Tiêu chí đạt:**
-  - [ ] Mở app trên laptop thì gửi warm-up cho model, rồi hiện banner "N bài chờ chấm".
-  - [ ] Bấm "Chấm hết" thì chấm lần lượt từng bài và cập nhật trạng thái.
-  - [ ] Bài chấm lỗi vẫn giữ `pending`, không bị mất.
-  - [ ] Xem lại được kết quả chấm của từng bài.
+  - [x] Mở app trên laptop thì gửi warm-up cho model, rồi hiện banner "N bài chờ chấm".
+  - [x] Bấm "Chấm hết" thì chấm lần lượt từng bài và cập nhật trạng thái.
+  - [x] Bài chấm lỗi vẫn giữ `pending`, không bị mất.
+  - [x] Xem lại được kết quả chấm của từng bài.
 - **Kiểm tra:** thủ công theo Success Criteria 4 (tắt rồi bật Ollama).
 - **Phụ thuộc:** T10
 - **File:** `js/grader.js`, `js/views/translate.js`, `js/app.js`

@@ -297,6 +297,26 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
 .ai-grade > .mono { color: var(--ink-2); }
 .ai-grade.is-busy > .mono { color: var(--blue); }
 .ai-elapsed { font-weight: 700; }
+.reading-hub .queue-link { max-width: 720px; margin: 0 0 24px; }
+.queue .readout { padding: 0; margin: 4px 0 0; font-size: 11.5px; }
+.queue .queue-ai { width: fit-content; padding: 14px 0 18px; font-size: 16px; color: var(--ink-2); }
+.queue .queue-ai.is-ready { color: var(--blue); font-variation-settings: "wght" 600, "opsz" 16; }
+.queue > .primary, .queue > .secondary { max-width: 720px; margin: 0 0 28px; }
+.queue-list { list-style: none; max-width: 720px; border-top: 1px solid var(--ink); background: var(--paper); margin-bottom: 16px; }
+.queue .queue-list > li { display: block; padding: 0; border-bottom: 1px solid var(--divider); }
+.queue-list summary { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 14px 0; cursor: pointer; list-style: none; }
+.queue-list summary::-webkit-details-marker { display: none; }
+.queue-list summary:hover { background: var(--surface); }
+.queue-text { display: grid; gap: 4px; min-width: 0; }
+.queue-en { font-size: 17px; line-height: 1.4; font-variation-settings: "wght" 560, "opsz" 17; }
+.queue-mine { font-size: 15px; color: var(--ink-2); }
+.queue-status { color: var(--ink); white-space: nowrap; }
+.queue-list .is-pending .queue-status { color: var(--blue); }
+.queue-list details[open] summary { border-bottom: 1px solid var(--divider); }
+.queue-body { display: grid; gap: 14px; padding: 14px 0 20px; }
+.queue-body .translation { font-size: 18px; }
+.queue p.translation, .queue .tr-compare p, .queue .ai-grade p, .queue .explain { padding: 0; max-width: none; }
+.queue .tr-compare .mono:not(:first-child) { margin-top: 0; }
 .ai-note { font-size: 15px; color: var(--ink-2); }
 .ai-scores { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--divider); }
 .ai-scores div { padding: 10px 10px 12px; border-right: 1px solid var(--divider); border-bottom: 1px solid var(--divider); display: grid; gap: 4px; }
@@ -332,7 +352,7 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
 .quiz-recap .gap s { font-variation-settings: "wght" 400, "opsz" 16; }
 .quiz-recap .mono { color: var(--ink-2); }
 .quiz-recap .missed .mono { color: var(--ink); }
-.quiz-done .link { display: flex; align-items: center; width: fit-content; margin-top: 10px; background: var(--paper); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+.quiz-done .link, .queue .link { display: flex; align-items: center; width: fit-content; margin-top: 10px; background: var(--paper); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
 
 @media (min-width: 640px) {
   :root { --pad: 32px; }

@@ -1,6 +1,6 @@
 import { weightForRate, NEW_WEIGHT } from "../mastery.js";
-import { buildSet, makeTranslation, gradedAttempt } from "../practice.js";
-import { gradeTranslation, isOllamaReady } from "../grader.js";
+import { buildSet, makeTranslation, gradedAttempt, translationQueue, translateStats, gradeAll } from "../practice.js";
+import { gradeTranslation, isOllamaReady, warmUp } from "../grader.js";
 import { TAG_VI } from "./reading.js";
 
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
@@ -16,7 +16,7 @@ function aiBlock(entry) {
     return `
       <div class="ai-grade is-busy">
         <p class="mono">AI đang chấm · <b class="ai-elapsed">${Math.round((Date.now() - entry.startedAt) / 1000)}</b> / ~30 giây</p>
-        <p class="ai-note">Bài đã được lưu. Bạn sang câu tiếp cũng được, AI vẫn chấm tiếp và tự lưu điểm.</p>
+        ${entry.queue ? "" : `<p class="ai-note">Bài đã được lưu. Bạn sang câu tiếp cũng được, AI vẫn chấm tiếp và tự lưu điểm.</p>`}
       </div>`;
   }
   if (entry.grade === "done") {
@@ -207,5 +207,157 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
     alive = false;
     root.removeEventListener("click", onClick);
     document.removeEventListener("keydown", onKey);
+  };
+}
+
+const AI_STATE = {
+  checking: "Đang tìm AI trên laptop…",
+  warming: "Đang nạp model vào máy, lần đầu mất khoảng 10–20 giây…",
+  ready: "AI sẵn sàng",
+  offline: "Chưa thấy Ollama trên laptop. Bật Ollama rồi bấm Thử lại.",
+  phone: "Chấm bài cần laptop có Ollama. Ở đây bạn vẫn xem lại được bài đã chấm."
+};
+
+export function mountQueue(root, { items, attempts, device, config, onSave }) {
+  const byId = Object.fromEntries(items.map((item) => [item.id, item]));
+  const live = {};
+  let ai = device === "laptop" ? "checking" : "phone";
+  let running = false;
+  let stopAsked = false;
+  let progress = null;
+  let alive = true;
+
+  function rowEntry(job) {
+    const extra = live[job.id] || {};
+    const a = job.attempt;
+    const grade = extra.grade || (a.status === "done" ? "done" : "pending");
+    return { ...extra, grade, ai: a.ai, reason: extra.reason, queue: true };
+  }
+
+  function rowView(job, open) {
+    const item = byId[job.attempt.itemId];
+    const entry = rowEntry(job);
+    const status = entry.grade === "done" ? `${mean(entry.ai)}/10` : entry.grade === "grading" ? "Đang chấm" : "Chờ chấm";
+    return `
+      <li class="${entry.grade === "done" ? "" : "is-pending"}">
+        <details data-id="${job.id}" ${open ? "open" : ""}>
+          <summary>
+            <span class="queue-text">
+              <span class="queue-en" lang="en">${escapeHtml(item?.en || job.attempt.itemId)}</span>
+              <span class="queue-mine">${escapeHtml(job.attempt.answerText)}</span>
+            </span>
+            <span class="mono queue-status">${status}</span>
+          </summary>
+          <div class="queue-body">
+            <div class="tr-compare">
+              <p class="mono">Bản dịch chuẩn</p>
+              <p class="translation">${escapeHtml(item?.reference_vi || "")}</p>
+            </div>
+            ${item?.note_vi ? `<p class="explain">${rich(item.note_vi)}</p>` : ""}
+            <section class="ai-wrap">${aiBlock(entry)}</section>
+          </div>
+        </details>
+      </li>`;
+  }
+
+  function headView(stats) {
+    const average = stats.average;
+    const weight = average == null ? NEW_WEIGHT : weightForRate(average, 10);
+    let action = "";
+    if (running) {
+      action = `<button type="button" class="secondary wide" data-action="stop" ${stopAsked ? "disabled" : ""}>${stopAsked ? "Sẽ dừng sau bài này" : "Dừng sau bài này"}</button>`;
+    } else if (ai === "offline") {
+      action = `<button type="button" class="secondary wide" data-action="retry">Thử lại</button>`;
+    } else if (ai === "ready" && stats.pending) {
+      action = `<button type="button" class="primary" data-action="grade-all">Chấm hết ${stats.pending} bài <span class="mono">~${Math.max(1, Math.round((stats.pending * 30) / 60))} phút</span>${arrow}</button>`;
+    }
+    const line = running && progress ? `Đang chấm ${progress.at}/${progress.total}` : AI_STATE[ai];
+    return `
+      <h1 id="queue-title" class="word" style="--w:${weight};--len:8;--wd:72">Chấm bài</h1>
+      <p class="readout mono">${stats.pending} chờ chấm · ${stats.graded} đã chấm · ${average == null ? "chưa có điểm" : `TB ${average}/10`} · wght <b>${weight}</b></p>
+      <p class="queue-ai${ai === "ready" || running ? " is-ready" : ""}" role="status">${line}</p>
+      ${action}`;
+  }
+
+  function draw() {
+    if (!alive) return;
+    const open = new Set([...root.querySelectorAll("details[open]")].map((d) => d.dataset.id));
+    const jobs = translationQueue(attempts);
+    const stats = translateStats(attempts);
+    root.innerHTML = `
+      <section class="soon queue" aria-labelledby="queue-title">
+        ${headView(stats)}
+        ${jobs.length ? `<ol class="queue-list">${jobs.map((job) => rowView(job, open.has(job.id))).join("")}</ol>`
+          : `<p>Chưa có bài dịch nào. Vào Dịch câu làm vài câu nha.</p>`}
+        <a class="mono link" href="#/reading">Về Reading</a>
+      </section>`;
+  }
+
+  async function connect() {
+    if (device !== "laptop") return;
+    ai = "checking";
+    draw();
+    if (!(await isOllamaReady({ url: config.OLLAMA_URL }))) {
+      ai = "offline";
+      return draw();
+    }
+    ai = "warming";
+    draw();
+    ai = (await warmUp({ url: config.OLLAMA_URL, model: config.MODEL })) ? "ready" : "offline";
+    draw();
+  }
+
+  async function gradeEverything() {
+    const jobs = translationQueue(attempts).filter((job) => job.attempt.status === "pending" && byId[job.attempt.itemId]);
+    running = true;
+    stopAsked = false;
+    progress = { at: 0, total: jobs.length };
+    let ticker = null;
+    const result = await gradeAll(jobs, (job) => {
+      const item = byId[job.attempt.itemId];
+      return gradeTranslation({ en: item.en, reference_vi: item.reference_vi }, job.attempt.answerText, { url: config.OLLAMA_URL, model: config.MODEL });
+    }, {
+      shouldStop: () => stopAsked || !alive,
+      onUpdate: (job, state, res) => {
+        clearInterval(ticker);
+        if (state === "grading") {
+          progress.at += 1;
+          live[job.id] = { grade: "grading", startedAt: Date.now() };
+          ticker = setInterval(() => {
+            const slot = alive ? root.querySelector(`details[data-id="${job.id}"] .ai-elapsed`) : null;
+            if (slot) slot.textContent = Math.round((Date.now() - live[job.id].startedAt) / 1000);
+          }, 1000);
+        } else if (state === "done") {
+          delete live[job.id];
+          onSave(job.id, gradedAttempt(job.attempt, res.ai));
+        } else {
+          live[job.id] = { grade: "pending", reason: res.reason };
+        }
+        draw();
+      }
+    });
+    clearInterval(ticker);
+    running = false;
+    progress = null;
+    if (result.stopped === "offline") ai = "offline";
+    draw();
+  }
+
+  const onClick = (event) => {
+    const action = event.target.closest("[data-action]")?.dataset.action;
+    if (action === "grade-all" && !running && ai === "ready") gradeEverything();
+    if (action === "stop" && running) {
+      stopAsked = true;
+      draw();
+    }
+    if (action === "retry" && !running) connect();
+  };
+
+  root.addEventListener("click", onClick);
+  draw();
+  connect();
+  return () => {
+    alive = false;
+    root.removeEventListener("click", onClick);
   };
 }

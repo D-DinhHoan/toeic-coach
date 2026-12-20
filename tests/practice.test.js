@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildSet, partStats, makeAttempt, passageAttempts, flatten, makeTranslation, gradedAttempt, translateStats } from "../js/practice.js";
+import { buildSet, partStats, makeAttempt, passageAttempts, flatten, makeTranslation, gradedAttempt, translateStats, translationQueue, gradeAll } from "../js/practice.js";
 
 const items = Array.from({ length: 14 }, (_, i) => ({ id: `p5-${i}`, part: "part5", choices: ["a", "b", "c", "d"], answer: 0 }));
 const attempt = (itemId, correct, ts) => ({ itemId, part: "part5", correct, ts, status: "done" });
@@ -74,4 +74,31 @@ test("translation stats count pending work and average graded scores", () => {
   };
   assert.deepEqual(translateStats(attempts), { done: 2, pending: 1, graded: 2, average: 7.5 });
   assert.deepEqual(translateStats({}), { done: 0, pending: 0, graded: 0, average: null });
+});
+
+test("the queue lists pending translations oldest first, then graded ones newest first", () => {
+  const attempts = {
+    a: { itemId: "t-1", part: "translate", status: "done", ts: 1 },
+    b: { itemId: "t-2", part: "translate", status: "pending", ts: 5 },
+    c: { itemId: "t-3", part: "translate", status: "pending", ts: 2 },
+    d: { itemId: "t-4", part: "translate", status: "done", ts: 9 },
+    e: { itemId: "p5-1", part: "part5", ts: 3 }
+  };
+  assert.deepEqual(translationQueue(attempts).map((j) => j.id), ["c", "b", "d", "a"]);
+});
+
+test("grading all keeps failures pending and stops when the AI is unreachable", async () => {
+  const jobs = ["a", "b", "c", "d"].map((id) => ({ id }));
+  const replies = { a: { status: "done", ai: {} }, b: { status: "pending", reason: "schema" }, c: { status: "pending", offline: true }, d: { status: "done", ai: {} } };
+  const seen = [];
+  const result = await gradeAll(jobs, async (job) => replies[job.id], { onUpdate: (job, state) => seen.push(`${job.id}:${state}`) });
+  assert.deepEqual(result, { done: 1, failed: 2, stopped: "offline" });
+  assert.deepEqual(seen, ["a:grading", "a:done", "b:grading", "b:pending", "c:grading", "c:pending"]);
+});
+
+test("grading all can be stopped between jobs", async () => {
+  let calls = 0;
+  const result = await gradeAll([{ id: "a" }, { id: "b" }], async () => { calls += 1; return { status: "done", ai: {} }; }, { shouldStop: () => calls >= 1 });
+  assert.equal(calls, 1);
+  assert.deepEqual(result, { done: 1, failed: 0, stopped: "user" });
 });

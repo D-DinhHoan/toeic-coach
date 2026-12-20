@@ -5,7 +5,9 @@ import { loadContent } from "./content.js";
 import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
 import { mountReading } from "./views/reading.js";
-import { mountTranslate } from "./views/translate.js";
+import { mountTranslate, mountQueue } from "./views/translate.js";
+import { warmUp } from "./grader.js";
+import { translateStats } from "./practice.js";
 import { renderSoon, SOON_ROUTES } from "./views/soon.js";
 
 const config = self.APP_CONFIG;
@@ -43,6 +45,8 @@ function render() {
     settleQuick(view);
   } else if (route === "review") {
     unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
+  } else if (route === "reading" && param === "queue") {
+    unmount = mountQueue(view, { items: content.translate, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading" && param === "translate") {
     unmount = mountTranslate(view, { items: content.translate, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading") {
@@ -52,6 +56,13 @@ function render() {
   }
   const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent;
   document.title = route === "quick" || !label ? config.APP_NAME : `${label} · ${config.APP_NAME}`;
+}
+
+let warmed = false;
+function warmIfPending() {
+  if (warmed || device !== "laptop" || !translateStats(state.attempts).pending) return;
+  warmed = true;
+  warmUp({ url: config.OLLAMA_URL, model: config.MODEL });
 }
 
 async function connectStore() {
@@ -79,6 +90,7 @@ async function connectStore() {
       clearLocal(kind);
     }
     state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts };
+    warmIfPending();
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, progress.days), online: navigator.onLine };
     if (!["review", "reading"].includes(parseRoute().route) || !parseRoute().param) render();
   });
@@ -111,6 +123,7 @@ async function start() {
     return;
   }
   render();
+  warmIfPending();
   if (account.status === "loading") connectStore();
   window.addEventListener("hashchange", () => { render(); view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
   let resizeTimer;

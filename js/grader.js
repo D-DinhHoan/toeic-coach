@@ -90,7 +90,7 @@ export async function gradeTranslation(item, answer, { url, model, fetchImpl = f
     try {
       text = await generate(prompt, { url, model, fetchImpl, timeoutMs });
     } catch (error) {
-      return { status: "pending", reason: `Chưa gọi được AI trên máy (${error.message}).` };
+      return { status: "pending", offline: true, reason: `Chưa gọi được AI trên máy (${error.message}).` };
     }
     const ai = parseGrade(text);
     if (ai) return { status: "done", ai };

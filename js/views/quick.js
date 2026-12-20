@@ -1,5 +1,6 @@
 import { weightForBox, progressForBox, widthForWord } from "../mastery.js";
 import { buildSession } from "../srs.js";
+import { translateStats } from "../practice.js";
 
 const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
 
@@ -30,7 +31,7 @@ function pendingBlock(count) {
   if (!count) {
     return `<div class="pending empty"><strong>Không có bài nào chờ chấm</strong><p>Bài dịch làm trên điện thoại sẽ nằm đây cho tới khi laptop chấm xong.</p></div>`;
   }
-  return `<a class="pending" href="#/reading"><strong>${count} bài dịch chờ chấm</strong><p>Mở app trên laptop có Ollama là chấm được hết.</p></a>`;
+  return `<a class="pending" href="#/reading/queue"><strong>${count} bài dịch chờ chấm</strong><p>Bấm vào để xem lại và chấm hết. Chấm cần laptop có Ollama.</p></a>`;
 }
 
 function accountBlock(account) {
@@ -107,7 +108,7 @@ export function renderQuick({ deck, state, today, config, account }) {
       <section class="panel" aria-labelledby="scores-title">
         <div class="section-head"><h2 id="scores-title">Điểm của bạn</h2><span class="mono">Thang 10</span></div>
         ${SCORE_LABELS.map((pair) => scoreRow(pair, state.scores, config.BASELINE)).join("")}
-        ${pendingBlock(state.pending)}
+        ${pendingBlock(translateStats(state.attempts).pending)}
       </section>
     </div>`;
 }

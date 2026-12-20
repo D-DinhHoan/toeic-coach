@@ -48,6 +48,7 @@ function hubView(content, attempts) {
     <section class="soon reading-hub" aria-labelledby="hub-title">
       <h1 id="hub-title" class="sr-only">Reading</h1>
       <ol class="parts">${rows}${translateRow}</ol>
+      ${tr.done ? `<a class="primary queue-link" href="#/reading/queue">${tr.pending ? `Chấm ${tr.pending} bài dịch đang chờ` : "Xem lại bài dịch đã chấm"}${arrow}</a>` : ""}
     </section>`;
 }
 

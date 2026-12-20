@@ -64,3 +64,9 @@ test("ollama readiness is a quick yes or no that never throws", async () => {
   assert.equal(await isOllamaReady({ url: "http://x", fetchImpl: async () => ({ ok: false }) }), false);
   assert.equal(await isOllamaReady({ url: "http://x", fetchImpl: async () => { throw new TypeError("Failed to fetch"); } }), false);
 });
+
+test("an unreachable AI is reported as offline so a batch can stop early", async () => {
+  const result = await gradeTranslation({ en: "x", reference_vi: "y" }, "z", { url: "http://x", model: "m", fetchImpl: async () => { throw new TypeError("Failed to fetch"); } });
+  assert.equal(result.status, "pending");
+  assert.equal(result.offline, true);
+});
