@@ -81,6 +81,22 @@ export function checkPassages(list, part) {
   return problems;
 }
 
+export function checkTranslations(list) {
+  if (!Array.isArray(list)) return ["translate: không phải danh sách"];
+  const problems = [];
+  const seen = new Set();
+  list.forEach((t, index) => {
+    const at = `translate[${index}]`;
+    for (const field of ["id", "en", "reference_vi", "note_vi"]) if (typeof t[field] !== "string" || !t[field].trim()) problems.push(`${at}: thiếu ${field}`);
+    if (!t.id?.startsWith("t-")) problems.push(`${at}: id sai tiền tố`);
+    if (seen.has(t.id)) problems.push(`${at}: trùng id ${t.id}`);
+    seen.add(t.id);
+    if (!["B1", "B2", "B2+"].includes(t.level)) problems.push(`${at}: level phải là B1, B2 hoặc B2+`);
+    if (!Array.isArray(t.tags) || !t.tags.length || t.tags.some((tag) => !ERROR_TAGS.includes(tag))) problems.push(`${at}: tags lạ`);
+  });
+  return problems;
+}
+
 export function toDeck(vocab, grammar) {
   const words = vocab.map((v) => ({ ...v, kind: "vocab", front: v.word }));
   const patterns = grammar.map((g) => ({ ...g, kind: "grammar", front: g.pattern }));
@@ -93,6 +109,6 @@ export function toDeck(vocab, grammar) {
 }
 
 export async function loadContent(fetchImpl = fetch) {
-  const [vocab, grammar, part5, part6, part7] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
-  return { vocab, grammar, part5, part6, part7, deck: toDeck(vocab, grammar) };
+  const [vocab, grammar, part5, part6, part7, translate] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7", "translate"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
+  return { vocab, grammar, part5, part6, part7, translate, deck: toDeck(vocab, grammar) };
 }

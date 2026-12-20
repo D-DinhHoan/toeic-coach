@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseGrade, gradeTranslation, buildPrompt, warmUp } from "../js/grader.js";
+import { parseGrade, gradeTranslation, buildPrompt, warmUp, isOllamaReady } from "../js/grader.js";
 
 const item = { en: "The board is considering moving the headquarters.", reference_vi: "Hội đồng quản trị đang cân nhắc chuyển trụ sở chính." };
 const good = { vocab: 4, grammar: 3, context: 2, reference_vi: "Hội đồng quản trị…", errors: [{ span: "board", tag: "polysemy", explain_vi: "hội đồng quản trị" }], praise_vi: "Khá lắm" };
@@ -57,4 +57,10 @@ test("prompt carries the sentence, the answer and the learner weaknesses", () =>
   assert.match(prompt, /The board is considering/);
   assert.match(prompt, /Cái bảng/);
   assert.match(prompt, /chủ động\/bị động/);
+});
+
+test("ollama readiness is a quick yes or no that never throws", async () => {
+  assert.equal(await isOllamaReady({ url: "http://x", fetchImpl: async () => ({ ok: true }) }), true);
+  assert.equal(await isOllamaReady({ url: "http://x", fetchImpl: async () => ({ ok: false }) }), false);
+  assert.equal(await isOllamaReady({ url: "http://x", fetchImpl: async () => { throw new TypeError("Failed to fetch"); } }), false);
 });

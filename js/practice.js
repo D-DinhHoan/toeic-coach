@@ -40,3 +40,23 @@ export function passageAttempts(passages, attempts) {
 }
 
 export const flatten = (passages) => passages.flatMap((p) => p.questions.map((q) => ({ ...q, part: p.part, passage: p })));
+
+export function makeTranslation(item, answer, device, ts = Date.now()) {
+  return {
+    id: `${ts.toString(36)}-${item.id}`,
+    attempt: { itemId: item.id, part: "translate", ts, device, answerText: answer.trim(), status: "pending" }
+  };
+}
+
+const meanScore = (ai) => (ai.vocab + ai.grammar + ai.context) / 3;
+
+export function gradedAttempt(attempt, ai) {
+  return { ...attempt, status: "done", ai, correct: meanScore(ai) >= 7 };
+}
+
+export function translateStats(attempts) {
+  const mine = Object.values(attempts).filter((a) => a.part === "translate");
+  const graded = mine.filter((a) => a.status === "done" && a.ai);
+  const average = graded.length ? Math.round((graded.reduce((sum, a) => sum + meanScore(a.ai), 0) / graded.length) * 10) / 10 : null;
+  return { done: new Set(mine.map((a) => a.itemId)).size, pending: mine.filter((a) => a.status === "pending").length, graded: graded.length, average };
+}

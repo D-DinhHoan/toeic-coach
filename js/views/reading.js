@@ -1,11 +1,11 @@
 import { weightForRate, widthForWord } from "../mastery.js";
-import { buildSet, partStats, makeAttempt, passageAttempts, flatten } from "../practice.js";
+import { buildSet, partStats, makeAttempt, passageAttempts, flatten, translateStats } from "../practice.js";
 
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
 const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
 const LETTERS = ["A", "B", "C", "D"];
-const TAG_VI = {
+export const TAG_VI = {
   voice: "Chủ động / bị động", "disguised-opener": "Đảo ngữ đầu câu", conditional: "Câu điều kiện", causative: "Nhờ, sai khiến",
   polysemy: "Từ nhiều nghĩa", vocab: "Từ vựng công sở", scope: "Phạm vi", structure: "Ngữ pháp câu",
   insert: "Chèn câu", detail: "Tìm chi tiết", inference: "Suy luận", purpose: "Mục đích bài"
@@ -33,13 +33,21 @@ function hubView(content, attempts) {
         </a>
       </li>`;
   }).join("");
+  const tr = translateStats(attempts);
+  const trWeight = tr.average == null ? weightForRate(0, 0) : weightForRate(tr.average, 10);
+  const translateRow = `
+      <li>
+        <a class="part-row" href="#/reading/translate">
+          <h2 class="word" style="--w:${trWeight};--wd:${widthForWord("Dịch câu")}">Dịch câu</h2>
+          <p class="readout mono">Đã dịch ${tr.done}/${content.translate.length} câu · ${tr.pending} chờ chấm · ${tr.average == null ? "chưa có điểm" : `TB ${tr.average}/10`} · wght <b>${trWeight}</b></p>
+          <p class="part-desc">Dịch câu công sở sang tiếng Việt. Nộp là thấy ngay bản dịch chuẩn, AI trên laptop chấm 3 cột điểm và chỉ ra lỗi.</p>
+          <span class="part-cta mono">Dịch 5 câu · ~8 phút${arrow}</span>
+        </a>
+      </li>`;
   return `
     <section class="soon reading-hub" aria-labelledby="hub-title">
       <h1 id="hub-title" class="sr-only">Reading</h1>
-      <ol class="parts">${rows}</ol>
-      <ul>
-        <li><span>Dịch câu, AI chấm</span><span class="mono">Sắp có · bước 10</span></li>
-      </ul>
+      <ol class="parts">${rows}${translateRow}</ol>
     </section>`;
 }
 

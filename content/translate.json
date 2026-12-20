@@ -1,0 +1,833 @@
+[
+ {
+  "id": "t-0001",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "en": "The meeting has been moved to Thursday afternoon.",
+  "reference_vi": "Cuộc họp đã được dời sang chiều thứ Năm.",
+  "note_vi": "*Has been moved* là bị động: cuộc họp **được** dời, không tự dời."
+ },
+ {
+  "id": "t-0002",
+  "level": "B1",
+  "tags": [
+   "scope",
+   "vocab"
+  ],
+  "en": "Please send me the invoice by the end of the week.",
+  "reference_vi": "Vui lòng gửi tôi hóa đơn chậm nhất vào cuối tuần.",
+  "note_vi": "**By + mốc thời gian** = chậm nhất là. *Invoice* = hóa đơn."
+ },
+ {
+  "id": "t-0003",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "Our company will launch a new product next month.",
+  "reference_vi": "Công ty chúng tôi sẽ ra mắt sản phẩm mới vào tháng sau.",
+  "note_vi": "**Launch** ở đây = tung ra, ra mắt sản phẩm."
+ },
+ {
+  "id": "t-0004",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "The board approved the budget for next year.",
+  "reference_vi": "Hội đồng quản trị đã duyệt ngân sách cho năm sau.",
+  "note_vi": "**Board** = hội đồng quản trị, không phải *cái bảng*."
+ },
+ {
+  "id": "t-0005",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "Sales declined sharply in the second quarter.",
+  "reference_vi": "Doanh số sụt giảm mạnh trong quý hai.",
+  "note_vi": "**Decline** = sụt giảm (không phải từ chối). **Quarter** = quý."
+ },
+ {
+  "id": "t-0006",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "All employees must wear their ID badges at work.",
+  "reference_vi": "Mọi nhân viên phải đeo thẻ nhân viên khi làm việc.",
+  "note_vi": "*ID badge* = thẻ nhân viên đeo trước ngực."
+ },
+ {
+  "id": "t-0007",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "en": "The new printer is easy to use but expensive to repair.",
+  "reference_vi": "Máy in mới dễ dùng nhưng sửa thì tốn kém.",
+  "note_vi": "*Easy to use* / *expensive to repair*: tính từ + to V, nghĩa là dùng thì dễ, sửa thì đắt."
+ },
+ {
+  "id": "t-0008",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "We need to hire two more people for the sales team.",
+  "reference_vi": "Chúng tôi cần tuyển thêm hai người cho đội bán hàng.",
+  "note_vi": "**Hire** = tuyển (người), không phải *thuê nhà*."
+ },
+ {
+  "id": "t-0009",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "The shipment arrived two days late because of bad weather.",
+  "reference_vi": "Lô hàng đến trễ hai ngày vì thời tiết xấu.",
+  "note_vi": "**Shipment** = lô hàng."
+ },
+ {
+  "id": "t-0010",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Customers can return items within 30 days of purchase.",
+  "reference_vi": "Khách hàng có thể trả hàng trong vòng 30 ngày kể từ ngày mua.",
+  "note_vi": "*Within 30 days of purchase* = trong vòng 30 ngày kể từ lúc mua."
+ },
+ {
+  "id": "t-0011",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "The manager asked me to check the figures again.",
+  "reference_vi": "Quản lý bảo tôi kiểm tra lại các số liệu.",
+  "note_vi": "**Figures** = số liệu, không phải *hình vẽ*."
+ },
+ {
+  "id": "t-0012",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "en": "The training session will be held in Room 3.",
+  "reference_vi": "Buổi đào tạo sẽ được tổ chức ở phòng 3.",
+  "note_vi": "*Will be held* = sẽ **được** tổ chức (bị động)."
+ },
+ {
+  "id": "t-0013",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Our office is closed on public holidays.",
+  "reference_vi": "Văn phòng chúng tôi đóng cửa vào các ngày lễ.",
+  "note_vi": "*Public holidays* = ngày lễ (nghỉ theo quy định)."
+ },
+ {
+  "id": "t-0014",
+  "level": "B1",
+  "tags": [
+   "voice",
+   "vocab"
+  ],
+  "en": "She was promoted to team leader last month.",
+  "reference_vi": "Cô ấy được thăng chức lên trưởng nhóm vào tháng trước.",
+  "note_vi": "*Was promoted* = **được** thăng chức. Không dịch là *quảng bá*."
+ },
+ {
+  "id": "t-0015",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "The firm has offices in Hanoi and Da Nang.",
+  "reference_vi": "Công ty có văn phòng ở Hà Nội và Đà Nẵng.",
+  "note_vi": "**Firm** (danh từ) = công ty, không phải *chắc chắn*."
+ },
+ {
+  "id": "t-0016",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Please fill out this form before your interview.",
+  "reference_vi": "Vui lòng điền vào mẫu này trước buổi phỏng vấn.",
+  "note_vi": "*Fill out a form* = điền biểu mẫu."
+ },
+ {
+  "id": "t-0017",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "The price includes breakfast and airport pickup.",
+  "reference_vi": "Giá đã bao gồm bữa sáng và đưa đón sân bay.",
+  "note_vi": "*Airport pickup* = dịch vụ đón ở sân bay."
+ },
+ {
+  "id": "t-0018",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "We were not able to meet the deadline.",
+  "reference_vi": "Chúng tôi đã không kịp hạn chót.",
+  "note_vi": "**Meet the deadline** = kịp hạn, không phải *gặp hạn chót*."
+ },
+ {
+  "id": "t-0019",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "en": "The elevator is being repaired, so please use the stairs.",
+  "reference_vi": "Thang máy đang được sửa, nên vui lòng đi cầu thang bộ.",
+  "note_vi": "*Is being repaired* = **đang được** sửa (bị động tiếp diễn)."
+ },
+ {
+  "id": "t-0020",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "The conference room can hold up to 20 people.",
+  "reference_vi": "Phòng họp chứa được tối đa 20 người.",
+  "note_vi": "**Hold** ở đây = chứa được, không phải *cầm*. *Up to* = tối đa."
+ },
+ {
+  "id": "t-0021",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Mr. Lam will be in charge of the new project.",
+  "reference_vi": "Anh Lâm sẽ phụ trách dự án mới.",
+  "note_vi": "*Be in charge of* = phụ trách."
+ },
+ {
+  "id": "t-0022",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "The company covers the cost of your training.",
+  "reference_vi": "Công ty chi trả chi phí đào tạo cho bạn.",
+  "note_vi": "**Cover the cost** = chi trả, không phải *che*."
+ },
+ {
+  "id": "t-0023",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Our customer service team is available around the clock.",
+  "reference_vi": "Đội chăm sóc khách hàng của chúng tôi làm việc suốt ngày đêm.",
+  "note_vi": "**Around the clock** = 24/24, suốt ngày đêm. Cụm này bạn từng sai trong bài test đầu vào."
+ },
+ {
+  "id": "t-0024",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Many customers have complained about the long waiting time.",
+  "reference_vi": "Nhiều khách hàng đã phàn nàn về thời gian chờ lâu.",
+  "note_vi": "*Complain about* = phàn nàn về."
+ },
+ {
+  "id": "t-0025",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "en": "The report must be signed by the department head.",
+  "reference_vi": "Báo cáo phải được trưởng phòng ký.",
+  "note_vi": "*Must be signed by* = phải **được** … ký. Người ký là trưởng phòng, không phải báo cáo."
+ },
+ {
+  "id": "t-0026",
+  "level": "B1",
+  "tags": [
+   "conditional",
+   "vocab"
+  ],
+  "en": "If you have any questions, please contact the front desk.",
+  "reference_vi": "Nếu bạn có thắc mắc gì, vui lòng liên hệ quầy lễ tân.",
+  "note_vi": "**Front desk** = quầy lễ tân. Cụm này bạn từng sai trong bài test đầu vào."
+ },
+ {
+  "id": "t-0027",
+  "level": "B1",
+  "tags": [
+   "voice",
+   "vocab"
+  ],
+  "en": "The workshop was postponed because the speaker was sick.",
+  "reference_vi": "Buổi hội thảo bị hoãn vì diễn giả bị ốm.",
+  "note_vi": "*Was postponed* = **bị** hoãn. *Workshop* = buổi hội thảo, buổi tập huấn."
+ },
+ {
+  "id": "t-0028",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "We offer a 10 percent discount to new members.",
+  "reference_vi": "Chúng tôi giảm giá 10% cho hội viên mới.",
+  "note_vi": "*Offer a discount* = giảm giá."
+ },
+ {
+  "id": "t-0029",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "en": "The factory produces about 500 chairs a day.",
+  "reference_vi": "Nhà máy sản xuất khoảng 500 chiếc ghế mỗi ngày.",
+  "note_vi": "*A day* = mỗi ngày."
+ },
+ {
+  "id": "t-0030",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "Please read the terms carefully before you sign the contract.",
+  "reference_vi": "Vui lòng đọc kỹ các điều khoản trước khi ký hợp đồng.",
+  "note_vi": "**Terms** = điều khoản, không phải *học kỳ*."
+ },
+ {
+  "id": "t-0031",
+  "level": "B2",
+  "tags": [
+   "voice",
+   "polysemy"
+  ],
+  "en": "The board is considering opening a new branch in Can Tho.",
+  "reference_vi": "Hội đồng quản trị đang cân nhắc mở chi nhánh mới ở Cần Thơ.",
+  "note_vi": "*Is considering* là **chủ động**: HĐQT **đang** cân nhắc, không phải *được* cân nhắc. **Branch** = chi nhánh."
+ },
+ {
+  "id": "t-0032",
+  "level": "B2",
+  "tags": [
+   "voice"
+  ],
+  "en": "The new policy is expected to reduce costs by 15 percent.",
+  "reference_vi": "Chính sách mới được dự kiến sẽ giảm chi phí 15%.",
+  "note_vi": "**Be expected to** = được dự kiến sẽ. *By 15 percent* = mức giảm 15%."
+ },
+ {
+  "id": "t-0033",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "en": "Had we known about the strike, we would have changed the delivery date.",
+  "reference_vi": "Nếu biết trước về cuộc đình công, chúng tôi đã đổi ngày giao hàng.",
+  "note_vi": "**Had we known** = *If we had known*: đảo ngữ của điều kiện loại 3."
+ },
+ {
+  "id": "t-0034",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "en": "Were it not for the new software, we would need two more accountants.",
+  "reference_vi": "Nếu không có phần mềm mới, chúng tôi sẽ cần thêm hai kế toán.",
+  "note_vi": "**Were it not for** = nếu không có (ở hiện tại)."
+ },
+ {
+  "id": "t-0035",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "en": "Should you have any problems with the device, call our hotline.",
+  "reference_vi": "Nếu bạn gặp vấn đề gì với thiết bị, hãy gọi đường dây nóng.",
+  "note_vi": "**Should you have** = *If you have*. Không dịch là *bạn nên*."
+ },
+ {
+  "id": "t-0036",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "voice"
+  ],
+  "en": "Provided that the weather is good, the event will be held outdoors.",
+  "reference_vi": "Với điều kiện thời tiết tốt, sự kiện sẽ được tổ chức ngoài trời.",
+  "note_vi": "**Provided that** = với điều kiện là, không phải *được cung cấp*."
+ },
+ {
+  "id": "t-0037",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "en": "Given the rising costs, we have decided to increase our prices.",
+  "reference_vi": "Xét đến việc chi phí tăng, chúng tôi đã quyết định tăng giá.",
+  "note_vi": "**Given + danh từ** = xét đến, vì. Không phải *được cho*."
+ },
+ {
+  "id": "t-0038",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "en": "Following the merger, several managers left the company.",
+  "reference_vi": "Sau vụ sáp nhập, một số quản lý đã rời công ty.",
+  "note_vi": "**Following** = sau (khi), không phải *đi theo*."
+ },
+ {
+  "id": "t-0039",
+  "level": "B2",
+  "tags": [
+   "causative"
+  ],
+  "en": "We had the documents translated into Japanese.",
+  "reference_vi": "Chúng tôi đã cho người dịch tài liệu sang tiếng Nhật.",
+  "note_vi": "**Have + vật + V3** = nhờ, thuê người khác làm. Chúng tôi **không tự** dịch."
+ },
+ {
+  "id": "t-0040",
+  "level": "B2",
+  "tags": [
+   "causative"
+  ],
+  "en": "The manager got the IT team to update all the computers.",
+  "reference_vi": "Quản lý đã cho đội IT cập nhật toàn bộ máy tính.",
+  "note_vi": "**Get + người + to V** = bảo, nhờ ai làm gì."
+ },
+ {
+  "id": "t-0041",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "The company recalled thousands of phones because of a battery problem.",
+  "reference_vi": "Công ty đã thu hồi hàng nghìn điện thoại vì lỗi pin.",
+  "note_vi": "**Recall** = thu hồi sản phẩm, không phải *nhớ lại*."
+ },
+ {
+  "id": "t-0042",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "en": "The CEO addressed the staff's concerns during the meeting.",
+  "reference_vi": "CEO đã giải đáp những lo ngại của nhân viên trong cuộc họp.",
+  "note_vi": "**Address concerns** = giải quyết, trả lời các lo ngại."
+ },
+ {
+  "id": "t-0043",
+  "level": "B2",
+  "tags": [
+   "scope",
+   "vocab"
+  ],
+  "en": "Only employees with a valid pass may enter the warehouse.",
+  "reference_vi": "Chỉ những nhân viên có thẻ ra vào còn hiệu lực mới được vào kho.",
+  "note_vi": "**Only** áp cho cả cụm *employees with a valid pass*: chỉ nhóm này mới được vào. *Valid* = còn hiệu lực."
+ },
+ {
+  "id": "t-0044",
+  "level": "B2",
+  "tags": [
+   "voice"
+  ],
+  "en": "The contract was signed after months of negotiations.",
+  "reference_vi": "Hợp đồng được ký sau nhiều tháng đàm phán.",
+  "note_vi": "*Was signed* = **được** ký."
+ },
+ {
+  "id": "t-0045",
+  "level": "B2",
+  "tags": [
+   "scope"
+  ],
+  "en": "Our sales figures are much better than those of last year.",
+  "reference_vi": "Doanh số của chúng tôi tốt hơn nhiều so với năm ngoái.",
+  "note_vi": "**Much + so sánh hơn** = hơn nhiều. *Those of last year* = doanh số năm ngoái."
+ },
+ {
+  "id": "t-0046",
+  "level": "B2",
+  "tags": [
+   "voice",
+   "vocab"
+  ],
+  "en": "The proposal will be reviewed by the committee next week.",
+  "reference_vi": "Đề xuất sẽ được ủy ban xem xét vào tuần sau.",
+  "note_vi": "*Will be reviewed by* = sẽ **được** … xem xét. *Proposal* = đề xuất, *committee* = ủy ban."
+ },
+ {
+  "id": "t-0047",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "The supplier failed to deliver the equipment on schedule.",
+  "reference_vi": "Nhà cung cấp đã không giao thiết bị đúng tiến độ.",
+  "note_vi": "**Fail to + V** = đã không làm được, không phải *thất bại trong việc*. *On schedule* = đúng tiến độ."
+ },
+ {
+  "id": "t-0048",
+  "level": "B2",
+  "tags": [
+   "vocab",
+   "voice"
+  ],
+  "en": "A thorough audit of the accounts will be carried out in May.",
+  "reference_vi": "Một cuộc kiểm toán kỹ lưỡng các tài khoản sẽ được tiến hành vào tháng Năm.",
+  "note_vi": "**Thorough** = kỹ lưỡng, **audit** = kiểm toán. *Carry out* = tiến hành."
+ },
+ {
+  "id": "t-0049",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Exchange rate fluctuations have affected our profits this year.",
+  "reference_vi": "Biến động tỷ giá hối đoái đã ảnh hưởng đến lợi nhuận của chúng tôi năm nay.",
+  "note_vi": "**Exchange rate** = tỷ giá hối đoái, **fluctuation** = biến động."
+ },
+ {
+  "id": "t-0050",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Shareholders will receive the quarterly report by e-mail.",
+  "reference_vi": "Cổ đông sẽ nhận báo cáo quý qua e-mail.",
+  "note_vi": "**Shareholder** = cổ đông, **quarterly** = hằng quý. *By e-mail* = qua e-mail (không phải *chậm nhất*)."
+ },
+ {
+  "id": "t-0051",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "The contractor submitted the lowest bid for the renovation.",
+  "reference_vi": "Nhà thầu đã nộp giá thầu thấp nhất cho việc cải tạo.",
+  "note_vi": "**Contractor** = nhà thầu, **bid** = giá thầu, **renovation** = cải tạo."
+ },
+ {
+  "id": "t-0052",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Faulty equipment caused a two-hour disruption to our operations.",
+  "reference_vi": "Thiết bị lỗi đã gây gián đoạn hoạt động của chúng tôi trong hai tiếng.",
+  "note_vi": "**Faulty** = bị lỗi, **disruption** = sự gián đoạn, **operations** = hoạt động (kinh doanh)."
+ },
+ {
+  "id": "t-0053",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "The hotel was fully booked, so we had to find another place to stay.",
+  "reference_vi": "Khách sạn đã kín phòng, nên chúng tôi phải tìm chỗ ở khác.",
+  "note_vi": "*Fully booked* = kín chỗ, hết phòng."
+ },
+ {
+  "id": "t-0054",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Applicants must have the qualifications listed in the job description.",
+  "reference_vi": "Ứng viên phải có các bằng cấp được nêu trong bản mô tả công việc.",
+  "note_vi": "**Qualifications** = bằng cấp, trình độ. *Listed* = được liệt kê."
+ },
+ {
+  "id": "t-0055",
+  "level": "B2",
+  "tags": [
+   "voice"
+  ],
+  "en": "The software update will be installed automatically overnight.",
+  "reference_vi": "Bản cập nhật phần mềm sẽ được cài tự động qua đêm.",
+  "note_vi": "*Will be installed* = sẽ **được** cài."
+ },
+ {
+  "id": "t-0056",
+  "level": "B2",
+  "tags": [
+   "conditional",
+   "voice"
+  ],
+  "en": "Unless the parts arrive today, production will be delayed.",
+  "reference_vi": "Nếu hôm nay linh kiện không về, việc sản xuất sẽ bị chậm lại.",
+  "note_vi": "**Unless** = nếu … không. *Parts* = linh kiện."
+ },
+ {
+  "id": "t-0057",
+  "level": "B2",
+  "tags": [
+   "conditional"
+  ],
+  "en": "If the client had approved the design earlier, we would have finished by now.",
+  "reference_vi": "Nếu khách hàng duyệt thiết kế sớm hơn, giờ này chúng tôi đã làm xong rồi.",
+  "note_vi": "Điều kiện loại 3: chuyện **đã không xảy ra**. *By now* = tính đến giờ."
+ },
+ {
+  "id": "t-0058",
+  "level": "B2",
+  "tags": [
+   "polysemy",
+   "vocab"
+  ],
+  "en": "The firm's management has decided to suspend all business travel.",
+  "reference_vi": "Ban lãnh đạo công ty đã quyết định tạm dừng mọi chuyến công tác.",
+  "note_vi": "**Management** = ban lãnh đạo, **suspend** = tạm dừng, *business travel* = đi công tác."
+ },
+ {
+  "id": "t-0059",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "The brand is popular among young customers in big cities.",
+  "reference_vi": "Thương hiệu này được ưa chuộng trong giới khách hàng trẻ ở các thành phố lớn.",
+  "note_vi": "**Brand** = thương hiệu."
+ },
+ {
+  "id": "t-0060",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Goods must clear customs before they can be delivered.",
+  "reference_vi": "Hàng hóa phải được thông quan trước khi có thể giao.",
+  "note_vi": "**Customs** = hải quan. *Clear customs* = thông quan, không phải *khách hàng*."
+ },
+ {
+  "id": "t-0061",
+  "level": "B2",
+  "tags": [
+   "voice",
+   "vocab"
+  ],
+  "en": "The sponsorship deal will be announced at a press conference.",
+  "reference_vi": "Hợp đồng tài trợ sẽ được công bố tại một buổi họp báo.",
+  "note_vi": "**Sponsorship** = tài trợ. *Will be announced* = sẽ **được** công bố."
+ },
+ {
+  "id": "t-0062",
+  "level": "B2",
+  "tags": [
+   "voice",
+   "vocab"
+  ],
+  "en": "Trucks are unloaded at the back of the building.",
+  "reference_vi": "Xe tải được dỡ hàng ở phía sau tòa nhà.",
+  "note_vi": "**Unload** = dỡ hàng. *Are unloaded* = **được** dỡ hàng."
+ },
+ {
+  "id": "t-0063",
+  "level": "B2",
+  "tags": [
+   "scope",
+   "polysemy"
+  ],
+  "en": "We will extend the deadline by one week.",
+  "reference_vi": "Chúng tôi sẽ gia hạn thêm một tuần.",
+  "note_vi": "**Extend** = gia hạn. **By + khoảng thời gian** = thêm (một tuần), khác với *by + mốc thời gian* = chậm nhất."
+ },
+ {
+  "id": "t-0064",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "en": "Our headquarters will move to District 7 next spring.",
+  "reference_vi": "Trụ sở chính của chúng tôi sẽ chuyển về Quận 7 vào mùa xuân tới.",
+  "note_vi": "**Headquarters** = trụ sở chính. Luôn có *s* nhưng vẫn chỉ một trụ sở."
+ },
+ {
+  "id": "t-0065",
+  "level": "B2",
+  "tags": [
+   "polysemy",
+   "voice"
+  ],
+  "en": "The minutes of the meeting were sent to all participants.",
+  "reference_vi": "Biên bản cuộc họp đã được gửi cho tất cả người tham dự.",
+  "note_vi": "**Minutes** = biên bản cuộc họp, không phải *phút*."
+ },
+ {
+  "id": "t-0066",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener"
+  ],
+  "en": "Not until the contract was signed did the client agree to pay the deposit.",
+  "reference_vi": "Mãi đến khi hợp đồng được ký, khách hàng mới đồng ý trả tiền đặt cọc.",
+  "note_vi": "**Not until … did** = mãi đến khi … mới."
+ },
+ {
+  "id": "t-0067",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener",
+   "conditional",
+   "voice"
+  ],
+  "en": "Had the shipment been inspected properly, the faulty parts would have been found earlier.",
+  "reference_vi": "Nếu lô hàng được kiểm tra đúng cách, các linh kiện lỗi đã được phát hiện sớm hơn.",
+  "note_vi": "**Had + S + been V3** = *If the shipment had been inspected*: điều kiện loại 3, bị động."
+ },
+ {
+  "id": "t-0068",
+  "level": "B2+",
+  "tags": [
+   "voice",
+   "structure"
+  ],
+  "en": "The project, which was originally scheduled to end in March, is now expected to run until June.",
+  "reference_vi": "Dự án, vốn ban đầu dự kiến kết thúc vào tháng Ba, giờ được dự kiến kéo dài đến tháng Sáu.",
+  "note_vi": "*Was scheduled to* và *is expected to* đều là bị động. *Run until* = kéo dài đến."
+ },
+ {
+  "id": "t-0069",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener"
+  ],
+  "en": "Rarely has the company received so many complaints in such a short time.",
+  "reference_vi": "Hiếm khi công ty nhận nhiều lời phàn nàn như vậy trong thời gian ngắn như thế.",
+  "note_vi": "**Rarely + đảo ngữ** = hiếm khi."
+ },
+ {
+  "id": "t-0070",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener",
+   "polysemy"
+  ],
+  "en": "Should the board decline the offer, the merger will not go ahead.",
+  "reference_vi": "Nếu hội đồng quản trị từ chối lời đề nghị, vụ sáp nhập sẽ không được tiến hành.",
+  "note_vi": "**Should + S** = nếu. Ở câu này **decline + tân ngữ** lại nghĩa là **từ chối**, khác với *sales declined* (sụt giảm)."
+ },
+ {
+  "id": "t-0071",
+  "level": "B2+",
+  "tags": [
+   "structure",
+   "polysemy"
+  ],
+  "en": "The firm, which had been struggling for years, finally turned a profit last quarter.",
+  "reference_vi": "Công ty, vốn đã chật vật nhiều năm, cuối cùng cũng có lãi vào quý trước.",
+  "note_vi": "*Turn a profit* = bắt đầu có lãi. *Firm* = công ty, *quarter* = quý."
+ },
+ {
+  "id": "t-0072",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener"
+  ],
+  "en": "Having reviewed all the bids, the committee chose a local contractor.",
+  "reference_vi": "Sau khi xem xét tất cả các hồ sơ dự thầu, ủy ban đã chọn một nhà thầu địa phương.",
+  "note_vi": "**Having + V3** đầu câu = sau khi đã làm gì. Người xem xét là *the committee*."
+ },
+ {
+  "id": "t-0073",
+  "level": "B2+",
+  "tags": [
+   "voice",
+   "structure"
+  ],
+  "en": "The new system, once fully installed, will allow staff to work from any branch.",
+  "reference_vi": "Hệ thống mới, một khi được cài đặt hoàn chỉnh, sẽ cho phép nhân viên làm việc ở bất kỳ chi nhánh nào.",
+  "note_vi": "*Once fully installed* = *once it is fully installed*: bị động rút gọn."
+ },
+ {
+  "id": "t-0074",
+  "level": "B2+",
+  "tags": [
+   "causative"
+  ],
+  "en": "Customers who have their orders delivered before noon will receive a small gift.",
+  "reference_vi": "Khách hàng nào được giao hàng trước buổi trưa sẽ nhận một món quà nhỏ.",
+  "note_vi": "**Have + vật + V3**: đơn hàng **được** giao cho khách. Khách không tự giao."
+ },
+ {
+  "id": "t-0075",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener",
+   "voice"
+  ],
+  "en": "Under no circumstances should confidential files be taken out of the office.",
+  "reference_vi": "Trong bất kỳ trường hợp nào, tài liệu mật cũng không được mang ra khỏi văn phòng.",
+  "note_vi": "**Under no circumstances + đảo ngữ** = tuyệt đối không. *Be taken out* là bị động."
+ },
+ {
+  "id": "t-0076",
+  "level": "B2+",
+  "tags": [
+   "polysemy",
+   "conditional",
+   "voice"
+  ],
+  "en": "The figures suggest that demand will continue to decline unless prices are lowered.",
+  "reference_vi": "Các số liệu cho thấy nhu cầu sẽ tiếp tục sụt giảm trừ khi giá được hạ xuống.",
+  "note_vi": "*Figures* = số liệu, *suggest* = cho thấy, *decline* = sụt giảm, *unless* = trừ khi."
+ },
+ {
+  "id": "t-0077",
+  "level": "B2+",
+  "tags": [
+   "structure",
+   "scope"
+  ],
+  "en": "It was not the price but the poor service that made customers leave.",
+  "reference_vi": "Không phải giá cả mà chính dịch vụ kém đã khiến khách hàng bỏ đi.",
+  "note_vi": "**It was … that** nhấn mạnh. *Not A but B* = không phải A mà là B."
+ },
+ {
+  "id": "t-0078",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener",
+   "vocab"
+  ],
+  "en": "Following a thorough investigation, the company admitted that the products were flawed.",
+  "reference_vi": "Sau một cuộc điều tra kỹ lưỡng, công ty đã thừa nhận sản phẩm có lỗi.",
+  "note_vi": "**Following** = sau khi. **Flawed** = có lỗi, khuyết điểm (từ *flaw*)."
+ },
+ {
+  "id": "t-0079",
+  "level": "B2+",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "en": "Were the bank to raise interest rates again, many small firms would struggle to repay their loans.",
+  "reference_vi": "Nếu ngân hàng lại tăng lãi suất, nhiều công ty nhỏ sẽ chật vật để trả nợ vay.",
+  "note_vi": "**Were + S + to V** = *If S were to V*: giả định ở tương lai."
+ },
+ {
+  "id": "t-0080",
+  "level": "B2+",
+  "tags": [
+   "voice",
+   "scope",
+   "vocab"
+  ],
+  "en": "The fraudulent invoices were only discovered after an external audit had been conducted.",
+  "reference_vi": "Các hóa đơn gian lận chỉ bị phát hiện sau khi một cuộc kiểm toán độc lập được tiến hành.",
+  "note_vi": "**Fraudulent** = gian lận. **Only** đi với *after …*: mãi sau đó mới bị phát hiện."
+ }
+]

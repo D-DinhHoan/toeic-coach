@@ -15,12 +15,12 @@ const SHELL = [
   "js/grader.js",
   "js/views/quick.js",
   "js/views/soon.js",
-  "js/views/review.js", "js/views/reading.js", "js/practice.js",
+  "js/views/review.js", "js/views/reading.js", "js/views/translate.js", "js/practice.js",
   "js/srs.js",
   "js/review.js",
   "js/content.js",
   "content/vocab.json",
-  "content/grammar.json", "content/part5.json", "content/part6.json", "content/part7.json",
+  "content/grammar.json", "content/part5.json", "content/part6.json", "content/part7.json", "content/translate.json",
   "assets/fonts/roboto-flex-latin.woff2",
   "assets/fonts/roboto-flex-latin-ext.woff2",
   "assets/fonts/roboto-flex-vietnamese.woff2",
@@ -35,7 +35,7 @@ const SDK = "https://www.gstatic.com/firebasejs/13.5.1";
 const SDK_FILES = ["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map((file) => `${SDK}/${file}`);
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...SHELL, ...SDK_FILES])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...SHELL.map((url) => new Request(url, { cache: "reload" })), ...SDK_FILES])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {

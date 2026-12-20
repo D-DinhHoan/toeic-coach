@@ -1,0 +1,206 @@
+import { weightForRate, NEW_WEIGHT } from "../mastery.js";
+import { buildSet, makeTranslation, gradedAttempt } from "../practice.js";
+import { gradeTranslation, isOllamaReady } from "../grader.js";
+import { TAG_VI } from "./reading.js";
+
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
+const SET_SIZE = 5;
+const SCORES = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ngữ cảnh"]];
+const mean = (ai) => Math.round(((ai.vocab + ai.grammar + ai.context) / 3) * 10) / 10;
+
+function aiBlock(entry) {
+  if (entry.grade === "checking") return `<div class="ai-grade"><p class="mono">Đang tìm AI trên laptop…</p></div>`;
+  if (entry.grade === "grading") {
+    return `
+      <div class="ai-grade is-busy">
+        <p class="mono">AI đang chấm · khoảng 30 giây</p>
+        <div class="track busy"><span class="fill"></span></div>
+        <p class="ai-note">Bài đã được lưu. Bạn sang câu tiếp cũng được, AI vẫn chấm tiếp và tự lưu điểm.</p>
+      </div>`;
+  }
+  if (entry.grade === "done") {
+    const ai = entry.ai;
+    return `
+      <div class="ai-grade">
+        <dl class="ai-scores">
+          ${SCORES.map(([key, label]) => `<div><dt class="mono">${label}</dt><dd class="mono">${ai[key]}</dd></div>`).join("")}
+        </dl>
+        ${ai.errors.length ? `<ol class="ai-errors">${ai.errors.map((e) => `
+          <li><span class="err-span" lang="en">${escapeHtml(e.span)}</span><span class="mono">${TAG_VI[e.tag] || e.tag}</span><p>${escapeHtml(e.explain_vi)}</p></li>`).join("")}</ol>` : `<p class="ai-note">AI không thấy lỗi nào.</p>`}
+        ${ai.praise_vi ? `<p class="ai-praise">${escapeHtml(ai.praise_vi)}</p>` : ""}
+        <p class="ai-note">AI 4B đôi khi chấm hoặc khen chưa chuẩn. Luôn đối chiếu với bản dịch chuẩn ở trên.</p>
+      </div>`;
+  }
+  return `
+    <div class="ai-grade">
+      <p class="mono">Chờ chấm</p>
+      <p class="ai-note">${escapeHtml(entry.reason || "Bài đã được lưu. Mở app trên laptop có Ollama để AI chấm.")}</p>
+    </div>`;
+}
+
+export function mountTranslate(root, { items, attempts, device, config, onSave }) {
+  let queue = buildSet(items, attempts, SET_SIZE);
+  let entries = [];
+  let index = 0;
+  let alive = true;
+
+  function stageView(item, entry) {
+    return `
+      <section class="review-stage" aria-labelledby="tr-sentence">
+        <h1 class="sr-only">Dịch câu ${index + 1}</h1>
+        <p id="tr-sentence" class="sentence" lang="en">${escapeHtml(item.en)}</p>
+        <p class="readout mono">${escapeHtml(item.id)} · ${escapeHtml(item.level)}${entry ? ` · ${item.tags.map((t) => TAG_VI[t]).join(" · ")}` : ""}</p>
+      </section>`;
+  }
+
+  function questionView(item) {
+    const entry = entries[index];
+    const last = index === queue.length - 1;
+    const answer = !entry
+      ? `
+        <label class="field-label mono" for="tr-input">Bản dịch của bạn</label>
+        <textarea id="tr-input" class="tr-input" rows="4" lang="vi" autocomplete="off" spellcheck="false" placeholder="Gõ bản dịch tiếng Việt…"></textarea>
+        <p class="answer-hint">Dịch cả câu cho đúng ý, không cần giống từng chữ.</p>
+        <button type="button" class="primary" data-action="submit">Nộp bài <span class="mono key-hint">Ctrl+Enter</span>${arrow}</button>`
+      : `
+        <div class="tr-compare">
+          <p class="mono">Bạn dịch</p>
+          <p class="tr-mine">${escapeHtml(entry.attempt.answerText)}</p>
+          <p class="mono">Bản dịch chuẩn</p>
+          <p class="translation">${escapeHtml(item.reference_vi)}</p>
+        </div>
+        <p class="explain">${rich(item.note_vi)}</p>
+        <section class="ai-wrap" aria-live="polite">${aiBlock(entry)}</section>
+        <button type="button" class="primary" data-action="next">${last ? "Xem kết quả" : "Câu tiếp"} <span class="mono key-hint">Enter</span>${arrow}</button>`;
+    return `
+      <div class="review quiz translate">
+        <div class="review-progress">
+          <span class="mono">Câu ${index + 1}/${queue.length}</span>
+          <div class="track" style="--p:${index / queue.length}"><span class="fill"></span></div>
+          <a class="mono link" href="#/reading">Dừng</a>
+        </div>
+        ${stageView(item, entry)}
+        <section class="review-answer">${answer}</section>
+      </div>`;
+  }
+
+  function summaryView() {
+    const graded = entries.filter((e) => e.grade === "done");
+    const pending = entries.length - graded.length;
+    const average = graded.length ? Math.round((graded.reduce((sum, e) => sum + mean(e.ai), 0) / graded.length) * 10) / 10 : null;
+    const title = average == null ? "Xong" : String(average);
+    const weight = average == null ? NEW_WEIGHT : weightForRate(average, 10);
+    return `
+      <section class="soon review-done quiz-done" aria-labelledby="done-title">
+        <h1 id="done-title" class="word" style="--w:${weight};--len:${title.length};--wd:110">${title}</h1>
+        <p>Bạn vừa dịch ${entries.length} câu${graded.length ? `, AI đã chấm ${graded.length} câu (điểm trung bình ${average}/10)` : ""}.${pending ? ` Còn ${pending} câu chờ chấm, mở app trên laptop có Ollama là AI chấm được.` : ""}</p>
+        <ol class="quiz-recap">
+          ${entries.map((e) => `
+            <li class="${e.grade === "done" && e.attempt.correct ? "" : "missed"}">
+              <span class="recap-sentence"><span lang="en">${escapeHtml(e.item.en)}</span><br>${escapeHtml(e.attempt.answerText)}</span>
+              <span class="mono">${e.grade === "done" ? `${mean(e.ai)}/10` : e.grade === "grading" ? "Đang chấm" : "Chờ chấm"}</span>
+            </li>`).join("")}
+        </ol>
+        <button type="button" class="primary" data-action="again">Dịch ${SET_SIZE} câu nữa${arrow}</button>
+        <a class="mono link" href="#/reading">Về Reading</a>
+      </section>`;
+  }
+
+  function draw() {
+    if (!alive) return;
+    root.innerHTML = !queue.length
+      ? `<section class="soon"><p>Chưa tải được câu dịch. Mở lại app khi có mạng nha.</p></section>`
+      : index >= queue.length ? summaryView() : questionView(queue[index]);
+  }
+
+  function refreshAi(entry) {
+    if (!alive) return;
+    if (index >= queue.length) return draw();
+    if (entries[index] !== entry) return;
+    const slot = root.querySelector(".ai-wrap");
+    if (slot) slot.innerHTML = aiBlock(entry);
+  }
+
+  async function grade(entry) {
+    if (device !== "laptop") return;
+    entry.grade = "checking";
+    refreshAi(entry);
+    if (!(await isOllamaReady({ url: config.OLLAMA_URL }))) {
+      entry.grade = "pending";
+      entry.reason = "Chưa thấy Ollama trên laptop, bài được lưu để chấm sau. Bật Ollama rồi vào lại là chấm được.";
+      return refreshAi(entry);
+    }
+    entry.grade = "grading";
+    refreshAi(entry);
+    const result = await gradeTranslation({ en: entry.item.en, reference_vi: entry.item.reference_vi }, entry.attempt.answerText, { url: config.OLLAMA_URL, model: config.MODEL });
+    if (result.status === "done") {
+      entry.attempt = gradedAttempt(entry.attempt, result.ai);
+      entry.ai = result.ai;
+      entry.grade = "done";
+      onSave(entry.id, entry.attempt);
+    } else {
+      entry.grade = "pending";
+      entry.reason = result.reason;
+    }
+    refreshAi(entry);
+  }
+
+  function submit() {
+    const input = root.querySelector("#tr-input");
+    const text = input?.value.trim();
+    if (!text) {
+      input?.focus();
+      return;
+    }
+    const item = queue[index];
+    const { id, attempt } = makeTranslation(item, text, device);
+    onSave(id, attempt);
+    const entry = { id, item, attempt, grade: device === "laptop" ? "checking" : "pending" };
+    entries[index] = entry;
+    draw();
+    root.querySelector(".tr-compare")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    root.querySelector('[data-action="next"]')?.focus({ preventScroll: true });
+    grade(entry);
+  }
+
+  function act(action) {
+    if (action === "submit" && !entries[index]) submit();
+    if (action === "next" && entries[index]) {
+      index += 1;
+      draw();
+      window.scrollTo(0, 0);
+      root.querySelector("#tr-input")?.focus({ preventScroll: true });
+    }
+    if (action === "again") {
+      queue = buildSet(items, attempts, SET_SIZE);
+      entries = [];
+      index = 0;
+      draw();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  const onClick = (event) => {
+    const target = event.target.closest("[data-action]");
+    if (target && root.contains(target)) act(target.dataset.action);
+  };
+  const onKey = (event) => {
+    if (event.key !== "Enter" || index >= queue.length) return;
+    const inInput = event.target.closest?.("textarea");
+    if (inInput && (event.ctrlKey || event.metaKey)) act("submit");
+    else if (!inInput && entries[index] && !event.ctrlKey && !event.metaKey && !event.altKey) act("next");
+    else return;
+    event.preventDefault();
+  };
+
+  root.addEventListener("click", onClick);
+  document.addEventListener("keydown", onKey);
+  draw();
+  return () => {
+    alive = false;
+    root.removeEventListener("click", onClick);
+    document.removeEventListener("keydown", onKey);
+  };
+}

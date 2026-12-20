@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkVocab, checkGrammar, checkQuestions, checkPassages, toDeck } from "../js/content.js";
+import { checkVocab, checkGrammar, checkQuestions, checkPassages, checkTranslations, toDeck } from "../js/content.js";
 
 const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const vocab = load("content/vocab.json");
@@ -9,6 +9,7 @@ const grammar = load("content/grammar.json");
 const part5 = load("content/part5.json");
 const part6 = load("content/part6.json");
 const part7 = load("content/part7.json");
+const translate = load("content/translate.json");
 
 const PLACEMENT_MISSES = ["invoice", "front desk", "unload", "board", "headquarters", "suspend", "customs", "shipment", "brand", "proposal", "committee", "contractor", "bid", "faulty", "equipment", "merger", "workshop", "deadline", "audit", "sponsorship", "terms", "extend", "fluctuation", "exchange rate", "management", "postpone", "facility", "qualifications", "outline", "shareholder", "decline", "quarterly", "around the clock", "renovation", "disruption", "operations", "flaw", "recall", "thorough", "firm", "fraudulent", "meet", "cover", "launch", "promote"];
 
@@ -86,4 +87,18 @@ test("passage checker catches missing blanks, prompts and translations", () => {
   assert.ok(problems.some((p) => p.includes("translation_vi")));
   const noPrompt = [{ ...bad[0], id: "p7-x", part: "part7", translation_vi: ["t"], questions: [{ ...bad[0].questions[0], id: "p7-x-1" }, { ...bad[0].questions[0], id: "p7-x-2", prompt: "Why?" }] }];
   assert.ok(checkPassages(noPrompt, "part7").some((p) => p.includes("prompt")));
+});
+
+test("translation bank has 80+ sentences from B1 to B2+ covering the weak spots", () => {
+  assert.deepEqual(checkTranslations(translate), []);
+  assert.ok(translate.length >= 80, `translate ${translate.length}`);
+  for (const level of ["B1", "B2", "B2+"]) assert.ok(translate.some((t) => t.level === level), level);
+  const tags = new Set(translate.flatMap((t) => t.tags));
+  for (const tag of ["voice", "disguised-opener", "causative", "conditional", "polysemy"]) assert.ok(tags.has(tag), tag);
+});
+
+test("translation checker catches missing reference and bad level", () => {
+  const problems = checkTranslations([{ id: "t-1", level: "C2", en: "Hi.", reference_vi: "", note_vi: "x", tags: ["vocab"] }]);
+  assert.ok(problems.some((p) => p.includes("reference_vi")));
+  assert.ok(problems.some((p) => p.includes("level")));
 });

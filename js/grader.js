@@ -111,3 +111,12 @@ export async function warmUp({ url, model, fetchImpl = fetch } = {}) {
     return false;
   }
 }
+
+export async function isOllamaReady({ url, fetchImpl = fetch } = {}) {
+  try {
+    const response = await fetchImpl(`${url}/api/tags`, { signal: AbortSignal.timeout(1500) });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}

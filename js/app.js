@@ -5,6 +5,7 @@ import { loadContent } from "./content.js";
 import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
 import { mountReading } from "./views/reading.js";
+import { mountTranslate } from "./views/translate.js";
 import { renderSoon, SOON_ROUTES } from "./views/soon.js";
 
 const config = self.APP_CONFIG;
@@ -13,7 +14,7 @@ const today = todayIso();
 const isDemo = new URLSearchParams(location.search).has("demo");
 const device = matchMedia("(min-width: 1024px)").matches ? "laptop" : "phone";
 let state = loadState(isDemo, today);
-let content = { deck: [], part5: [], part6: [], part7: [] };
+let content = { deck: [], part5: [], part6: [], part7: [], translate: [] };
 let account = { status: isDemo || !config.FIREBASE ? "local" : "loading", online: navigator.onLine };
 let unmount = null;
 
@@ -42,6 +43,8 @@ function render() {
     settleQuick(view);
   } else if (route === "review") {
     unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
+  } else if (route === "reading" && param === "translate") {
+    unmount = mountTranslate(view, { items: content.translate, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading") {
     unmount = mountReading(view, { part: param, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else {

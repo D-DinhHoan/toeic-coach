@@ -121,11 +121,11 @@ Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công
 - **File:** `content/part6.json`, `content/part7.json`, `js/views/reading.js`, `tests/content.test.js`
 - **Cỡ:** M
 
-### T10: Dịch câu, lưu bài chờ chấm
+### T10: Dịch câu, lưu bài chờ chấm ✅
 - **Tiêu chí đạt:**
-  - [ ] `translate.json` có ≥ 80 câu, từ B1 đến B2+, gắn tags.
-  - [ ] Nộp bài thì hiện bản dịch tham chiếu ngay, và lưu attempt với `status: "pending"`.
-  - [ ] Đang trên laptop và Ollama sẵn sàng thì chấm luôn.
+  - [x] `translate.json` có ≥ 80 câu, từ B1 đến B2+, gắn tags.
+  - [x] Nộp bài thì hiện bản dịch tham chiếu ngay, và lưu attempt với `status: "pending"`.
+  - [x] Đang trên laptop và Ollama sẵn sàng thì chấm luôn.
 - **Kiểm tra:** `node --test` và thủ công trên điện thoại và laptop.
 - **Phụ thuộc:** T3, T7
 - **File:** `content/translate.json`, `js/views/translate.js`, `js/store.js`, `tests/content.test.js`

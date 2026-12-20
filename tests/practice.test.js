@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildSet, partStats, makeAttempt, passageAttempts, flatten } from "../js/practice.js";
+import { buildSet, partStats, makeAttempt, passageAttempts, flatten, makeTranslation, gradedAttempt, translateStats } from "../js/practice.js";
 
 const items = Array.from({ length: 14 }, (_, i) => ({ id: `p5-${i}`, part: "part5", choices: ["a", "b", "c", "d"], answer: 0 }));
 const attempt = (itemId, correct, ts) => ({ itemId, part: "part5", correct, ts, status: "done" });
@@ -49,4 +49,29 @@ test("flatten keeps question order and links each question to its passage and pa
   assert.deepEqual(qs.map((q) => q.id), ["p6-1-1", "p6-1-2", "p6-2-1", "p6-2-2"]);
   assert.equal(qs[2].passage, passages[1]);
   assert.equal(makeAttempt(qs[0], 0, "laptop", 5).attempt.part, "part6");
+});
+
+test("a translation is saved as pending with the learner's text", () => {
+  const { id, attempt: a } = makeTranslation({ id: "t-0001" }, "  Cuộc họp đã được dời.  ", "phone", 9);
+  assert.ok(id.endsWith("-t-0001"));
+  assert.deepEqual(a, { itemId: "t-0001", part: "translate", ts: 9, device: "phone", answerText: "Cuộc họp đã được dời.", status: "pending" });
+});
+
+test("grading marks the attempt done and right only when the mean score reaches 7", () => {
+  const base = { itemId: "t-1", part: "translate", ts: 1, status: "pending", answerText: "x" };
+  const good = gradedAttempt(base, { vocab: 8, grammar: 7, context: 6.5, errors: [] });
+  assert.equal(good.status, "done");
+  assert.equal(good.correct, true);
+  assert.equal(gradedAttempt(base, { vocab: 5, grammar: 7, context: 6, errors: [] }).correct, false);
+});
+
+test("translation stats count pending work and average graded scores", () => {
+  const attempts = {
+    a: { itemId: "t-1", part: "translate", status: "pending", ts: 1 },
+    b: { itemId: "t-2", part: "translate", status: "done", ts: 2, ai: { vocab: 6, grammar: 8, context: 7 } },
+    c: { itemId: "t-2", part: "translate", status: "done", ts: 3, ai: { vocab: 8, grammar: 8, context: 8 } },
+    d: { itemId: "p5-1", part: "part5", correct: true, ts: 4 }
+  };
+  assert.deepEqual(translateStats(attempts), { done: 2, pending: 1, graded: 2, average: 7.5 });
+  assert.deepEqual(translateStats({}), { done: 0, pending: 0, graded: 0, average: null });
 });
