@@ -161,11 +161,11 @@ Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công
 - **File:** `content/listening.json`, `js/views/listening.js`, `tests/content.test.js`, `style.css`
 - **Cỡ:** M
 
-### T13: Writing
+### T13: Writing ✅
 - **Tiêu chí đạt:**
-  - [ ] `writing.json` có 10 đề viết câu với từ cho sẵn, 4 đề email, 4 đề viết ý kiến.
-  - [ ] Có prompt chấm riêng cho Writing (vẫn ra 3 cột điểm và danh sách lỗi), dùng chung hàng chờ `pending`.
-  - [ ] Writing không xuất hiện trong màn "Học nhanh".
+  - [x] `writing.json` có 10 đề viết câu với từ cho sẵn, 4 đề email, 4 đề viết ý kiến.
+  - [x] Có prompt chấm riêng cho Writing (vẫn ra 3 cột điểm và danh sách lỗi), dùng chung hàng chờ `pending`.
+  - [x] Writing không xuất hiện trong màn "Học nhanh".
 - **Kiểm tra:** `node --test` và thủ công.
 - **Phụ thuộc:** T11
 - **File:** `content/writing.json`, `js/views/writing.js`, `js/grader.js`, `tests/grader.test.js`

@@ -47,7 +47,7 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 
 ### Phase 3: Listening và Writing
 - [x] T12: Listening Part 2/3/4 (58 bài), chọn giọng và tốc độ
-- [ ] T13: Writing (18 đề), AI chấm
+- [x] T13: Writing (18 đề), AI chấm
 
 ### Phase 4: Học nhanh và tiến độ
 - [ ] T14: Màn "Học nhanh" tự chọn bài tiếp theo

@@ -1,4 +1,4 @@
-import { ERROR_TAGS } from "./grader.js";
+import { ERROR_TAGS, countWords, missingWords } from "./grader.js";
 
 export const QUIZ_TAGS = [...ERROR_TAGS, "insert", "detail", "inference", "purpose", "wh", "yesno", "request", "statement", "choice", "gist", "next", "implied"];
 
@@ -146,6 +146,31 @@ export function checkTranslations(list) {
   return problems;
 }
 
+const WRITING_KINDS = { sentence: 10, email: 4, opinion: 4 };
+
+export function checkWriting(list) {
+  if (!Array.isArray(list)) return ["writing: không phải danh sách"];
+  const problems = [];
+  const seen = new Set();
+  list.forEach((w, index) => {
+    const at = `writing[${index}]`;
+    if (!w.id?.startsWith("w-") || w.part !== "writing") problems.push(`${at}: id hoặc part sai`);
+    if (seen.has(w.id)) problems.push(`${at}: trùng id ${w.id}`);
+    seen.add(w.id);
+    if (!(w.kind in WRITING_KINDS)) problems.push(`${at}: kind lạ`);
+    for (const field of ["level", "prompt", "task_vi", "sample_en", "note_vi"]) if (!filled(w[field])) problems.push(`${at}: thiếu ${field}`);
+    if (w.kind === "sentence" && (!filled(w.situation_vi) || !Array.isArray(w.words) || w.words.length !== 2)) problems.push(`${at}: viết câu cần tình huống và đúng 2 từ`);
+    if (w.kind === "sentence" && missingWords(w.sample_en, w.words || []).length) problems.push(`${at}: bài mẫu chưa dùng đủ từ`);
+    if (w.kind === "email" && !filled(w.source)) problems.push(`${at}: thiếu e-mail cần trả lời`);
+    if (!Array.isArray(w.checklist) || !w.checklist.length || !w.checklist.every(filled)) problems.push(`${at}: thiếu checklist yêu cầu`);
+    if (!Number.isInteger(w.minWords) || countWords(w.sample_en) < w.minWords) problems.push(`${at}: bài mẫu ngắn hơn minWords`);
+  });
+  for (const [kind, count] of Object.entries(WRITING_KINDS)) {
+    if (list.filter((w) => w.kind === kind).length !== count) problems.push(`writing: cần ${count} đề ${kind}`);
+  }
+  return problems;
+}
+
 export function toDeck(vocab, grammar) {
   const words = vocab.map((v) => ({ ...v, kind: "vocab", front: v.word }));
   const patterns = grammar.map((g) => ({ ...g, kind: "grammar", front: g.pattern }));
@@ -158,6 +183,6 @@ export function toDeck(vocab, grammar) {
 }
 
 export async function loadContent(fetchImpl = fetch) {
-  const [vocab, grammar, part5, part6, part7, translate, listening] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7", "translate", "listening"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
-  return { vocab, grammar, part5, part6, part7, translate, ...listening, deck: toDeck(vocab, grammar) };
+  const [vocab, grammar, part5, part6, part7, translate, listening, writing] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7", "translate", "listening", "writing"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
+  return { vocab, grammar, part5, part6, part7, translate, writing, ...listening, deck: toDeck(vocab, grammar) };
 }

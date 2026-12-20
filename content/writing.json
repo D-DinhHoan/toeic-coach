@@ -1,0 +1,321 @@
+[
+ {
+  "id": "w-0001",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B1",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Hai đồng nghiệp đang xem lại một tài liệu trong phòng họp trước giờ gặp khách.",
+  "words": [
+   "review",
+   "before"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "The two colleagues are reviewing the contract before the client arrives.",
+  "note_vi": "Hai người **đang** làm việc đó nên dùng **are reviewing** (hiện tại tiếp diễn). Nhớ mạo từ: *the contract*, *the client*."
+ },
+ {
+  "id": "w-0002",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B1",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Một nhân viên kho đang dỡ các thùng hàng khỏi xe tải.",
+  "words": [
+   "unload",
+   "truck"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "A warehouse worker is unloading boxes from the truck.",
+  "note_vi": "**Unload** = dỡ hàng, một từ bạn từng sai. Chủ ngữ số ít đi với **is unloading**."
+ },
+ {
+  "id": "w-0003",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B1",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Cuộc họp bị hoãn vì giám đốc bị kẹt xe.",
+  "words": [
+   "postpone",
+   "because"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "The meeting was postponed because the manager was stuck in traffic.",
+  "note_vi": "Cuộc họp **bị** hoãn, nó không tự hoãn: dùng bị động **was postponed**. Sau *because* là một mệnh đề có chủ ngữ và động từ."
+ },
+ {
+  "id": "w-0004",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B1",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Lễ tân đang đưa cho khách một thẻ ra vào ở quầy lễ tân.",
+  "words": [
+   "front desk",
+   "visitor"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "The receptionist is giving a visitor pass to a guest at the front desk.",
+  "note_vi": "**Front desk** = quầy lễ tân. **Visitor pass** = thẻ khách. *Give something to someone*: nhớ có *to* trước người nhận."
+ },
+ {
+  "id": "w-0005",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B2",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Công ty vừa thông báo ra mắt một sản phẩm mới vào tháng sau.",
+  "words": [
+   "launch",
+   "next month"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "The company has announced that it will launch a new product next month.",
+  "note_vi": "**Launch** = ra mắt sản phẩm. Có *next month* thì dùng tương lai **will launch**. Không dùng *in next month*."
+ },
+ {
+  "id": "w-0006",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B1",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Một nhân viên đang điền đơn đề nghị thanh toán chi phí đi công tác.",
+  "words": [
+   "fill out",
+   "expense"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "An employee is filling out an expense report for her business trip.",
+  "note_vi": "**Fill out a form** = điền đơn. *Expense report* = đơn đề nghị thanh toán chi phí."
+ },
+ {
+  "id": "w-0007",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B2",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Máy in bị hỏng nên mọi người phải dùng máy ở tầng khác.",
+  "words": [
+   "out of order",
+   "so"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "The printer is out of order, so everyone has to use the one on the second floor.",
+  "note_vi": "**Out of order** = bị hỏng (đồ dùng chung). *So* nối hai mệnh đề, đứng sau dấu phẩy. *The one* thay cho *the printer* để khỏi lặp."
+ },
+ {
+  "id": "w-0008",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B2",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Bản báo cáo phải được nộp chậm nhất vào thứ Sáu.",
+  "words": [
+   "submit",
+   "by"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "The report must be submitted by Friday.",
+  "note_vi": "Báo cáo **được** nộp: **must be submitted** (bị động). **By + mốc thời gian** = chậm nhất là."
+ },
+ {
+  "id": "w-0009",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B1",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Một nhóm nhân viên đang tham dự buổi đào tạo về phần mềm mới.",
+  "words": [
+   "attend",
+   "training"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "A group of employees is attending a training session on the new software.",
+  "note_vi": "**Attend** đi thẳng với tân ngữ, không có *to*: *attend a session*, không phải *attend to a session*."
+ },
+ {
+  "id": "w-0010",
+  "part": "writing",
+  "kind": "sentence",
+  "level": "B2",
+  "prompt": "Write ONE sentence about the situation. Use BOTH words. You may change their form (review → reviewed, reviewing).",
+  "task_vi": "Viết MỘT câu về tình huống, dùng đủ cả hai từ. Được đổi dạng từ.",
+  "situation_vi": "Khách hàng đã phàn nàn vì đơn hàng được giao trễ.",
+  "words": [
+   "complain",
+   "deliver"
+  ],
+  "checklist": [
+   "Write one complete sentence that matches the situation"
+  ],
+  "minWords": 5,
+  "sample_en": "The customer complained because his order was delivered late.",
+  "note_vi": "**Complain** (phàn nàn). Đơn hàng **được** giao: bị động **was delivered**. Cùng kể chuyện đã qua thì cả hai vế ở quá khứ."
+ },
+ {
+  "id": "w-0011",
+  "part": "writing",
+  "kind": "email",
+  "level": "B1",
+  "prompt": "Reply to the e-mail as an employee. In your reply, ask TWO questions and make ONE request.",
+  "task_vi": "Trả lời e-mail với vai một nhân viên: hỏi HAI câu và đưa ra MỘT yêu cầu.",
+  "source": "From: Karen Lee, Office Manager\nTo: All staff\nSubject: New parking rules\n\nDear all,\n\nStarting next month, every employee who parks in the company garage will need a parking permit. Permits will be free, but the number of spaces is limited. Please let me know if you have any questions.\n\nKaren",
+  "checklist": [
+   "Ask two questions",
+   "Make one request"
+  ],
+  "minWords": 50,
+  "sample_en": "Dear Karen,\n\nThank you for the information about the new parking rules. I have two questions. First, how can I apply for a parking permit? Second, what should I do if all the spaces are full when I arrive? Also, could you please send us a map of the garage? It would help new employees find the right area.\n\nBest regards,\nMinh",
+  "note_vi": "Đếm đủ: **hai câu hỏi** (*how can I…?*, *what should I do…?*) và **một yêu cầu** (*could you please…?*). Dùng *First / Second* để người chấm thấy rõ bạn làm đủ đề."
+ },
+ {
+  "id": "w-0012",
+  "part": "writing",
+  "kind": "email",
+  "level": "B1",
+  "prompt": "Reply to the e-mail as Ms. Tran. Give ONE piece of information about your arrival and ask TWO questions.",
+  "task_vi": "Trả lời với vai chị Trần: đưa MỘT thông tin về việc đến nơi và hỏi HAI câu.",
+  "source": "From: Lotus Hotel\nTo: Anh Tran\nSubject: Your reservation\n\nDear Ms. Tran,\n\nThank you for booking a room at Lotus Hotel for the sales conference on May 12–14. Your reservation is confirmed. If you need anything else before your stay, please reply to this e-mail.\n\nLotus Hotel Reservations",
+  "checklist": [
+   "Give one piece of information about the arrival",
+   "Ask two questions"
+  ],
+  "minWords": 50,
+  "sample_en": "Dear Lotus Hotel,\n\nThank you for confirming my reservation. I would like to let you know that my flight arrives late, so I will check in at around 11 p.m. on May 12. Is the front desk open at that time? Also, does the hotel offer a shuttle bus from the airport?\n\nKind regards,\nAnh Tran",
+  "note_vi": "Thông tin về việc đến: *I will check in at around 11 p.m.* Hai câu hỏi dùng **Is…?** và **does…?**. Nhớ: hỏi về khách sạn dùng *does the hotel offer*, không phải *the hotel offers?*."
+ },
+ {
+  "id": "w-0013",
+  "part": "writing",
+  "kind": "email",
+  "level": "B2",
+  "prompt": "Reply to the e-mail. Suggest TWO topics for the workshop and explain why ONE of them is important for your team.",
+  "task_vi": "Trả lời: đề xuất HAI chủ đề cho buổi workshop và giải thích vì sao MỘT chủ đề quan trọng với nhóm bạn.",
+  "source": "From: David Park, HR Department\nTo: All staff\nSubject: Training workshop\n\nHello everyone,\n\nWe are planning a one-day workshop on customer service next month. Before we finalize the schedule, we would like to hear your ideas. Please reply with any topics you would like us to cover.\n\nDavid",
+  "checklist": [
+   "Suggest two topics",
+   "Explain why one of the topics is important"
+  ],
+  "minWords": 60,
+  "sample_en": "Hi David,\n\nThank you for asking for our ideas. I would like to suggest two topics: handling customer complaints and writing clear e-mails. The first topic is especially important for my team because we receive many calls from customers who are unhappy with late deliveries. If we learn how to respond calmly and offer solutions quickly, we can keep more customers.\n\nBest,\nLinh",
+  "note_vi": "Hai chủ đề nêu ngay câu thứ hai, rồi **because…** giải thích lý do. Cấu trúc *I would like to suggest…* lịch sự và an toàn trong e-mail công việc."
+ },
+ {
+  "id": "w-0014",
+  "part": "writing",
+  "kind": "email",
+  "level": "B2",
+  "prompt": "Reply to the e-mail. Explain which option you choose and why, and ask ONE question about the delivery.",
+  "task_vi": "Trả lời: nói bạn chọn phương án nào và vì sao, rồi hỏi MỘT câu về việc giao hàng.",
+  "source": "From: Sunrise Office Supplies\nTo: Purchasing Department\nSubject: Your order #4471\n\nDear customer,\n\nWe are sorry to inform you that the black office chairs you ordered are out of stock until June 20. We can deliver a similar model in grey this Friday at the same price.\n\nSunrise Office Supplies",
+  "checklist": [
+   "Say which option is chosen",
+   "Explain why",
+   "Ask one question about the delivery"
+  ],
+  "minWords": 50,
+  "sample_en": "Dear Sunrise Office Supplies,\n\nThank you for letting us know. We would like the grey chairs to be delivered this Friday, because our new employees start work next Monday and they will need chairs. Could you tell me what time the delivery will arrive? Someone needs to be at the front desk to receive it.\n\nBest regards,\nNam Le",
+  "note_vi": "Nêu rõ lựa chọn (*the grey chairs*), lý do bằng **because**, và câu hỏi **Could you tell me what time…** (câu hỏi gián tiếp: sau *what time* giữ trật tự *the delivery will arrive*)."
+ },
+ {
+  "id": "w-0015",
+  "part": "writing",
+  "kind": "opinion",
+  "level": "B1",
+  "prompt": "Some people prefer to work from home. Others prefer to work in an office. Which do you prefer? Give reasons or examples to support your opinion.",
+  "task_vi": "Bạn thích làm ở nhà hay ở văn phòng? Nêu lý do hoặc ví dụ.",
+  "checklist": [
+   "State a clear opinion",
+   "Give at least two reasons",
+   "Support a reason with an example"
+  ],
+  "minWords": 100,
+  "sample_en": "I prefer to work in an office, for two main reasons.\n\nFirst, it is easier to communicate with my colleagues. When I have a problem, I can walk to a coworker's desk and get an answer in a few minutes. At home, I have to send an e-mail and wait, which can delay my work.\n\nSecond, the office helps me separate work from my personal life. At home, I often see the TV or my bed, so it is hard to focus. When I go to the office, I feel ready to work, and when I leave, I can relax.\n\nIn conclusion, although working from home saves travel time, I believe working in an office makes me more productive.",
+  "note_vi": "Khung an toàn: **câu nêu ý kiến** → **First,** lý do 1 + ví dụ → **Second,** lý do 2 + ví dụ → **In conclusion**. Mỗi lý do nên có một ví dụ cụ thể từ đời sống của bạn."
+ },
+ {
+  "id": "w-0016",
+  "part": "writing",
+  "kind": "opinion",
+  "level": "B1",
+  "prompt": "Do you agree or disagree with the following statement? It is better to work for a large company than a small company. Give reasons or examples to support your opinion.",
+  "task_vi": "Bạn đồng ý hay không: làm cho công ty lớn tốt hơn công ty nhỏ? Nêu lý do hoặc ví dụ.",
+  "checklist": [
+   "State a clear opinion",
+   "Give at least two reasons",
+   "Support a reason with an example"
+  ],
+  "minWords": 100,
+  "sample_en": "I agree that it is better to work for a large company, especially at the start of a career.\n\nFirst, large companies usually offer more training. For example, my cousin joined a big bank after university, and the bank paid for several courses in finance and English. A small company may not have the budget for this.\n\nSecond, a large company gives more chances to move up. There are many departments, so an employee can transfer to a new team or be promoted to a higher position.\n\nOf course, small companies can be friendlier. However, for young employees who want to learn and grow, I think a large company is the better choice.",
+  "note_vi": "Câu đầu nói rõ **agree** hay **disagree**. Dùng **For example,** để đưa ví dụ. Câu **Of course… However…** thừa nhận ý ngược lại rồi quay về ý mình: giúp bài thuyết phục hơn."
+ },
+ {
+  "id": "w-0017",
+  "part": "writing",
+  "kind": "opinion",
+  "level": "B2",
+  "prompt": "What is the most important quality for a manager to have? Use specific reasons and examples to support your answer.",
+  "task_vi": "Phẩm chất quan trọng nhất của một người quản lý là gì? Nêu lý do và ví dụ cụ thể.",
+  "checklist": [
+   "State a clear opinion",
+   "Give at least two reasons",
+   "Support a reason with an example"
+  ],
+  "minWords": 100,
+  "sample_en": "In my opinion, the most important quality for a manager is good communication.\n\nFirst, a manager has to explain goals clearly. If the team does not understand what the manager wants, they will waste time on the wrong tasks. For instance, in my part-time job, our manager wrote a short plan every Monday, so everyone knew their tasks for the week.\n\nSecond, good managers listen to their employees. When workers feel heard, they share problems early, and the manager can solve them before they become serious.\n\nOther qualities, such as experience and knowledge, are also useful. Nevertheless, without good communication, a manager cannot lead a team effectively.",
+  "note_vi": "Câu hỏi **What is…** thì trả lời thẳng ở câu đầu: *the most important quality is…*. **For instance** = *for example*, dùng xen kẽ cho đỡ lặp."
+ },
+ {
+  "id": "w-0018",
+  "part": "writing",
+  "kind": "opinion",
+  "level": "B2",
+  "prompt": "Some companies give employees a bonus for good work. Others give extra days off. Which do you think is more effective? Give reasons or examples to support your opinion.",
+  "task_vi": "Công ty nên thưởng tiền hay thưởng thêm ngày nghỉ, cái nào hiệu quả hơn? Nêu lý do hoặc ví dụ.",
+  "checklist": [
+   "State a clear opinion",
+   "Give at least two reasons",
+   "Support a reason with an example"
+  ],
+  "minWords": 100,
+  "sample_en": "I think extra days off are more effective than a bonus.\n\nFirst, rest helps employees work better. When people are tired, they make more mistakes. After a few days off, they come back with more energy and new ideas.\n\nSecond, time off shows that the company cares about its employees' lives, not only their results. For example, a friend of mine received two extra days off after a busy project, and she used them to visit her family. She told me she felt more loyal to her company after that.\n\nA bonus is nice, but money is spent quickly. For these reasons, I believe extra days off have a stronger and longer effect.",
+  "note_vi": "So sánh hai lựa chọn thì nói rõ cái nào **more effective than** cái nào. Đoạn cuối nhắc lại lựa chọn bằng **For these reasons**."
+ }
+]

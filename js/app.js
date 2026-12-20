@@ -5,10 +5,10 @@ import { loadContent } from "./content.js";
 import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
 import { mountReading } from "./views/reading.js";
-import { mountTranslate, mountQueue } from "./views/translate.js";
+import { mountTranslate, mountWriting, mountQueue } from "./views/translate.js";
 import { mountListening } from "./views/listening.js";
 import { warmUp } from "./grader.js";
-import { translateStats } from "./practice.js";
+import { translateStats, GRADED_PARTS } from "./practice.js";
 import { renderSoon, SOON_ROUTES } from "./views/soon.js";
 
 const config = self.APP_CONFIG;
@@ -17,7 +17,7 @@ const today = todayIso();
 const isDemo = new URLSearchParams(location.search).has("demo");
 const device = matchMedia("(min-width: 1024px)").matches ? "laptop" : "phone";
 let state = loadState(isDemo, today);
-let content = { deck: [], part2: [], part3: [], part4: [], part5: [], part6: [], part7: [], translate: [] };
+let content = { deck: [], part2: [], part3: [], part4: [], part5: [], part6: [], part7: [], translate: [], writing: [] };
 let account = { status: isDemo || !config.FIREBASE ? "local" : "loading", online: navigator.onLine };
 let unmount = null;
 
@@ -47,7 +47,9 @@ function render() {
   } else if (route === "review") {
     unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
   } else if (route === "reading" && param === "queue") {
-    unmount = mountQueue(view, { items: content.translate, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
+    unmount = mountQueue(view, { items: [...content.translate, ...content.writing], attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
+  } else if (route === "reading" && param === "writing") {
+    unmount = mountWriting(view, { items: content.writing, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading" && param === "translate") {
     unmount = mountTranslate(view, { items: content.translate, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading") {
@@ -63,7 +65,7 @@ function render() {
 
 let warmed = false;
 function warmIfPending() {
-  if (warmed || device !== "laptop" || !translateStats(state.attempts).pending) return;
+  if (warmed || device !== "laptop" || !translateStats(state.attempts, GRADED_PARTS).pending) return;
   warmed = true;
   warmUp({ url: config.OLLAMA_URL, model: config.MODEL });
 }

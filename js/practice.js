@@ -44,7 +44,7 @@ export const flatten = (passages) => passages.flatMap((p) => p.questions.map((q)
 export function makeTranslation(item, answer, device, ts = Date.now()) {
   return {
     id: `${ts.toString(36)}-${item.id}`,
-    attempt: { itemId: item.id, part: "translate", ts, device, answerText: answer.trim(), status: "pending" }
+    attempt: { itemId: item.id, part: item.part || "translate", ts, device, answerText: answer.trim(), status: "pending" }
   };
 }
 
@@ -54,15 +54,17 @@ export function gradedAttempt(attempt, ai) {
   return { ...attempt, status: "done", ai, correct: ai.verdict ? ai.verdict === "dung" : meanScore(ai) >= 7 };
 }
 
-export function translateStats(attempts) {
-  const mine = Object.values(attempts).filter((a) => a.part === "translate");
+export const GRADED_PARTS = ["translate", "writing"];
+
+export function translateStats(attempts, parts = ["translate"]) {
+  const mine = Object.values(attempts).filter((a) => parts.includes(a.part));
   const graded = mine.filter((a) => a.status === "done" && a.ai);
   const average = graded.length ? Math.round((graded.reduce((sum, a) => sum + meanScore(a.ai), 0) / graded.length) * 10) / 10 : null;
   return { done: new Set(mine.map((a) => a.itemId)).size, pending: mine.filter((a) => a.status === "pending").length, graded: graded.length, average };
 }
 
 export function translationQueue(attempts) {
-  const jobs = Object.entries(attempts).filter(([, a]) => a.part === "translate").map(([id, attempt]) => ({ id, attempt }));
+  const jobs = Object.entries(attempts).filter(([, a]) => GRADED_PARTS.includes(a.part)).map(([id, attempt]) => ({ id, attempt }));
   const pending = jobs.filter((j) => j.attempt.status === "pending").sort((x, y) => x.attempt.ts - y.attempt.ts);
   const graded = jobs.filter((j) => j.attempt.status !== "pending").sort((x, y) => y.attempt.ts - x.attempt.ts);
   return [...pending, ...graded];

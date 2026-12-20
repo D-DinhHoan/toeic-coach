@@ -1,5 +1,5 @@
 import { weightForRate, widthForWord } from "../mastery.js";
-import { buildSet, partStats, makeAttempt, passageAttempts, flatten, translateStats } from "../practice.js";
+import { buildSet, partStats, makeAttempt, passageAttempts, flatten, translateStats, GRADED_PARTS } from "../practice.js";
 
 export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 export const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
@@ -10,7 +10,8 @@ export const TAG_VI = {
   polysemy: "Từ nhiều nghĩa", vocab: "Từ vựng công sở", scope: "Phạm vi", structure: "Ngữ pháp câu",
   insert: "Chèn câu", detail: "Tìm chi tiết", inference: "Suy luận", purpose: "Mục đích bài",
   wh: "Câu hỏi Wh-", yesno: "Câu hỏi Yes/No", request: "Đề nghị, nhờ vả", statement: "Câu trần thuật", choice: "Câu hỏi lựa chọn",
-  gist: "Ý chính", next: "Việc sắp làm", implied: "Hàm ý câu nói"
+  gist: "Ý chính", next: "Việc sắp làm", implied: "Hàm ý câu nói",
+  tense: "Thì động từ", article: "Mạo từ", spelling: "Chính tả", task: "Yêu cầu đề"
 };
 const PARTS = {
   part5: { title: "Part 5", size: 10, cta: "Làm 10 câu", time: "~5 phút", desc: "Điền từ vào câu. Câu chưa làm và câu từng sai được ưu tiên." },
@@ -46,11 +47,23 @@ function hubView(content, attempts) {
           <span class="part-cta mono">Dịch 5 câu · ~8 phút${arrow}</span>
         </a>
       </li>`;
+  const wr = translateStats(attempts, ["writing"]);
+  const wrWeight = wr.average == null ? weightForRate(0, 0) : weightForRate(wr.average, 10);
+  const writingRow = `
+      <li>
+        <a class="part-row" href="#/reading/writing">
+          <h2 class="word" style="--w:${wrWeight};--wd:${widthForWord("Viết")}">Viết</h2>
+          <p class="readout mono">Tùy chọn · đã viết ${wr.done}/${content.writing.length} đề · ${wr.pending} chờ chấm · ${wr.average == null ? "chưa có điểm" : `TB ${wr.average}/10`} · wght <b>${wrWeight}</b></p>
+          <p class="part-desc">Viết câu theo 2 từ cho sẵn, trả lời e-mail, nêu ý kiến. Nộp là thấy bài mẫu, AI trên laptop chỉ lỗi và cách sửa.</p>
+          <span class="part-cta mono">Viết 3 bài · ~15 phút${arrow}</span>
+        </a>
+      </li>`;
+  const all = translateStats(attempts, GRADED_PARTS);
   return `
     <section class="soon reading-hub" aria-labelledby="hub-title">
       <h1 id="hub-title" class="sr-only">Reading</h1>
-      <ol class="parts">${rows}${translateRow}</ol>
-      ${tr.done ? `<a class="primary queue-link" href="#/reading/queue">${tr.pending ? `Chấm ${tr.pending} bài dịch đang chờ` : "Xem lại bài dịch đã chấm"}${arrow}</a>` : ""}
+      <ol class="parts">${rows}${translateRow}${writingRow}</ol>
+      ${all.done ? `<a class="primary queue-link" href="#/reading/queue">${all.pending ? `Chấm ${all.pending} bài đang chờ` : "Xem lại bài đã chấm"}${arrow}</a>` : ""}
     </section>`;
 }
 

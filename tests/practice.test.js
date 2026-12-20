@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildSet, partStats, makeAttempt, passageAttempts, flatten, makeTranslation, gradedAttempt, translateStats, translationQueue, gradeAll } from "../js/practice.js";
+import { buildSet, partStats, makeAttempt, passageAttempts, flatten, makeTranslation, gradedAttempt, translateStats, translationQueue, gradeAll, GRADED_PARTS } from "../js/practice.js";
 
 const items = Array.from({ length: 14 }, (_, i) => ({ id: `p5-${i}`, part: "part5", choices: ["a", "b", "c", "d"], answer: 0 }));
 const attempt = (itemId, correct, ts) => ({ itemId, part: "part5", correct, ts, status: "done" });
@@ -102,4 +102,15 @@ test("grading all can be stopped between jobs", async () => {
   const result = await gradeAll([{ id: "a" }, { id: "b" }], async () => { calls += 1; return { status: "done", ai: {} }; }, { shouldStop: () => calls >= 1 });
   assert.equal(calls, 1);
   assert.deepEqual(result, { done: 1, failed: 0, stopped: "user" });
+});
+
+test("writing shares the grading queue but keeps its own stats", () => {
+  const { attempt } = makeTranslation({ id: "w-0001", part: "writing" }, " They review it. ", "phone", 7);
+  assert.equal(attempt.part, "writing");
+  assert.equal(attempt.answerText, "They review it.");
+  const attempts = { a: { itemId: "t-1", part: "translate", status: "pending", ts: 1 }, w: { ...attempt } };
+  assert.deepEqual(translationQueue(attempts).map((j) => j.id), ["a", "w"]);
+  assert.equal(translateStats(attempts).pending, 1);
+  assert.equal(translateStats(attempts, ["writing"]).pending, 1);
+  assert.equal(translateStats(attempts, GRADED_PARTS).pending, 2);
 });

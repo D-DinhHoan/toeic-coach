@@ -1,46 +1,92 @@
 import { weightForRate, NEW_WEIGHT } from "../mastery.js";
-import { buildSet, makeTranslation, gradedAttempt, translationQueue, translateStats, gradeAll } from "../practice.js";
-import { gradeTranslation, isOllamaReady, warmUp } from "../grader.js";
-import { TAG_VI } from "./reading.js";
+import { buildSet, makeTranslation, gradedAttempt, translationQueue, translateStats, gradeAll, GRADED_PARTS } from "../practice.js";
+import { gradeAnswer, isOllamaReady, warmUp } from "../grader.js";
+import { TAG_VI, escapeHtml, rich, arrow } from "./reading.js";
+import { WRITING } from "./writing.js";
 
-const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
-const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
-const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
 const SET_SIZE = 5;
-const SCORES = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ngữ cảnh"]];
 const mean = (ai) => Math.round(((ai.vocab + ai.grammar + ai.context) / 3) * 10) / 10;
-const VERDICT = {
-  dung: ["Đúng ý", "Hiểu đúng ý chính, lỗi nhỏ không đáng kể."],
-  gan_dung: ["Gần đúng", "Đúng khung câu nhưng còn thiếu hoặc sai từ quan trọng."],
-  sai: ["Sai nghĩa chính", "Câu dịch hiểu sai ý chính của câu gốc."]
-};
-const resultLabel = (ai) => (ai.verdict ? `${VERDICT[ai.verdict][0]} · ${mean(ai)}/10` : `${mean(ai)}/10`);
 
-function aiBlock(entry) {
+const TRANSLATE = {
+  part: "translate",
+  title: "Dịch câu",
+  unit: "câu",
+  again: `Dịch ${SET_SIZE} câu nữa`,
+  back: "#/reading",
+  empty: "Chưa tải được câu dịch. Mở lại app khi có mạng nha.",
+  pick: (items, attempts) => buildSet(items, attempts, SET_SIZE),
+  stage(item, entry, index) {
+    return `
+      <section class="review-stage" aria-labelledby="tr-sentence">
+        <h1 class="sr-only">Dịch câu ${index + 1}</h1>
+        <p id="tr-sentence" class="sentence" lang="en">${escapeHtml(item.en)}</p>
+        <p class="readout mono">${escapeHtml(item.id)} · ${escapeHtml(item.level)}${entry ? ` · ${item.tags.map((t) => TAG_VI[t]).join(" · ")}` : ""}</p>
+      </section>`;
+  },
+  input() {
+    return `
+      <label class="field-label mono" for="tr-input">Bản dịch của bạn</label>
+      <textarea id="tr-input" class="tr-input" rows="4" lang="vi" autocomplete="off" spellcheck="false" placeholder="Gõ bản dịch tiếng Việt…"></textarea>
+      <p class="answer-hint">Dịch cả câu cho đúng ý, không cần giống từng chữ. Không biết từ nào thì gõ từ đó kèm dấu ?, ví dụ <i lang="en">proposal?</i>, AI sẽ hiểu là bạn chưa biết từ đó.</p>`;
+  },
+  compare(item, entry) {
+    return `
+      <div class="tr-compare">
+        <p class="mono">Bạn dịch</p>
+        <p class="tr-mine">${escapeHtml(entry.attempt.answerText)}</p>
+        <p class="mono">Bản dịch chuẩn</p>
+        <p class="translation">${escapeHtml(item.reference_vi)}</p>
+      </div>
+      <p class="explain">${rich(item.note_vi)}</p>`;
+  },
+  reference(item) {
+    return `
+      <div class="tr-compare">
+        <p class="mono">Bản dịch chuẩn</p>
+        <p class="translation">${escapeHtml(item.reference_vi)}</p>
+      </div>
+      ${item.note_vi ? `<p class="explain">${rich(item.note_vi)}</p>` : ""}`;
+  },
+  heading: (item) => item.en,
+  verdicts: {
+    dung: ["Đúng ý", "Hiểu đúng ý chính, lỗi nhỏ không đáng kể."],
+    gan_dung: ["Gần đúng", "Đúng khung câu nhưng còn thiếu hoặc sai từ quan trọng."],
+    sai: ["Sai nghĩa chính", "Câu dịch hiểu sai ý chính của câu gốc."]
+  },
+  scores: [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ngữ cảnh"]],
+  errorHead: (e) => `<span class="err-span" lang="en">${escapeHtml(e.span)}</span>`,
+  errorLine: (e) => `<p class="err-learner">${e.learner ? `Bạn viết: <s>${escapeHtml(e.learner)}</s>` : "Bạn chưa dịch chỗ này"}</p>`,
+  aiNote: "AI chạy trên laptop nên đôi khi vẫn chấm lệch. Luôn đối chiếu với bản dịch chuẩn ở trên."
+};
+const MODES = { translate: TRANSLATE, writing: WRITING };
+const modeOf = (attempt) => MODES[attempt.part] || TRANSLATE;
+const resultLabel = (ai, mode) => (ai.verdict ? `${mode.verdicts[ai.verdict][0]} · ${mean(ai)}/10` : `${mean(ai)}/10`);
+
+function aiBlock(entry, mode) {
   if (entry.grade === "checking") return `<div class="ai-grade"><p class="mono">Đang tìm AI trên laptop…</p></div>`;
   if (entry.grade === "grading") {
     return `
       <div class="ai-grade is-busy">
-        <p class="mono">AI đang chấm · <b class="ai-elapsed">${Math.round((Date.now() - entry.startedAt) / 1000)}</b> / ~15 giây</p>
-        ${entry.queue ? "" : `<p class="ai-note">Bài đã được lưu. Bạn sang câu tiếp cũng được, AI vẫn chấm tiếp và tự lưu điểm.</p>`}
+        <p class="mono">AI đang chấm · <b class="ai-elapsed">${Math.round((Date.now() - entry.startedAt) / 1000)}</b> / ~${mode === WRITING ? 30 : 15} giây</p>
+        ${entry.queue ? "" : `<p class="ai-note">Bài đã được lưu. Bạn sang ${mode.unit} tiếp cũng được, AI vẫn chấm tiếp và tự lưu điểm.</p>`}
       </div>`;
   }
   if (entry.grade === "done") {
     const ai = entry.ai;
     return `
       <div class="ai-grade">
-        ${ai.verdict ? `<p class="ai-verdict is-${ai.verdict}"><b>${VERDICT[ai.verdict][0]}</b><span>${VERDICT[ai.verdict][1]}</span></p>` : ""}
+        ${ai.verdict ? `<p class="ai-verdict is-${ai.verdict}"><b>${mode.verdicts[ai.verdict][0]}</b><span>${mode.verdicts[ai.verdict][1]}</span></p>` : ""}
         <dl class="ai-scores">
-          ${SCORES.map(([key, label]) => `<div><dt class="mono">${label}</dt><dd class="mono">${ai[key]}</dd></div>`).join("")}
+          ${mode.scores.map(([key, label]) => `<div><dt class="mono">${label}</dt><dd class="mono">${ai[key]}</dd></div>`).join("")}
         </dl>
         ${ai.errors.length ? `<ol class="ai-errors">${ai.errors.map((e) => `
           <li>
-            <span class="err-span" lang="en">${escapeHtml(e.span)}</span><span class="mono">${TAG_VI[e.tag] || e.tag}</span>
-            <p class="err-learner">${e.learner ? `Bạn viết: <s>${escapeHtml(e.learner)}</s>` : "Bạn chưa dịch chỗ này"}</p>
+            ${mode.errorHead(e)}<span class="mono">${TAG_VI[e.tag] || e.tag}</span>
+            ${mode.errorLine(e)}
             <p>${escapeHtml(e.explain_vi)}</p>
           </li>`).join("")}</ol>` : ""}
         ${ai.tip_vi ? `<p class="ai-tip"><span class="mono">Mẹo</span>${escapeHtml(ai.tip_vi)}</p>` : ""}
-        <p class="ai-note">AI chạy trên laptop nên đôi khi vẫn chấm lệch. Luôn đối chiếu với bản dịch chuẩn ở trên.</p>
+        <p class="ai-note">${mode.aiNote}</p>
       </div>`;
   }
   return `
@@ -50,48 +96,32 @@ function aiBlock(entry) {
     </div>`;
 }
 
-export function mountTranslate(root, { items, attempts, device, config, onSave }) {
-  let queue = buildSet(items, attempts, SET_SIZE);
+export const mountTranslate = (root, options) => mountPractice(root, { ...options, mode: TRANSLATE });
+export const mountWriting = (root, options) => mountPractice(root, { ...options, mode: WRITING });
+
+function mountPractice(root, { mode, items, attempts, device, config, onSave }) {
+  let queue = mode.pick(items, attempts);
   let entries = [];
   let index = 0;
   let alive = true;
-
-  function stageView(item, entry) {
-    return `
-      <section class="review-stage" aria-labelledby="tr-sentence">
-        <h1 class="sr-only">Dịch câu ${index + 1}</h1>
-        <p id="tr-sentence" class="sentence" lang="en">${escapeHtml(item.en)}</p>
-        <p class="readout mono">${escapeHtml(item.id)} · ${escapeHtml(item.level)}${entry ? ` · ${item.tags.map((t) => TAG_VI[t]).join(" · ")}` : ""}</p>
-      </section>`;
-  }
 
   function questionView(item) {
     const entry = entries[index];
     const last = index === queue.length - 1;
     const answer = !entry
-      ? `
-        <label class="field-label mono" for="tr-input">Bản dịch của bạn</label>
-        <textarea id="tr-input" class="tr-input" rows="4" lang="vi" autocomplete="off" spellcheck="false" placeholder="Gõ bản dịch tiếng Việt…"></textarea>
-        <p class="answer-hint">Dịch cả câu cho đúng ý, không cần giống từng chữ. Không biết từ nào thì gõ từ đó kèm dấu ?, ví dụ <i lang="en">proposal?</i>, AI sẽ hiểu là bạn chưa biết từ đó.</p>
+      ? `${mode.input(item)}
         <button type="button" class="primary" data-action="submit">Nộp bài <span class="mono key-hint">Ctrl+Enter</span>${arrow}</button>`
-      : `
-        <div class="tr-compare">
-          <p class="mono">Bạn dịch</p>
-          <p class="tr-mine">${escapeHtml(entry.attempt.answerText)}</p>
-          <p class="mono">Bản dịch chuẩn</p>
-          <p class="translation">${escapeHtml(item.reference_vi)}</p>
-        </div>
-        <p class="explain">${rich(item.note_vi)}</p>
-        <section class="ai-wrap" aria-live="polite">${aiBlock(entry)}</section>
-        <button type="button" class="primary" data-action="next">${last ? "Xem kết quả" : "Câu tiếp"} <span class="mono key-hint">Enter</span>${arrow}</button>`;
+      : `${mode.compare(item, entry)}
+        <section class="ai-wrap" aria-live="polite">${aiBlock(entry, mode)}</section>
+        <button type="button" class="primary" data-action="next">${last ? "Xem kết quả" : `${mode.unit[0].toUpperCase()}${mode.unit.slice(1)} tiếp`} <span class="mono key-hint">Enter</span>${arrow}</button>`;
     return `
-      <div class="review quiz translate">
+      <div class="review quiz translate ${mode.part}">
         <div class="review-progress">
-          <span class="mono">Câu ${index + 1}/${queue.length}</span>
+          <span class="mono">${mode.unit[0].toUpperCase()}${mode.unit.slice(1)} ${index + 1}/${queue.length}</span>
           <div class="track" style="--p:${index / queue.length}"><span class="fill"></span></div>
-          <a class="mono link" href="#/reading">Dừng</a>
+          <a class="mono link" href="${mode.back}">Dừng</a>
         </div>
-        ${stageView(item, entry)}
+        ${mode.stage(item, entry, index)}
         <section class="review-answer">${answer}</section>
       </div>`;
   }
@@ -105,23 +135,23 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
     return `
       <section class="soon review-done quiz-done" aria-labelledby="done-title">
         <h1 id="done-title" class="word" style="--w:${weight};--len:${title.length};--wd:110">${title}</h1>
-        <p>Bạn vừa dịch ${entries.length} câu${graded.length ? `, AI đã chấm ${graded.length} câu (điểm trung bình ${average}/10)` : ""}.${pending ? ` Còn ${pending} câu chờ chấm, mở app trên laptop có Ollama là AI chấm được.` : ""}</p>
+        <p>Bạn vừa làm ${entries.length} ${mode.unit}${graded.length ? `, AI đã chấm ${graded.length} ${mode.unit} (điểm trung bình ${average}/10)` : ""}.${pending ? ` Còn ${pending} ${mode.unit} chờ chấm, mở app trên laptop có Ollama là AI chấm được.` : ""}</p>
         <ol class="quiz-recap">
           ${entries.map((e) => `
             <li class="${e.grade === "done" && e.attempt.correct ? "" : "missed"}">
-              <span class="recap-sentence"><span lang="en">${escapeHtml(e.item.en)}</span><br>${escapeHtml(e.attempt.answerText)}</span>
-              <span class="mono">${e.grade === "done" ? resultLabel(e.ai) : e.grade === "grading" ? "Đang chấm" : "Chờ chấm"}</span>
+              <span class="recap-sentence"><span lang="en">${escapeHtml(mode.heading(e.item))}</span><br>${escapeHtml(e.attempt.answerText)}</span>
+              <span class="mono">${e.grade === "done" ? resultLabel(e.ai, mode) : e.grade === "grading" ? "Đang chấm" : "Chờ chấm"}</span>
             </li>`).join("")}
         </ol>
-        <button type="button" class="primary" data-action="again">Dịch ${SET_SIZE} câu nữa${arrow}</button>
-        <a class="mono link" href="#/reading">Về Reading</a>
+        <button type="button" class="primary" data-action="again">${mode.again}${arrow}</button>
+        <a class="mono link" href="${mode.back}">Về Reading</a>
       </section>`;
   }
 
   function draw() {
     if (!alive) return;
     root.innerHTML = !queue.length
-      ? `<section class="soon"><p>Chưa tải được câu dịch. Mở lại app khi có mạng nha.</p></section>`
+      ? `<section class="soon"><p>${mode.empty}</p></section>`
       : index >= queue.length ? summaryView() : questionView(queue[index]);
   }
 
@@ -130,7 +160,7 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
     if (index >= queue.length) return draw();
     if (entries[index] !== entry) return;
     const slot = root.querySelector(".ai-wrap");
-    if (slot) slot.innerHTML = aiBlock(entry);
+    if (slot) slot.innerHTML = aiBlock(entry, mode);
   }
 
   async function grade(entry) {
@@ -149,7 +179,7 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
       const slot = alive && entries[index] === entry ? root.querySelector(".ai-elapsed") : null;
       if (slot) slot.textContent = Math.round((Date.now() - entry.startedAt) / 1000);
     }, 1000);
-    const result = await gradeTranslation({ en: entry.item.en, reference_vi: entry.item.reference_vi }, entry.attempt.answerText, { url: config.OLLAMA_URL, model: config.MODEL });
+    const result = await gradeAnswer(entry.item, entry.attempt.answerText, { url: config.OLLAMA_URL, model: config.MODEL });
     clearInterval(ticker);
     if (result.status === "done") {
       entry.attempt = gradedAttempt(entry.attempt, result.ai);
@@ -190,7 +220,7 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
       root.querySelector("#tr-input")?.focus({ preventScroll: true });
     }
     if (action === "again") {
-      queue = buildSet(items, attempts, SET_SIZE);
+      queue = mode.pick(items, attempts);
       entries = [];
       index = 0;
       draw();
@@ -202,6 +232,10 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
     const target = event.target.closest("[data-action]");
     if (target && root.contains(target)) act(target.dataset.action);
   };
+  const onInput = (event) => {
+    const counter = mode.count && event.target.id === "tr-input" ? root.querySelector(".word-count") : null;
+    if (counter) counter.textContent = mode.count(queue[index], event.target.value);
+  };
   const onKey = (event) => {
     if (event.key !== "Enter" || index >= queue.length) return;
     const inInput = event.target.closest?.("textarea");
@@ -212,11 +246,13 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
   };
 
   root.addEventListener("click", onClick);
+  root.addEventListener("input", onInput);
   document.addEventListener("keydown", onKey);
   draw();
   return () => {
     alive = false;
     root.removeEventListener("click", onClick);
+    root.removeEventListener("input", onInput);
     document.removeEventListener("keydown", onKey);
   };
 }
@@ -247,25 +283,22 @@ export function mountQueue(root, { items, attempts, device, config, onSave }) {
 
   function rowView(job, open) {
     const item = byId[job.attempt.itemId];
+    const mode = modeOf(job.attempt);
     const entry = rowEntry(job);
-    const status = entry.grade === "done" ? resultLabel(entry.ai) : entry.grade === "grading" ? "Đang chấm" : "Chờ chấm";
+    const status = entry.grade === "done" ? resultLabel(entry.ai, mode) : entry.grade === "grading" ? "Đang chấm" : "Chờ chấm";
     return `
       <li class="${entry.grade === "done" ? "" : "is-pending"}">
         <details data-id="${job.id}" ${open ? "open" : ""}>
           <summary>
             <span class="queue-text">
-              <span class="queue-en" lang="en">${escapeHtml(item?.en || job.attempt.itemId)}</span>
+              <span class="queue-en" lang="en">${escapeHtml(item ? mode.heading(item) : job.attempt.itemId)}</span>
               <span class="queue-mine">${escapeHtml(job.attempt.answerText)}</span>
             </span>
             <span class="mono queue-status">${status}</span>
           </summary>
           <div class="queue-body">
-            <div class="tr-compare">
-              <p class="mono">Bản dịch chuẩn</p>
-              <p class="translation">${escapeHtml(item?.reference_vi || "")}</p>
-            </div>
-            ${item?.note_vi ? `<p class="explain">${rich(item.note_vi)}</p>` : ""}
-            <section class="ai-wrap">${aiBlock(entry)}</section>
+            ${item ? mode.reference(item) : ""}
+            <section class="ai-wrap">${aiBlock(entry, mode)}</section>
           </div>
         </details>
       </li>`;
@@ -294,12 +327,12 @@ export function mountQueue(root, { items, attempts, device, config, onSave }) {
     if (!alive) return;
     const open = new Set([...root.querySelectorAll("details[open]")].map((d) => d.dataset.id));
     const jobs = translationQueue(attempts);
-    const stats = translateStats(attempts);
+    const stats = translateStats(attempts, GRADED_PARTS);
     root.innerHTML = `
       <section class="soon queue" aria-labelledby="queue-title">
         ${headView(stats)}
         ${jobs.length ? `<ol class="queue-list">${jobs.map((job) => rowView(job, open.has(job.id))).join("")}</ol>`
-          : `<p>Chưa có bài dịch nào. Vào Dịch câu làm vài câu nha.</p>`}
+          : `<p>Chưa có bài dịch hay bài viết nào. Vào Dịch câu hoặc Viết làm vài bài nha.</p>`}
         <a class="mono link" href="#/reading">Về Reading</a>
       </section>`;
   }
@@ -325,8 +358,7 @@ export function mountQueue(root, { items, attempts, device, config, onSave }) {
     progress = { at: 0, total: jobs.length };
     let ticker = null;
     const result = await gradeAll(jobs, (job) => {
-      const item = byId[job.attempt.itemId];
-      return gradeTranslation({ en: item.en, reference_vi: item.reference_vi }, job.attempt.answerText, { url: config.OLLAMA_URL, model: config.MODEL });
+      return gradeAnswer(byId[job.attempt.itemId], job.attempt.answerText, { url: config.OLLAMA_URL, model: config.MODEL });
     }, {
       shouldStop: () => stopAsked || !alive,
       onUpdate: (job, state, res) => {
