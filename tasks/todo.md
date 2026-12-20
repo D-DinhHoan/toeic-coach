@@ -150,12 +150,12 @@ Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công
 
 ## Phase 3: Listening và Writing
 
-### T12: Listening Part 2/3/4
+### T12: Listening Part 2/3/4 ✅
 - **Tiêu chí đạt:**
-  - [ ] `listening.json` có Part 2: 40, Part 3: 10, Part 4: 8. Mỗi bài có người nói, transcript và câu hỏi.
-  - [ ] Hội thoại Part 3 dùng 2–3 giọng khác nhau.
-  - [ ] Chọn giọng và tốc độ (0.8 / 1 / 1.2); lựa chọn được lưu vào `settings`.
-  - [ ] Transcript chỉ hiện sau khi trả lời.
+  - [x] `listening.json` có Part 2: 40, Part 3: 10, Part 4: 8. Mỗi bài có người nói, transcript và câu hỏi.
+  - [x] Hội thoại Part 3 dùng 2–3 giọng khác nhau.
+  - [x] Chọn giọng và tốc độ (0.8 / 1 / 1.2); lựa chọn được lưu vào `settings`.
+  - [x] Transcript chỉ hiện sau khi trả lời.
 - **Kiểm tra:** `node --test` và thủ công trên Brave, Chrome và điện thoại offline.
 - **Phụ thuộc:** T8
 - **File:** `content/listening.json`, `js/views/listening.js`, `tests/content.test.js`, `style.css`

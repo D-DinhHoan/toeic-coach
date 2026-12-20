@@ -1,14 +1,16 @@
 import { weightForRate, widthForWord } from "../mastery.js";
 import { buildSet, partStats, makeAttempt, passageAttempts, flatten, translateStats } from "../practice.js";
 
-const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
-const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
-const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
+export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+export const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+export const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
 const LETTERS = ["A", "B", "C", "D"];
 export const TAG_VI = {
   voice: "Chủ động / bị động", "disguised-opener": "Đảo ngữ đầu câu", conditional: "Câu điều kiện", causative: "Nhờ, sai khiến",
   polysemy: "Từ nhiều nghĩa", vocab: "Từ vựng công sở", scope: "Phạm vi", structure: "Ngữ pháp câu",
-  insert: "Chèn câu", detail: "Tìm chi tiết", inference: "Suy luận", purpose: "Mục đích bài"
+  insert: "Chèn câu", detail: "Tìm chi tiết", inference: "Suy luận", purpose: "Mục đích bài",
+  wh: "Câu hỏi Wh-", yesno: "Câu hỏi Yes/No", request: "Đề nghị, nhờ vả", statement: "Câu trần thuật", choice: "Câu hỏi lựa chọn",
+  gist: "Ý chính", next: "Việc sắp làm", implied: "Hàm ý câu nói"
 };
 const PARTS = {
   part5: { title: "Part 5", size: 10, cta: "Làm 10 câu", time: "~5 phút", desc: "Điền từ vào câu. Câu chưa làm và câu từng sai được ưu tiên." },
@@ -52,7 +54,7 @@ function hubView(content, attempts) {
     </section>`;
 }
 
-function filledGap(q, picked) {
+export function filledGap(q, picked) {
   const wrong = picked !== q.answer ? `<s>${escapeHtml(q.choices[picked])}</s> ` : "";
   return `<span class="gap is-filled">${wrong}<b>${escapeHtml(q.choices[q.answer])}</b></span>`;
 }
@@ -72,7 +74,7 @@ function docText(text, passage, current, answers) {
   return html.split("\n\n").map((para) => `<p>${para.replace(/\n/g, "<br>")}</p>`).join("");
 }
 
-function choiceList(q, picked) {
+export function choiceList(q, picked) {
   return `
     <ol class="choices" aria-label="Chọn đáp án">
       ${q.choices.map((choice, index) => {

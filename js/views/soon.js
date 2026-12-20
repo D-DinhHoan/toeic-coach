@@ -1,9 +1,4 @@
 const SOON = {
-  listening: {
-    title: "Listening",
-    body: "Nghe Part 2, 3, 4 bằng giọng đọc của máy, chọn được giọng Mỹ, Anh, Úc và tốc độ.",
-    items: [["Part 2 · 40 câu", "T12"], ["Part 3 · 10 hội thoại", "T12"], ["Part 4 · 8 bài nói", "T12"]]
-  },
   progress: {
     title: "Tiến độ",
     body: "Ba cột điểm theo tuần, Part nào yếu, lỗi nào hay mắc, và nút xuất báo cáo để Claude soạn bài tiếp.",

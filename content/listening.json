@@ -1,0 +1,2687 @@
+{
+ "part2": [
+  {
+   "id": "l2-0001",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Where should I put these invoices?",
+   "question_vi": "Tôi nên để mấy hóa đơn này ở đâu?",
+   "choices": [
+    "In the top drawer of my desk.",
+    "Yes, I've already paid them.",
+    "About two hundred dollars."
+   ],
+   "choices_vi": [
+    "Trong ngăn trên cùng bàn của tôi.",
+    "Vâng, tôi đã thanh toán rồi.",
+    "Khoảng hai trăm đô la."
+   ],
+   "answer": 0,
+   "explain_vi": "Hỏi **Where** (ở đâu) thì cần một nơi chốn: *In the top drawer*. Câu bắt đầu bằng *Yes* không bao giờ đúng với câu hỏi Wh-. *Two hundred dollars* là bẫy liên tưởng từ *invoices*."
+  },
+  {
+   "id": "l2-0002",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh",
+    "polysemy"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "When does the board meeting start?",
+   "question_vi": "Khi nào cuộc họp hội đồng quản trị bắt đầu?",
+   "choices": [
+    "At ten o'clock sharp.",
+    "In the main conference room.",
+    "I'm bored, too."
+   ],
+   "choices_vi": [
+    "Đúng 10 giờ.",
+    "Ở phòng họp chính.",
+    "Tôi cũng chán."
+   ],
+   "answer": 0,
+   "explain_vi": "Hỏi **When** thì cần thời gian. **Board** ở đây là **hội đồng quản trị**. *Bored* (chán) là bẫy **âm giống**. *In the main conference room* trả lời cho Where."
+  },
+  {
+   "id": "l2-0003",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Who's in charge of the new marketing campaign?",
+   "question_vi": "Ai phụ trách chiến dịch marketing mới?",
+   "choices": [
+    "It started last week.",
+    "No, it's free of charge.",
+    "Ms. Park from the sales department."
+   ],
+   "choices_vi": [
+    "Nó bắt đầu tuần trước.",
+    "Không, nó miễn phí.",
+    "Chị Park bên phòng kinh doanh."
+   ],
+   "answer": 2,
+   "explain_vi": "**In charge of** = phụ trách. Hỏi **Who** thì cần một người. *Free of charge* lặp lại từ *charge* để bẫy bạn."
+  },
+  {
+   "id": "l2-0004",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Why was the shipment delayed?",
+   "question_vi": "Vì sao lô hàng bị chậm?",
+   "choices": [
+    "Yes, the ship is quite large.",
+    "By express mail.",
+    "There was a problem at customs."
+   ],
+   "choices_vi": [
+    "Vâng, con tàu khá lớn.",
+    "Bằng thư chuyển phát nhanh.",
+    "Có trục trặc ở hải quan."
+   ],
+   "answer": 2,
+   "explain_vi": "Hỏi **Why** thì cần lý do. **Customs** = hải quan, một từ bạn từng sai. *By express mail* trả lời cho How. *Ship* là bẫy âm giống *shipment*."
+  },
+  {
+   "id": "l2-0005",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "How long will the renovation take?",
+   "question_vi": "Việc cải tạo sẽ mất bao lâu?",
+   "choices": [
+    "About three weeks, I think.",
+    "She won the innovation award.",
+    "It's on the fifth floor."
+   ],
+   "choices_vi": [
+    "Tôi nghĩ khoảng ba tuần.",
+    "Cô ấy đoạt giải sáng tạo.",
+    "Nó ở tầng năm."
+   ],
+   "answer": 0,
+   "explain_vi": "**How long** hỏi khoảng thời gian. *Innovation* nghe gần giống *renovation* (cải tạo) nhưng không liên quan."
+  },
+  {
+   "id": "l2-0006",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "What time does the front desk open?",
+   "question_vi": "Quầy lễ tân mở cửa lúc mấy giờ?",
+   "choices": [
+    "At seven thirty every morning.",
+    "At the front of the building.",
+    "Yes, it's open now."
+   ],
+   "choices_vi": [
+    "7 giờ 30 mỗi sáng.",
+    "Ở phía trước tòa nhà.",
+    "Vâng, giờ đang mở."
+   ],
+   "answer": 0,
+   "explain_vi": "**Front desk** = quầy lễ tân. Hỏi **What time** thì cần giờ. *At the front of the building* lặp từ *front* để bẫy."
+  },
+  {
+   "id": "l2-0007",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "When is the quarterly report due?",
+   "question_vi": "Khi nào phải nộp báo cáo quý?",
+   "choices": [
+    "It was a very good quarter.",
+    "Didn't Mr. Lee send an e-mail about that?",
+    "To the finance department."
+   ],
+   "choices_vi": [
+    "Quý đó rất tốt.",
+    "Anh Lee không gửi e-mail về chuyện đó à?",
+    "Gửi cho phòng tài chính."
+   ],
+   "answer": 1,
+   "explain_vi": "Đây là kiểu **trả lời gián tiếp**: người nghe không nói giờ mà nhắc tới e-mail có thông tin đó. Đề thật rất hay dùng kiểu này. **Due** = đến hạn."
+  },
+  {
+   "id": "l2-0008",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Which supplier did we choose for the office furniture?",
+   "question_vi": "Mình đã chọn nhà cung cấp nào cho nội thất văn phòng?",
+   "choices": [
+    "A desk and two chairs.",
+    "The one with the lowest bid.",
+    "Yes, we did."
+   ],
+   "choices_vi": [
+    "Một cái bàn và hai cái ghế.",
+    "Bên có giá thầu thấp nhất.",
+    "Vâng, chúng ta đã chọn."
+   ],
+   "answer": 1,
+   "explain_vi": "Hỏi **Which supplier** thì cần chỉ ra một nhà cung cấp. **Bid** = giá thầu. *A desk and two chairs* là bẫy liên tưởng từ *furniture*."
+  },
+  {
+   "id": "l2-0009",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Where can I find the updated price list?",
+   "question_vi": "Tôi tìm bảng giá mới cập nhật ở đâu?",
+   "choices": [
+    "The prices went up last month.",
+    "It's on the shared drive.",
+    "I found it very useful."
+   ],
+   "choices_vi": [
+    "Giá đã tăng vào tháng trước.",
+    "Nó ở trong ổ dữ liệu chung.",
+    "Tôi thấy nó rất hữu ích."
+   ],
+   "answer": 1,
+   "explain_vi": "**Shared drive** = ổ dữ liệu dùng chung của công ty. Hai câu còn lại lặp từ *price* và *find* nhưng không trả lời Where."
+  },
+  {
+   "id": "l2-0010",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Who's going to lead the training workshop?",
+   "question_vi": "Ai sẽ dẫn buổi workshop đào tạo?",
+   "choices": [
+    "We're still deciding.",
+    "On the second floor.",
+    "Yes, it was very helpful."
+   ],
+   "choices_vi": [
+    "Bọn tôi vẫn đang quyết.",
+    "Ở tầng hai.",
+    "Vâng, nó rất hữu ích."
+   ],
+   "answer": 0,
+   "explain_vi": "**We're still deciding** (chưa quyết) là câu trả lời đúng cho gần như mọi câu hỏi Wh- về kế hoạch. Đề thật hay dùng kiểu né này."
+  },
+  {
+   "id": "l2-0011",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "How often do you meet with your clients?",
+   "question_vi": "Bạn gặp khách hàng bao lâu một lần?",
+   "choices": [
+    "I've met all of them.",
+    "At their headquarters.",
+    "Usually once a month."
+   ],
+   "choices_vi": [
+    "Tôi đã gặp hết họ rồi.",
+    "Ở trụ sở chính của họ.",
+    "Thường là mỗi tháng một lần."
+   ],
+   "answer": 2,
+   "explain_vi": "**How often** hỏi tần suất: *once a month*. *At their headquarters* trả lời cho Where."
+  },
+  {
+   "id": "l2-0012",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "wh",
+    "voice"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Why hasn't the contract been signed yet?",
+   "question_vi": "Sao hợp đồng vẫn chưa được ký?",
+   "choices": [
+    "Sign here, please.",
+    "It's a three-year contract.",
+    "The lawyers are still reviewing it."
+   ],
+   "choices_vi": [
+    "Vui lòng ký vào đây.",
+    "Đó là hợp đồng ba năm.",
+    "Luật sư vẫn đang xem xét nó."
+   ],
+   "answer": 2,
+   "explain_vi": "**Hasn't been signed** là bị động: hợp đồng **chưa được ký**. Lý do: luật sư còn **review** (xem xét). *Sign here* lặp từ *sign* để bẫy."
+  },
+  {
+   "id": "l2-0013",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "What's the deadline for the sponsorship application?",
+   "question_vi": "Hạn chót nộp hồ sơ xin tài trợ là khi nào?",
+   "choices": [
+    "Our main sponsor is a bank.",
+    "The end of this month.",
+    "I applied for a loan."
+   ],
+   "choices_vi": [
+    "Nhà tài trợ chính của chúng tôi là một ngân hàng.",
+    "Cuối tháng này.",
+    "Tôi đã nộp đơn vay tiền."
+   ],
+   "answer": 1,
+   "explain_vi": "**Deadline** = hạn chót, nên cần một mốc thời gian. *Sponsor* và *applied* lặp gốc từ để bẫy."
+  },
+  {
+   "id": "l2-0014",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "How did the client react to our proposal?",
+   "question_vi": "Khách hàng phản ứng thế nào với đề xuất của mình?",
+   "choices": [
+    "I'll propose it tomorrow.",
+    "By train, I think.",
+    "She wants a few changes to the budget."
+   ],
+   "choices_vi": [
+    "Mai tôi sẽ đề xuất.",
+    "Tôi nghĩ là bằng tàu.",
+    "Chị ấy muốn đổi vài chỗ trong ngân sách."
+   ],
+   "answer": 2,
+   "explain_vi": "**Proposal** = đề xuất. Hỏi phản ứng thì câu *muốn đổi ngân sách* là hợp lý. *By train* trả lời cho How đi lại, không phải How phản ứng."
+  },
+  {
+   "id": "l2-0015",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Whose laptop is this on the table?",
+   "question_vi": "Laptop trên bàn này của ai vậy?",
+   "choices": [
+    "I think it's Daniel's.",
+    "Yes, it's a new model.",
+    "Put it on the table."
+   ],
+   "choices_vi": [
+    "Tôi nghĩ là của Daniel.",
+    "Vâng, đó là mẫu mới.",
+    "Để nó lên bàn đi."
+   ],
+   "answer": 0,
+   "explain_vi": "**Whose** hỏi chủ sở hữu: *Daniel's*. Câu cuối lặp *on the table* để bẫy."
+  },
+  {
+   "id": "l2-0016",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "wh"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Where will the merger be announced?",
+   "question_vi": "Việc sáp nhập sẽ được công bố ở đâu?",
+   "choices": [
+    "Next Tuesday.",
+    "Both companies are quite large.",
+    "At a press conference in Hanoi."
+   ],
+   "choices_vi": [
+    "Thứ Ba tới.",
+    "Cả hai công ty đều khá lớn.",
+    "Tại một buổi họp báo ở Hà Nội."
+   ],
+   "answer": 2,
+   "explain_vi": "**Merger** = sáp nhập. Hỏi **Where** thì cần nơi chốn: *press conference in Hanoi*. *Next Tuesday* trả lời cho When."
+  },
+  {
+   "id": "l2-0017",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "yesno"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Have you finished the sales report?",
+   "question_vi": "Bạn làm xong báo cáo doanh số chưa?",
+   "choices": [
+    "Sales were higher than expected.",
+    "Yes, I'll report to Mr. Kim.",
+    "Almost. I just need to add the charts."
+   ],
+   "choices_vi": [
+    "Doanh số cao hơn dự kiến.",
+    "Vâng, tôi sẽ báo cáo với anh Kim.",
+    "Gần xong. Tôi chỉ cần thêm biểu đồ."
+   ],
+   "answer": 2,
+   "explain_vi": "Câu Yes/No không nhất thiết trả lời bằng Yes hay No: *Almost* (gần xong) là đúng. Câu có *Yes* nghe có vẻ đúng nhưng nói chuyện khác, chỉ lặp từ *report*."
+  },
+  {
+   "id": "l2-0018",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "yesno"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Is the printer on the third floor working again?",
+   "question_vi": "Máy in ở tầng ba chạy lại chưa?",
+   "choices": [
+    "Print two copies, please.",
+    "I work on the fourth floor.",
+    "Yes, the technician fixed it this morning."
+   ],
+   "choices_vi": [
+    "Vui lòng in hai bản.",
+    "Tôi làm ở tầng bốn.",
+    "Rồi, kỹ thuật viên sửa sáng nay."
+   ],
+   "answer": 2,
+   "explain_vi": "Hỏi máy in chạy chưa → *Yes, the technician fixed it*. Hai câu còn lại lặp *work*, *floor*, *print* để bẫy."
+  },
+  {
+   "id": "l2-0019",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "yesno",
+    "polysemy"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Did you book a room for the client meeting?",
+   "question_vi": "Bạn đặt phòng cho buổi họp với khách chưa?",
+   "choices": [
+    "The client is from Singapore.",
+    "Conference room B is reserved for two o'clock.",
+    "I read that book last year."
+   ],
+   "choices_vi": [
+    "Khách hàng đến từ Singapore.",
+    "Phòng họp B đã được đặt lúc 2 giờ.",
+    "Tôi đọc cuốn sách đó năm ngoái."
+   ],
+   "answer": 1,
+   "explain_vi": "**Book** ở đây là động từ **đặt chỗ**, không phải *cuốn sách*. Câu đúng không có Yes nhưng xác nhận phòng **is reserved** (đã được đặt)."
+  },
+  {
+   "id": "l2-0020",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "yesno"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Aren't you going to the trade fair next week?",
+   "question_vi": "Tuần sau bạn không đi hội chợ thương mại à?",
+   "choices": [
+    "No, I have to finish the audit.",
+    "The fare is twenty dollars.",
+    "It's a fair price."
+   ],
+   "choices_vi": [
+    "Không, tôi phải làm xong đợt kiểm toán.",
+    "Giá vé là hai mươi đô.",
+    "Đó là giá hợp lý."
+   ],
+   "answer": 0,
+   "explain_vi": "Câu hỏi phủ định (*Aren't you...?*) trả lời như câu thường: không đi thì nói **No**. **Audit** = kiểm toán. *Fare* (giá vé) và *fair price* (giá hợp lý) là bẫy âm và nghĩa của *fair*."
+  },
+  {
+   "id": "l2-0021",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "yesno",
+    "voice",
+    "polysemy"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Has the equipment been delivered?",
+   "question_vi": "Thiết bị đã được giao chưa?",
+   "choices": [
+    "The equipment is expensive.",
+    "I delivered the speech yesterday.",
+    "It's arriving on Friday."
+   ],
+   "choices_vi": [
+    "Thiết bị đó đắt.",
+    "Hôm qua tôi đã đọc bài phát biểu.",
+    "Thứ Sáu nó mới tới."
+   ],
+   "answer": 2,
+   "explain_vi": "**Has been delivered** = **đã được giao** (bị động). Trả lời *thứ Sáu mới tới* nghĩa là chưa. **Deliver a speech** = đọc bài phát biểu, nghĩa khác của *deliver*."
+  },
+  {
+   "id": "l2-0022",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "yesno"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Should we postpone the product launch?",
+   "question_vi": "Mình có nên hoãn buổi ra mắt sản phẩm không?",
+   "choices": [
+    "We had lunch at noon.",
+    "Let's wait until the design is final.",
+    "The product is very popular."
+   ],
+   "choices_vi": [
+    "Chúng tôi ăn trưa lúc 12 giờ.",
+    "Đợi đến khi chốt thiết kế đã.",
+    "Sản phẩm đó rất được ưa chuộng."
+   ],
+   "answer": 1,
+   "explain_vi": "**Postpone** = hoãn, **launch** = ra mắt. *Let's wait* nghĩa là đồng ý hoãn. *Lunch* là bẫy âm giống *launch*."
+  },
+  {
+   "id": "l2-0023",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "yesno"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Do you know if the bank is open on Saturday?",
+   "question_vi": "Bạn có biết ngân hàng mở cửa thứ Bảy không?",
+   "choices": [
+    "Yes, I know him well.",
+    "Only in the morning.",
+    "I opened an account there."
+   ],
+   "choices_vi": [
+    "Có, tôi biết anh ấy rõ.",
+    "Chỉ buổi sáng thôi.",
+    "Tôi đã mở tài khoản ở đó."
+   ],
+   "answer": 1,
+   "explain_vi": "*Do you know if...* thật ra đang hỏi **ngân hàng có mở thứ Bảy không**. *Only in the morning* trả lời đúng ý đó. *Yes, I know him* hiểu sai chữ *know*."
+  },
+  {
+   "id": "l2-0024",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "yesno",
+    "voice"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Was the conference room cleaned after the meeting?",
+   "question_vi": "Phòng họp đã được dọn sau buổi họp chưa?",
+   "choices": [
+    "Yes, the meeting was long.",
+    "I'll ask the facilities team.",
+    "It's a clean design."
+   ],
+   "choices_vi": [
+    "Vâng, cuộc họp kéo dài.",
+    "Để tôi hỏi đội cơ sở vật chất.",
+    "Đó là một thiết kế gọn gàng."
+   ],
+   "answer": 1,
+   "explain_vi": "**Was cleaned** = **đã được dọn** (bị động). Không biết thì *hỏi đội cơ sở vật chất*: kiểu trả lời gián tiếp. Câu *Yes* trả lời chuyện cuộc họp, không phải chuyện dọn phòng."
+  },
+  {
+   "id": "l2-0025",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "request"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Could you help me move these boxes?",
+   "question_vi": "Bạn giúp tôi chuyển mấy cái thùng này được không?",
+   "choices": [
+    "They're moving to a new office.",
+    "Sure, where do they go?",
+    "Two boxes of paper."
+   ],
+   "choices_vi": [
+    "Họ đang chuyển sang văn phòng mới.",
+    "Được chứ, để chúng ở đâu?",
+    "Hai thùng giấy."
+   ],
+   "answer": 1,
+   "explain_vi": "**Could you...?** là lời nhờ. Đồng ý rồi hỏi để ở đâu là tự nhiên nhất. Hai câu còn lại lặp *moving* và *boxes*."
+  },
+  {
+   "id": "l2-0026",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "request"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Why don't we order lunch for the team?",
+   "question_vi": "Sao mình không đặt cơm trưa cho cả nhóm nhỉ?",
+   "choices": [
+    "That's a good idea.",
+    "At the restaurant downstairs.",
+    "Because the order was late."
+   ],
+   "choices_vi": [
+    "Ý hay đấy.",
+    "Ở nhà hàng dưới tầng.",
+    "Vì đơn hàng bị trễ."
+   ],
+   "answer": 0,
+   "explain_vi": "**Why don't we...?** là lời **đề nghị**, không phải hỏi lý do. Trả lời *Because...* là mắc bẫy."
+  },
+  {
+   "id": "l2-0027",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "request"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Would you mind reviewing my presentation slides?",
+   "question_vi": "Bạn xem giúp tôi mấy slide thuyết trình được không?",
+   "choices": [
+    "Not at all. Send them to me.",
+    "It was a great presentation.",
+    "I reviewed the budget yesterday."
+   ],
+   "choices_vi": [
+    "Không phiền gì. Gửi tôi đi.",
+    "Đó là một bài thuyết trình tuyệt vời.",
+    "Hôm qua tôi đã xem lại ngân sách."
+   ],
+   "answer": 0,
+   "explain_vi": "**Would you mind...?** = bạn có phiền không. Trả lời **Not at all** nghĩa là **không phiền, đồng ý giúp**. Cẩn thận: nói *Yes* lại có nghĩa là *có phiền*."
+  },
+  {
+   "id": "l2-0028",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "request"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Let's discuss the budget after lunch.",
+   "question_vi": "Mình bàn về ngân sách sau bữa trưa nhé.",
+   "choices": [
+    "I have a client call at one, though.",
+    "Lunch was delicious.",
+    "The budget was approved."
+   ],
+   "choices_vi": [
+    "Nhưng 1 giờ tôi có cuộc gọi với khách.",
+    "Bữa trưa ngon lắm.",
+    "Ngân sách đã được duyệt."
+   ],
+   "answer": 0,
+   "explain_vi": "Đây là **từ chối khéo**: không nói No nhưng báo mình bận lúc đó. *Though* ở cuối câu = *tuy vậy*."
+  },
+  {
+   "id": "l2-0029",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "request"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Can I borrow your stapler for a minute?",
+   "question_vi": "Cho tôi mượn cái dập ghim một chút được không?",
+   "choices": [
+    "I'll be there in a minute.",
+    "Of course, here you are.",
+    "It's on sale for five dollars."
+   ],
+   "choices_vi": [
+    "Một phút nữa tôi tới.",
+    "Được chứ, đây.",
+    "Nó đang giảm giá còn năm đô."
+   ],
+   "answer": 1,
+   "explain_vi": "Hỏi mượn đồ → *Here you are* (đây). *In a minute* lặp cụm *a minute* để bẫy."
+  },
+  {
+   "id": "l2-0030",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "request"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "How about hiring a contractor for the renovation?",
+   "question_vi": "Hay mình thuê nhà thầu làm việc cải tạo?",
+   "choices": [
+    "The contract is on your desk.",
+    "That would probably save time.",
+    "About thirty employees."
+   ],
+   "choices_vi": [
+    "Hợp đồng ở trên bàn bạn.",
+    "Chắc vậy sẽ tiết kiệm thời gian.",
+    "Khoảng ba mươi nhân viên."
+   ],
+   "answer": 1,
+   "explain_vi": "**How about + V-ing** = đề nghị. **Contractor** = nhà thầu, khác *contract* (hợp đồng). Đây là bẫy âm giống."
+  },
+  {
+   "id": "l2-0031",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "statement"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "The copy machine is out of paper again.",
+   "question_vi": "Máy photo lại hết giấy rồi.",
+   "choices": [
+    "It's a new machine.",
+    "Please make two copies.",
+    "I'll get some from the supply room."
+   ],
+   "choices_vi": [
+    "Đó là máy mới.",
+    "Vui lòng photo hai bản.",
+    "Để tôi lấy ở phòng văn phòng phẩm."
+   ],
+   "answer": 2,
+   "explain_vi": "Câu trần thuật báo một vấn đề → câu trả lời hay nhất là **cách xử lý**: đi lấy giấy. **Supply room** = phòng văn phòng phẩm."
+  },
+  {
+   "id": "l2-0032",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "statement",
+    "polysemy"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "I heard Ms. Tran was promoted to sales director.",
+   "question_vi": "Nghe nói chị Trần được thăng chức giám đốc kinh doanh.",
+   "choices": [
+    "Yes, she really deserves it.",
+    "We direct all calls to her.",
+    "The promotion ends on Sunday."
+   ],
+   "choices_vi": [
+    "Ừ, chị ấy thật sự xứng đáng.",
+    "Chúng tôi chuyển mọi cuộc gọi cho chị ấy.",
+    "Đợt khuyến mãi kết thúc Chủ nhật."
+   ],
+   "answer": 0,
+   "explain_vi": "**Be promoted** = **được thăng chức**. Còn *promotion* trong câu thứ hai là **khuyến mãi**, nghĩa khác của cùng một từ."
+  },
+  {
+   "id": "l2-0033",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "statement",
+    "voice"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Our flight to Singapore has been cancelled.",
+   "question_vi": "Chuyến bay đi Singapore của mình bị hủy rồi.",
+   "choices": [
+    "Let's see if there's a later one.",
+    "It's a direct flight.",
+    "I'll cancel my subscription."
+   ],
+   "choices_vi": [
+    "Xem có chuyến muộn hơn không.",
+    "Đó là chuyến bay thẳng.",
+    "Tôi sẽ hủy gói đăng ký của tôi."
+   ],
+   "answer": 0,
+   "explain_vi": "**Has been cancelled** = **đã bị hủy**. Câu đúng đưa ra **cách xử lý**: tìm chuyến khác. Câu cuối lặp *cancel* để bẫy."
+  },
+  {
+   "id": "l2-0034",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "statement"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "The new employees start on Monday.",
+   "question_vi": "Nhân viên mới bắt đầu làm từ thứ Hai.",
+   "choices": [
+    "I'll prepare their desks.",
+    "It started at nine.",
+    "At the employment agency."
+   ],
+   "choices_vi": [
+    "Tôi sẽ chuẩn bị bàn làm việc cho họ.",
+    "Nó bắt đầu lúc 9 giờ.",
+    "Ở trung tâm giới thiệu việc làm."
+   ],
+   "answer": 0,
+   "explain_vi": "Nghe tin nhân viên mới tới → *chuẩn bị bàn cho họ* là phản hồi tự nhiên. *It started* sai thì (quá khứ) và không rõ *it* là gì."
+  },
+  {
+   "id": "l2-0035",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "statement",
+    "polysemy"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Sales in the Asian market declined last quarter.",
+   "question_vi": "Doanh số ở thị trường châu Á giảm trong quý trước.",
+   "choices": [
+    "The market is open on weekends.",
+    "He declined the invitation.",
+    "That's what the report says, too."
+   ],
+   "choices_vi": [
+    "Chợ mở cửa cuối tuần.",
+    "Anh ấy đã từ chối lời mời.",
+    "Báo cáo cũng nói vậy."
+   ],
+   "answer": 2,
+   "explain_vi": "**Decline** có hai nghĩa: **giảm** (doanh số) và **từ chối** (lời mời). Đây là từ bạn từng sai trong bài test. *Market* trong câu cuối là *cái chợ*."
+  },
+  {
+   "id": "l2-0036",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "statement",
+    "polysemy"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "This invoice doesn't match the order we placed.",
+   "question_vi": "Hóa đơn này không khớp với đơn hàng mình đã đặt.",
+   "choices": [
+    "Place it on my desk.",
+    "The match starts at seven.",
+    "I'll call the supplier right away."
+   ],
+   "choices_vi": [
+    "Để nó lên bàn tôi.",
+    "Trận đấu bắt đầu lúc 7 giờ.",
+    "Tôi gọi nhà cung cấp ngay."
+   ],
+   "answer": 2,
+   "explain_vi": "**Match** ở đây là **khớp**; *the match* trong câu thứ hai là **trận đấu**. **Place an order** = đặt hàng, còn *place it on my desk* là *đặt lên bàn*."
+  },
+  {
+   "id": "l2-0037",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "choice"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Would you like tea or coffee?",
+   "question_vi": "Bạn uống trà hay cà phê?",
+   "choices": [
+    "Just water, thanks.",
+    "In the kitchen.",
+    "Yes, I would."
+   ],
+   "choices_vi": [
+    "Cho tôi nước lọc thôi, cảm ơn.",
+    "Trong bếp.",
+    "Vâng, tôi muốn."
+   ],
+   "answer": 0,
+   "explain_vi": "Câu hỏi **A or B** không trả lời bằng Yes/No. Câu trả lời có thể chọn **một thứ thứ ba**: *Just water*."
+  },
+  {
+   "id": "l2-0038",
+   "part": "part2",
+   "level": "B1",
+   "tags": [
+    "choice"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Should we take a taxi or walk to the client's office?",
+   "question_vi": "Mình đi taxi hay đi bộ tới văn phòng khách hàng?",
+   "choices": [
+    "Yes, let's take it.",
+    "It's only five minutes on foot.",
+    "The office is very modern."
+   ],
+   "choices_vi": [
+    "Ừ, đi đi.",
+    "Đi bộ có năm phút thôi.",
+    "Văn phòng đó rất hiện đại."
+   ],
+   "answer": 1,
+   "explain_vi": "Chọn **đi bộ** mà không nói chữ *walk*: *only five minutes on foot*. Câu hỏi lựa chọn không trả lời *Yes*."
+  },
+  {
+   "id": "l2-0039",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "choice"
+   ],
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "question": "Do you want the report printed or sent by e-mail?",
+   "question_vi": "Bạn muốn bản báo cáo in ra hay gửi qua e-mail?",
+   "choices": [
+    "I sent a letter yesterday.",
+    "Yes, I want it.",
+    "E-mail is fine."
+   ],
+   "choices_vi": [
+    "Hôm qua tôi đã gửi một lá thư.",
+    "Vâng, tôi muốn.",
+    "E-mail là được."
+   ],
+   "answer": 2,
+   "explain_vi": "Hỏi **A or B** thì chọn một: *E-mail is fine*. Để ý *printed* và *sent* là V3 sau *want the report*: muốn báo cáo **được** in hay **được** gửi."
+  },
+  {
+   "id": "l2-0040",
+   "part": "part2",
+   "level": "B2",
+   "tags": [
+    "choice"
+   ],
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "question": "Is the workshop on Thursday or Friday?",
+   "question_vi": "Workshop vào thứ Năm hay thứ Sáu?",
+   "choices": [
+    "The workshop was useful.",
+    "Let me check the schedule.",
+    "Yes, it's on Thursday."
+   ],
+   "choices_vi": [
+    "Workshop đó hữu ích.",
+    "Để tôi xem lịch.",
+    "Vâng, vào thứ Năm."
+   ],
+   "answer": 1,
+   "explain_vi": "*Let me check* (để tôi xem) là câu né hợp lệ. Câu *Yes, it's on Thursday* sai vì câu hỏi lựa chọn không trả lời *Yes*."
+  }
+ ],
+ "part3": [
+  {
+   "id": "l3-0001",
+   "part": "part3",
+   "level": "B1",
+   "label": "Conversation",
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "Hi, Linda. Did you order the new printer for our department?",
+     "vi": "Chào Linda. Chị đặt máy in mới cho phòng mình chưa?"
+    },
+    {
+     "speaker": "W",
+     "text": "Not yet. Our usual supplier raised its prices, so I'm comparing a few other companies.",
+     "vi": "Chưa. Nhà cung cấp quen tăng giá nên tôi đang so sánh vài công ty khác."
+    },
+    {
+     "speaker": "M",
+     "text": "Good idea. Our budget for equipment is quite limited this quarter.",
+     "vi": "Ý hay. Ngân sách thiết bị quý này khá eo hẹp."
+    },
+    {
+     "speaker": "W",
+     "text": "I know. One company offered free delivery and a two-year warranty, which sounds like a good deal.",
+     "vi": "Tôi biết. Có một công ty giao miễn phí và bảo hành hai năm, nghe khá hời."
+    },
+    {
+     "speaker": "M",
+     "text": "That does sound good. Can you send me their quote before you place the order?",
+     "vi": "Nghe được đấy. Chị gửi tôi bảng báo giá của họ trước khi đặt hàng nhé?"
+    },
+    {
+     "speaker": "W",
+     "text": "Sure. I'll e-mail it to you this afternoon.",
+     "vi": "Được. Chiều nay tôi gửi e-mail cho anh."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0001-1",
+     "prompt": "What are the speakers mainly discussing?",
+     "choices": [
+      "Planning a budget meeting",
+      "Repairing a computer",
+      "Delivering a package",
+      "Buying a printer"
+     ],
+     "answer": 3,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "Câu đầu đã nói rõ: *order the new printer* (đặt mua máy in). Câu hỏi ý chính thường nằm ở 1–2 câu đầu.",
+     "translation_vi": "Hai người chủ yếu đang bàn chuyện gì?"
+    },
+    {
+     "id": "l3-0001-2",
+     "prompt": "Why hasn't the woman placed the order yet?",
+     "choices": [
+      "The printer is out of stock.",
+      "The man asked her to wait.",
+      "The budget has not been approved.",
+      "The usual supplier raised its prices."
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "Chị nói *Our usual supplier raised its prices* (nhà cung cấp quen tăng giá). Đề thật hay đổi cách nói: *raised* có thể thành *increased*.",
+     "translation_vi": "Vì sao người phụ nữ chưa đặt hàng?"
+    },
+    {
+     "id": "l3-0001-3",
+     "prompt": "What will the woman do this afternoon?",
+     "choices": [
+      "Visit a store",
+      "Repair the printer",
+      "Call the supplier",
+      "Send a price quote"
+     ],
+     "answer": 3,
+     "tags": [
+      "next"
+     ],
+     "explain_vi": "**Quote** = **bảng báo giá**. Chị nói *I'll e-mail it to you this afternoon*, *it* chính là *their quote*.",
+     "translation_vi": "Chiều nay người phụ nữ sẽ làm gì?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0002",
+   "part": "part3",
+   "level": "B1",
+   "label": "Conversation",
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Excuse me, Mr. Hayes. The board meeting has been moved to Thursday.",
+     "vi": "Xin lỗi anh Hayes. Cuộc họp hội đồng quản trị đã được dời sang thứ Năm."
+    },
+    {
+     "speaker": "M",
+     "text": "Thursday? I'll be visiting our factory in Dong Nai that day.",
+     "vi": "Thứ Năm à? Hôm đó tôi đi thăm nhà máy ở Đồng Nai."
+    },
+    {
+     "speaker": "W",
+     "text": "I see. Ms. Kim asked me to tell everyone because the chairman's flight was delayed.",
+     "vi": "Vậy à. Chị Kim nhờ tôi báo mọi người vì chuyến bay của chủ tịch bị hoãn."
+    },
+    {
+     "speaker": "M",
+     "text": "Then could you ask her if I can join by video call?",
+     "vi": "Vậy chị hỏi chị ấy giúp tôi xem tôi họp qua video được không?"
+    },
+    {
+     "speaker": "W",
+     "text": "Of course. I'll check with her and let you know before lunch.",
+     "vi": "Được chứ. Tôi sẽ hỏi rồi báo anh trước giờ trưa."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0002-1",
+     "prompt": "What has changed about the meeting?",
+     "choices": [
+      "The speaker",
+      "The topic",
+      "The day",
+      "The location"
+     ],
+     "answer": 2,
+     "tags": [
+      "detail",
+      "voice"
+     ],
+     "explain_vi": "*Has been moved to Thursday* = **đã được dời** sang thứ Năm: đổi **ngày**. Đây là bị động với *move*.",
+     "translation_vi": "Cuộc họp đã thay đổi gì?"
+    },
+    {
+     "id": "l3-0002-2",
+     "prompt": "Why can't the man attend in person?",
+     "choices": [
+      "He has a client meeting.",
+      "He is not feeling well.",
+      "His flight was delayed.",
+      "He will be at a factory."
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "Anh nói *I'll be visiting our factory*. Bẫy: *flight was delayed* là chuyến bay của **chủ tịch**, không phải của anh.",
+     "translation_vi": "Vì sao người đàn ông không thể dự trực tiếp?"
+    },
+    {
+     "id": "l3-0002-3",
+     "prompt": "What does the man ask the woman to do?",
+     "choices": [
+      "Cancel the meeting",
+      "Find out if he can join remotely",
+      "Book a flight for him",
+      "Call the factory"
+     ],
+     "answer": 1,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Join by video call* = họp từ xa, đáp án viết lại thành **join remotely**. Đề thật luôn đổi cách nói như vậy.",
+     "translation_vi": "Người đàn ông nhờ người phụ nữ làm gì?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0003",
+   "part": "part3",
+   "level": "B2",
+   "label": "Conversation",
+   "speakers": [
+    "M",
+    "W",
+    "M2"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "Sara, this is Kevin. He's joining our accounting team today.",
+     "vi": "Sara, đây là Kevin. Hôm nay cậu ấy vào nhóm kế toán của mình."
+    },
+    {
+     "speaker": "W",
+     "text": "Welcome, Kevin. I'll be showing you around this morning.",
+     "vi": "Chào mừng Kevin. Sáng nay tôi sẽ dẫn cậu đi một vòng."
+    },
+    {
+     "speaker": "M2",
+     "text": "Thanks. Should I fill out any forms first?",
+     "vi": "Cảm ơn chị. Tôi có cần điền giấy tờ gì trước không?"
+    },
+    {
+     "speaker": "W",
+     "text": "Yes. Human resources needs your bank details for the payroll. They're on the second floor.",
+     "vi": "Có. Phòng nhân sự cần thông tin ngân hàng của cậu để trả lương. Họ ở tầng hai."
+    },
+    {
+     "speaker": "M",
+     "text": "And after lunch, Kevin, you'll have a training session on our invoicing software.",
+     "vi": "Còn sau bữa trưa, Kevin, cậu sẽ có buổi đào tạo dùng phần mềm lập hóa đơn."
+    },
+    {
+     "speaker": "M2",
+     "text": "Great. I used a similar program at my last job, so I hope it won't take long.",
+     "vi": "Tốt quá. Ở chỗ làm cũ tôi dùng một chương trình tương tự, nên chắc sẽ không lâu."
+    },
+    {
+     "speaker": "W",
+     "text": "That's good to hear. Let's start with a tour of the office.",
+     "vi": "Vậy thì tốt. Mình bắt đầu đi một vòng văn phòng nhé."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0003-1",
+     "prompt": "Who most likely is Kevin?",
+     "choices": [
+      "A trainer",
+      "A new employee",
+      "A client",
+      "A bank manager"
+     ],
+     "answer": 1,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "*He's joining our accounting team today* = hôm nay mới vào làm. Hội thoại này có **3 người**, nghe tên để biết ai là ai.",
+     "translation_vi": "Kevin nhiều khả năng là ai?"
+    },
+    {
+     "id": "l3-0003-2",
+     "prompt": "Why should Kevin go to the second floor?",
+     "choices": [
+      "To give his bank details to human resources",
+      "To pick up a laptop",
+      "To attend a training session",
+      "To meet his manager"
+     ],
+     "answer": 0,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "Phòng nhân sự ở tầng hai cần **bank details** để trả lương (**payroll**). Buổi đào tạo là chuyện sau bữa trưa.",
+     "translation_vi": "Vì sao Kevin nên lên tầng hai?"
+    },
+    {
+     "id": "l3-0003-3",
+     "prompt": "What does Kevin say about the software?",
+     "choices": [
+      "He has used something similar before.",
+      "It is difficult to learn.",
+      "It was installed recently.",
+      "He prefers paper invoices."
+     ],
+     "answer": 0,
+     "tags": [
+      "inference"
+     ],
+     "explain_vi": "*I used a similar program at my last job* → đáp án viết lại thành **has used something similar before**.",
+     "translation_vi": "Kevin nói gì về phần mềm?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0004",
+   "part": "part3",
+   "level": "B2",
+   "label": "Conversation",
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Hi, Tom. The shipment for Kowa Electronics is still being held at customs.",
+     "vi": "Chào Tom. Lô hàng cho Kowa Electronics vẫn đang bị giữ ở hải quan."
+    },
+    {
+     "speaker": "M",
+     "text": "Again? They need those parts by Friday, or their production line will stop.",
+     "vi": "Lại nữa à? Họ cần linh kiện trước thứ Sáu, không thì dây chuyền sản xuất của họ sẽ dừng."
+    },
+    {
+     "speaker": "W",
+     "text": "The customs office says one document is missing: the certificate of origin.",
+     "vi": "Bên hải quan nói thiếu một giấy tờ: giấy chứng nhận xuất xứ."
+    },
+    {
+     "speaker": "M",
+     "text": "I'm sure we sent it. Let me look through my e-mails.",
+     "vi": "Tôi chắc là mình gửi rồi. Để tôi xem lại e-mail."
+    },
+    {
+     "speaker": "W",
+     "text": "Please do. If we can't find it, we'll have to ask the factory to issue a new one, and that takes three days.",
+     "vi": "Anh xem đi. Nếu không tìm ra thì phải nhờ nhà máy cấp bản mới, mà việc đó mất ba ngày."
+    },
+    {
+     "speaker": "M",
+     "text": "That would be too late. I'll search right now and call you back.",
+     "vi": "Vậy thì trễ mất. Tôi tìm ngay rồi gọi lại chị."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0004-1",
+     "prompt": "What problem are the speakers discussing?",
+     "choices": [
+      "An order was cancelled.",
+      "A client changed the delivery date.",
+      "A shipment is being held.",
+      "A factory has closed."
+     ],
+     "answer": 2,
+     "tags": [
+      "gist",
+      "voice"
+     ],
+     "explain_vi": "*Is still being held at customs* = **đang bị giữ** ở hải quan. Bị động tiếp diễn: *is being + V3*.",
+     "translation_vi": "Hai người đang bàn về vấn đề gì?"
+    },
+    {
+     "id": "l3-0004-2",
+     "prompt": "What document is missing?",
+     "choices": [
+      "An invoice",
+      "A signed contract",
+      "A certificate",
+      "A payment receipt"
+     ],
+     "answer": 2,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*The certificate of origin* = giấy chứng nhận xuất xứ. Đáp án rút gọn thành **A certificate**.",
+     "translation_vi": "Giấy tờ nào bị thiếu?"
+    },
+    {
+     "id": "l3-0004-3",
+     "prompt": "What will the man probably do next?",
+     "choices": [
+      "Contact Kowa Electronics",
+      "Check his e-mails",
+      "Visit the customs office",
+      "Call the factory"
+     ],
+     "answer": 1,
+     "tags": [
+      "next"
+     ],
+     "explain_vi": "*Let me look through my e-mails... I'll search right now*. Nhờ nhà máy cấp bản mới chỉ là phương án nếu không tìm thấy.",
+     "translation_vi": "Người đàn ông nhiều khả năng sẽ làm gì tiếp theo?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0005",
+   "part": "part3",
+   "level": "B2",
+   "label": "Conversation",
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "Jenny, the client wants to see the revised proposal today. Can you finish it by five?",
+     "vi": "Jenny, khách muốn xem bản đề xuất đã sửa ngay hôm nay. Chị làm xong trước 5 giờ được không?"
+    },
+    {
+     "speaker": "W",
+     "text": "I'm presenting at the sales workshop until four.",
+     "vi": "Tôi thuyết trình ở workshop bán hàng đến 4 giờ."
+    },
+    {
+     "speaker": "M",
+     "text": "Hmm. What if I write the budget section and you handle the rest?",
+     "vi": "Ừm. Hay tôi viết phần ngân sách, chị lo phần còn lại?"
+    },
+    {
+     "speaker": "W",
+     "text": "That would help a lot. The budget part always takes me the longest.",
+     "vi": "Vậy thì đỡ cho tôi nhiều. Phần ngân sách lúc nào tôi cũng làm lâu nhất."
+    },
+    {
+     "speaker": "M",
+     "text": "OK. I'll send you my part by three, so you can look at it during your break.",
+     "vi": "Được. Tôi gửi phần của tôi trước 3 giờ để chị xem lúc giải lao."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0005-1",
+     "prompt": "Why does the woman say, \"I'm presenting at the sales workshop until four\"?",
+     "choices": [
+      "She needs a larger room.",
+      "She may not have enough time.",
+      "She wants the man to attend.",
+      "She has already finished the proposal."
+     ],
+     "answer": 1,
+     "tags": [
+      "implied"
+     ],
+     "explain_vi": "Đây là dạng **hàm ý**: chị không nói *không kịp* mà báo mình bận đến 4 giờ, trong khi hạn là 5 giờ. Câu sau của anh (*What if I write...*) xác nhận anh hiểu là chị thiếu thời gian.",
+     "translation_vi": "Vì sao người phụ nữ nói \"Tôi thuyết trình ở workshop bán hàng đến 4 giờ\"?"
+    },
+    {
+     "id": "l3-0005-2",
+     "prompt": "What does the man offer to do?",
+     "choices": [
+      "Change the deadline",
+      "Call the client",
+      "Write part of the proposal",
+      "Present at the workshop"
+     ],
+     "answer": 2,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*What if I write the budget section* = để tôi viết phần ngân sách, tức **một phần** của bản đề xuất.",
+     "translation_vi": "Người đàn ông đề nghị làm gì?"
+    },
+    {
+     "id": "l3-0005-3",
+     "prompt": "When will the man send his part?",
+     "choices": [
+      "Tomorrow morning",
+      "By three o'clock",
+      "By five o'clock",
+      "By four o'clock"
+     ],
+     "answer": 1,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*I'll send you my part by three*. Ba mốc 3, 4, 5 giờ đều xuất hiện trong bài, nên phải nghe kỹ con số đi với hành động nào.",
+     "translation_vi": "Khi nào người đàn ông gửi phần của mình?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0006",
+   "part": "part3",
+   "level": "B1",
+   "label": "Conversation",
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Hello, this is Mai from Lotus Consulting. I'd like to order lunch for a training session next Wednesday.",
+     "vi": "Xin chào, tôi là Mai bên Lotus Consulting. Tôi muốn đặt bữa trưa cho buổi đào tạo thứ Tư tới."
+    },
+    {
+     "speaker": "M",
+     "text": "Certainly. How many people will be attending?",
+     "vi": "Vâng. Sẽ có bao nhiêu người tham dự ạ?"
+    },
+    {
+     "speaker": "W",
+     "text": "About thirty. Some of them are vegetarian, so we need a few meat-free options.",
+     "vi": "Khoảng ba mươi. Vài người ăn chay nên cần vài món không có thịt."
+    },
+    {
+     "speaker": "M",
+     "text": "No problem. Our vegetarian set includes noodles, salad and fruit. Should we deliver at eleven thirty?",
+     "vi": "Không sao ạ. Suất chay của chúng tôi có mì, salad và trái cây. Chúng tôi giao lúc 11 giờ 30 nhé?"
+    },
+    {
+     "speaker": "W",
+     "text": "Eleven forty-five would be better. The morning session ends at noon.",
+     "vi": "11 giờ 45 thì hơn. Buổi sáng kết thúc lúc 12 giờ."
+    },
+    {
+     "speaker": "M",
+     "text": "All right. I'll send you a confirmation by e-mail.",
+     "vi": "Vâng. Tôi sẽ gửi xác nhận qua e-mail."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0006-1",
+     "prompt": "Why is the woman calling?",
+     "choices": [
+      "To book a training room",
+      "To order food for an event",
+      "To apply for a job",
+      "To complain about a delivery"
+     ],
+     "answer": 1,
+     "tags": [
+      "gist",
+      "purpose"
+     ],
+     "explain_vi": "*I'd like to order lunch for a training session* → đặt đồ ăn cho một sự kiện.",
+     "translation_vi": "Người phụ nữ gọi điện để làm gì?"
+    },
+    {
+     "id": "l3-0006-2",
+     "prompt": "What does the woman mention about some of the attendees?",
+     "choices": [
+      "They need parking spaces.",
+      "They work in another city.",
+      "They will arrive late.",
+      "They do not eat meat."
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Vegetarian* = ăn chay, *meat-free* = không thịt → **do not eat meat**.",
+     "translation_vi": "Người phụ nữ nói gì về một số người tham dự?"
+    },
+    {
+     "id": "l3-0006-3",
+     "prompt": "What time will the food most likely be delivered?",
+     "choices": [
+      "At 12:00 P.M.",
+      "At 11:30 A.M.",
+      "At 12:15 P.M.",
+      "At 11:45 A.M."
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "Anh đề xuất 11:30 nhưng chị nói *Eleven forty-five would be better*, và anh đồng ý *All right*. Bẫy: con số nói đầu tiên chưa chắc là đáp án.",
+     "translation_vi": "Đồ ăn nhiều khả năng được giao lúc mấy giờ?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0007",
+   "part": "part3",
+   "level": "B2",
+   "label": "Conversation",
+   "speakers": [
+    "M",
+    "W",
+    "W2"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "Thanks for coming, everyone. As you know, the renovation of our floor starts next month.",
+     "vi": "Cảm ơn mọi người đã đến. Như mọi người biết, tầng mình sẽ bắt đầu cải tạo từ tháng sau."
+    },
+    {
+     "speaker": "W",
+     "text": "Where will we work during the renovation?",
+     "vi": "Trong lúc cải tạo thì bọn mình làm ở đâu?"
+    },
+    {
+     "speaker": "M",
+     "text": "We're renting temporary space in the building across the street.",
+     "vi": "Công ty thuê tạm chỗ ở tòa nhà bên kia đường."
+    },
+    {
+     "speaker": "W2",
+     "text": "Will we be able to use the same computers there?",
+     "vi": "Bên đó bọn mình vẫn dùng máy tính cũ được chứ?"
+    },
+    {
+     "speaker": "M",
+     "text": "Yes. The IT team will move all the equipment over the weekend, so there shouldn't be any disruption.",
+     "vi": "Được. Đội IT sẽ chuyển toàn bộ thiết bị vào cuối tuần nên sẽ không bị gián đoạn gì."
+    },
+    {
+     "speaker": "W",
+     "text": "That's a relief. How long will we be there?",
+     "vi": "Vậy thì yên tâm. Bọn mình ở đó bao lâu?"
+    },
+    {
+     "speaker": "M",
+     "text": "About six weeks, if everything goes according to plan.",
+     "vi": "Khoảng sáu tuần, nếu mọi việc theo đúng kế hoạch."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0007-1",
+     "prompt": "What is the conversation mainly about?",
+     "choices": [
+      "A temporary office move",
+      "A new computer system",
+      "A building for sale",
+      "A team-building event"
+     ],
+     "answer": 0,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "Cải tạo tầng → chuyển tạm sang **temporary space** bên kia đường. **Renovation** và **disruption** là hai từ bạn từng sai.",
+     "translation_vi": "Cuộc hội thoại chủ yếu nói về gì?"
+    },
+    {
+     "id": "l3-0007-2",
+     "prompt": "What will the IT team do?",
+     "choices": [
+      "Move equipment over the weekend",
+      "Buy new computers",
+      "Fix the network",
+      "Train the staff"
+     ],
+     "answer": 0,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*The IT team will move all the equipment over the weekend*. Hội thoại có **3 người**: một nam, hai nữ.",
+     "translation_vi": "Đội IT sẽ làm gì?"
+    },
+    {
+     "id": "l3-0007-3",
+     "prompt": "How long will the staff work in the temporary space?",
+     "choices": [
+      "About six weeks",
+      "One weekend",
+      "About six months",
+      "About one month"
+     ],
+     "answer": 0,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*About six weeks*. *Next month* là lúc **bắt đầu** cải tạo, không phải thời gian ở chỗ tạm.",
+     "translation_vi": "Nhân viên sẽ làm ở chỗ tạm bao lâu?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0008",
+   "part": "part3",
+   "level": "B2",
+   "label": "Conversation",
+   "speakers": [
+    "W",
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Hi, I registered for the marketing conference, but I haven't received a confirmation e-mail.",
+     "vi": "Chào anh, tôi đã đăng ký hội nghị marketing nhưng chưa nhận được e-mail xác nhận."
+    },
+    {
+     "speaker": "M",
+     "text": "Let me check. Could I have your name, please?",
+     "vi": "Để tôi kiểm tra. Chị cho tôi xin tên ạ?"
+    },
+    {
+     "speaker": "W",
+     "text": "It's Anna Choi, from Bluefield Media.",
+     "vi": "Anna Choi, bên Bluefield Media."
+    },
+    {
+     "speaker": "M",
+     "text": "I see the problem. Your payment was declined, so the registration wasn't completed.",
+     "vi": "Tôi thấy lỗi rồi. Thanh toán của chị bị từ chối nên việc đăng ký chưa hoàn tất."
+    },
+    {
+     "speaker": "W",
+     "text": "Oh, really? I'll try again with a different card.",
+     "vi": "Ồ, vậy à? Tôi sẽ thử lại bằng thẻ khác."
+    },
+    {
+     "speaker": "M",
+     "text": "You can also pay by bank transfer, if that's easier for your company.",
+     "vi": "Chị cũng có thể chuyển khoản ngân hàng, nếu vậy tiện hơn cho công ty chị."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0008-1",
+     "prompt": "What problem does the woman report?",
+     "choices": [
+      "The conference was moved.",
+      "Her flight was cancelled.",
+      "She lost her ticket.",
+      "She did not get a confirmation."
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*I haven't received a confirmation e-mail* → **did not get a confirmation**.",
+     "translation_vi": "Người phụ nữ báo vấn đề gì?"
+    },
+    {
+     "id": "l3-0008-2",
+     "prompt": "Why was the registration not completed?",
+     "choices": [
+      "The conference was full.",
+      "Her payment was not accepted.",
+      "Her name was misspelled.",
+      "She registered too late."
+     ],
+     "answer": 1,
+     "tags": [
+      "detail",
+      "polysemy"
+     ],
+     "explain_vi": "**Payment was declined** = thanh toán **bị từ chối**. Đây là nghĩa thứ hai của *decline* (nghĩa kia là *giảm*). Đáp án đổi thành **was not accepted**.",
+     "translation_vi": "Vì sao việc đăng ký chưa hoàn tất?"
+    },
+    {
+     "id": "l3-0008-3",
+     "prompt": "What does the man suggest?",
+     "choices": [
+      "Paying by bank transfer",
+      "Calling her bank",
+      "Using a discount code",
+      "Registering next year"
+     ],
+     "answer": 0,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*You can also pay by bank transfer*. Thử thẻ khác là ý của **người phụ nữ**, không phải gợi ý của anh.",
+     "translation_vi": "Người đàn ông gợi ý gì?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0009",
+   "part": "part3",
+   "level": "B2",
+   "label": "Conversation",
+   "speakers": [
+    "M",
+    "W"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "We need someone to organize the company's year-end party. Any ideas?",
+     "vi": "Mình cần người lo tiệc cuối năm của công ty. Có ai không?"
+    },
+    {
+     "speaker": "W",
+     "text": "Didn't Ms. Ito handle it last year?",
+     "vi": "Năm ngoái chị Ito lo đó thôi?"
+    },
+    {
+     "speaker": "M",
+     "text": "She did, and everyone loved it. But she's been transferred to the Osaka branch.",
+     "vi": "Đúng, mọi người thích lắm. Nhưng chị ấy đã được chuyển sang chi nhánh Osaka rồi."
+    },
+    {
+     "speaker": "W",
+     "text": "Oh, that's right. Then maybe we could hire an event planning company.",
+     "vi": "À đúng rồi. Vậy mình thuê công ty tổ chức sự kiện xem."
+    },
+    {
+     "speaker": "M",
+     "text": "That's possible, but it might be expensive. Let me check how much is left in the budget.",
+     "vi": "Cũng được, nhưng có thể tốn kém. Để tôi xem ngân sách còn bao nhiêu."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0009-1",
+     "prompt": "What are the speakers discussing?",
+     "choices": [
+      "Opening a new branch",
+      "Reducing travel costs",
+      "Hiring a new employee",
+      "Planning a company party"
+     ],
+     "answer": 3,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "*Organize the company's year-end party* → lên kế hoạch tiệc công ty.",
+     "translation_vi": "Hai người đang bàn chuyện gì?"
+    },
+    {
+     "id": "l3-0009-2",
+     "prompt": "What does the woman imply when she says, \"Didn't Ms. Ito handle it last year?\"",
+     "choices": [
+      "Ms. Ito made a mistake.",
+      "She did not attend last year.",
+      "She wants to leave early.",
+      "Ms. Ito could organize it again."
+     ],
+     "answer": 3,
+     "tags": [
+      "implied"
+     ],
+     "explain_vi": "Câu hỏi phủ định này là một **gợi ý**: để chị Ito làm tiếp. Anh trả lời *But she's been transferred* (nhưng chị ấy đã **bị chuyển** đi) cho thấy anh hiểu đó là gợi ý.",
+     "translation_vi": "Người phụ nữ hàm ý gì khi nói \"Năm ngoái chị Ito lo đó thôi?\""
+    },
+    {
+     "id": "l3-0009-3",
+     "prompt": "What will the man do next?",
+     "choices": [
+      "Call Ms. Ito",
+      "Visit the Osaka branch",
+      "Check the budget",
+      "Book a venue"
+     ],
+     "answer": 2,
+     "tags": [
+      "next"
+     ],
+     "explain_vi": "*Let me check how much is left in the budget*. Câu bắt đầu bằng *Let me...* ở cuối bài thường là đáp án cho câu hỏi *do next*.",
+     "translation_vi": "Người đàn ông sẽ làm gì tiếp theo?"
+    }
+   ]
+  },
+  {
+   "id": "l3-0010",
+   "part": "part3",
+   "level": "B2+",
+   "label": "Conversation",
+   "speakers": [
+    "W",
+    "M",
+    "M2"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Before we finalize the launch date, I should mention that the quality team found a flaw in the battery.",
+     "vi": "Trước khi chốt ngày ra mắt, tôi phải báo là đội chất lượng phát hiện một lỗi ở pin."
+    },
+    {
+     "speaker": "M",
+     "text": "How serious is it?",
+     "vi": "Nghiêm trọng đến mức nào?"
+    },
+    {
+     "speaker": "M2",
+     "text": "It's minor, but if we launch now, we might have to recall the product later.",
+     "vi": "Lỗi nhỏ thôi, nhưng nếu ra mắt bây giờ thì sau này có thể phải thu hồi sản phẩm."
+    },
+    {
+     "speaker": "M",
+     "text": "Then we'd better postpone the launch. A recall would cost far more.",
+     "vi": "Vậy tốt hơn là hoãn ra mắt. Thu hồi còn tốn kém hơn nhiều."
+    },
+    {
+     "speaker": "W",
+     "text": "I agree. How long would the fix take?",
+     "vi": "Tôi đồng ý. Sửa mất bao lâu?"
+    },
+    {
+     "speaker": "M2",
+     "text": "About two weeks, including testing.",
+     "vi": "Khoảng hai tuần, tính cả thử nghiệm."
+    },
+    {
+     "speaker": "M",
+     "text": "All right. Let's move the launch to the first week of May.",
+     "vi": "Được. Mình dời ra mắt sang tuần đầu tháng Năm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l3-0010-1",
+     "prompt": "What problem is mentioned?",
+     "choices": [
+      "A product has a defect.",
+      "Sales have declined.",
+      "A factory is closed.",
+      "A shipment is late."
+     ],
+     "answer": 0,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "**Flaw** = lỗi, khuyết điểm; đáp án đổi thành **defect**. *Flaw* là từ bạn từng sai trong bài test.",
+     "translation_vi": "Vấn đề nào được nhắc tới?"
+    },
+    {
+     "id": "l3-0010-2",
+     "prompt": "Why does the man want to postpone the launch?",
+     "choices": [
+      "To wait for a new design",
+      "To save on advertising",
+      "To hire more staff",
+      "To avoid a costly recall"
+     ],
+     "answer": 3,
+     "tags": [
+      "detail",
+      "polysemy"
+     ],
+     "explain_vi": "**Recall** ở đây là **thu hồi sản phẩm**, không phải *nhớ lại*. *A recall would cost far more* → hoãn để tránh thu hồi tốn kém.",
+     "translation_vi": "Vì sao người đàn ông muốn hoãn ra mắt?"
+    },
+    {
+     "id": "l3-0010-3",
+     "prompt": "When will the product most likely be launched?",
+     "choices": [
+      "Next week",
+      "At the end of April",
+      "In two days",
+      "In the first week of May"
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "Câu chốt: *move the launch to the first week of May*. *Two weeks* là thời gian **sửa lỗi**, không phải ngày ra mắt.",
+     "translation_vi": "Sản phẩm nhiều khả năng ra mắt khi nào?"
+    }
+   ]
+  }
+ ],
+ "part4": [
+  {
+   "id": "l4-0001",
+   "part": "part4",
+   "level": "B1",
+   "label": "Voicemail",
+   "speakers": [
+    "W"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Hi, this is Karen Lee from Sunrise Office Supplies, calling for Mr. Nam.",
+     "vi": "Chào anh, tôi là Karen Lee bên Sunrise Office Supplies, gọi cho anh Nam."
+    },
+    {
+     "speaker": "W",
+     "text": "I'm returning your call about your order of desk chairs.",
+     "vi": "Tôi gọi lại về đơn đặt ghế văn phòng của anh."
+    },
+    {
+     "speaker": "W",
+     "text": "Unfortunately, the model you chose is out of stock until next month.",
+     "vi": "Rất tiếc, mẫu anh chọn đang hết hàng đến tháng sau."
+    },
+    {
+     "speaker": "W",
+     "text": "However, we have a similar model in black that we can deliver this Friday at the same price.",
+     "vi": "Tuy nhiên, chúng tôi có mẫu tương tự màu đen có thể giao thứ Sáu này với cùng giá."
+    },
+    {
+     "speaker": "W",
+     "text": "Please call me back at 555-0182 to let me know which option you prefer. Thank you.",
+     "vi": "Anh vui lòng gọi lại cho tôi số 555-0182 để báo anh chọn phương án nào. Cảm ơn anh."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0001-1",
+     "prompt": "Who most likely is the speaker?",
+     "choices": [
+      "A hotel receptionist",
+      "A furniture designer",
+      "A delivery driver",
+      "A sales representative"
+     ],
+     "answer": 3,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "Chị gọi từ công ty bán văn phòng phẩm về **đơn đặt hàng** của khách → nhân viên bán hàng.",
+     "translation_vi": "Người nói nhiều khả năng là ai?"
+    },
+    {
+     "id": "l4-0001-2",
+     "prompt": "What problem does the speaker mention?",
+     "choices": [
+      "An item is not available.",
+      "An invoice is incorrect.",
+      "A delivery was damaged.",
+      "A price has increased."
+     ],
+     "answer": 0,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "**Out of stock** = hết hàng → **not available**. *At the same price* cho thấy giá **không** đổi.",
+     "translation_vi": "Người nói nhắc tới vấn đề gì?"
+    },
+    {
+     "id": "l4-0001-3",
+     "prompt": "What does the speaker ask the listener to do?",
+     "choices": [
+      "Choose a color online",
+      "Pay in advance",
+      "Call her back",
+      "Visit the store"
+     ],
+     "answer": 2,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Please call me back at 555-0182*. Yêu cầu trong tin nhắn thoại thường nằm ở câu cuối.",
+     "translation_vi": "Người nói đề nghị người nghe làm gì?"
+    }
+   ]
+  },
+  {
+   "id": "l4-0002",
+   "part": "part4",
+   "level": "B1",
+   "label": "Announcement",
+   "speakers": [
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "Attention, all staff.",
+     "vi": "Toàn thể nhân viên chú ý."
+    },
+    {
+     "speaker": "M",
+     "text": "This is a reminder that the elevators on the east side of the building will be shut down for maintenance this Saturday, from eight a.m. to five p.m.",
+     "vi": "Xin nhắc lại: thang máy phía đông tòa nhà sẽ ngừng hoạt động để bảo trì vào thứ Bảy này, từ 8 giờ sáng đến 5 giờ chiều."
+    },
+    {
+     "speaker": "M",
+     "text": "During this time, please use the elevators on the west side.",
+     "vi": "Trong thời gian này, vui lòng dùng thang máy phía tây."
+    },
+    {
+     "speaker": "M",
+     "text": "The parking garage will remain open as usual.",
+     "vi": "Bãi đỗ xe vẫn mở cửa như bình thường."
+    },
+    {
+     "speaker": "M",
+     "text": "If you plan to work this weekend, please bring your employee ID card, because the main entrance will be locked.",
+     "vi": "Nếu bạn định làm việc cuối tuần này, vui lòng mang thẻ nhân viên vì cửa chính sẽ bị khóa."
+    },
+    {
+     "speaker": "M",
+     "text": "Thank you for your cooperation.",
+     "vi": "Cảm ơn sự hợp tác của các bạn."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0002-1",
+     "prompt": "What is the announcement mainly about?",
+     "choices": [
+      "A new parking policy",
+      "A weekend event",
+      "A change in work hours",
+      "Elevator maintenance"
+     ],
+     "answer": 3,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "*Elevators... will be shut down for maintenance* = thang máy ngừng để **bảo trì**. Câu ý chính nằm ngay sau lời chào.",
+     "translation_vi": "Thông báo chủ yếu nói về gì?"
+    },
+    {
+     "id": "l4-0002-2",
+     "prompt": "What are listeners asked to bring?",
+     "choices": [
+      "Their car keys",
+      "Their ID cards",
+      "A parking permit",
+      "A visitor pass"
+     ],
+     "answer": 1,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Please bring your employee ID card*. Bãi đỗ xe được nhắc tới nhưng không cần giấy phép gì.",
+     "translation_vi": "Người nghe được yêu cầu mang theo gì?"
+    },
+    {
+     "id": "l4-0002-3",
+     "prompt": "What will happen to the main entrance?",
+     "choices": [
+      "It will open later than usual.",
+      "It will be repainted.",
+      "It will be locked.",
+      "It will be moved."
+     ],
+     "answer": 2,
+     "tags": [
+      "detail",
+      "voice"
+     ],
+     "explain_vi": "*The main entrance will be locked* = cửa chính **sẽ bị khóa**, bị động *will be + V3*.",
+     "translation_vi": "Cửa chính sẽ ra sao?"
+    }
+   ]
+  },
+  {
+   "id": "l4-0003",
+   "part": "part4",
+   "level": "B2",
+   "label": "Meeting",
+   "speakers": [
+    "W"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Good morning, everyone. Before we start, I'd like to share some good news.",
+     "vi": "Chào buổi sáng mọi người. Trước khi bắt đầu, tôi muốn chia sẻ một tin vui."
+    },
+    {
+     "speaker": "W",
+     "text": "Our online sales rose by fifteen percent last quarter, mainly because of the new mobile app.",
+     "vi": "Doanh số online quý trước tăng 15%, chủ yếu nhờ ứng dụng di động mới."
+    },
+    {
+     "speaker": "W",
+     "text": "However, customer complaints about late deliveries have also increased.",
+     "vi": "Tuy nhiên, phàn nàn của khách về giao hàng trễ cũng tăng lên."
+    },
+    {
+     "speaker": "W",
+     "text": "So today, I want us to focus on how we can speed up our shipping process.",
+     "vi": "Vì vậy hôm nay tôi muốn chúng ta tập trung vào cách đẩy nhanh quy trình giao hàng."
+    },
+    {
+     "speaker": "W",
+     "text": "I've invited Mr. Dao from our logistics partner to join us. He'll share some ideas after the break.",
+     "vi": "Tôi đã mời anh Đào bên đối tác vận chuyển tham dự. Anh ấy sẽ chia sẻ vài ý tưởng sau giờ giải lao."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0003-1",
+     "prompt": "What caused the increase in sales?",
+     "choices": [
+      "A new mobile app",
+      "A TV advertisement",
+      "A new store",
+      "Lower prices"
+     ],
+     "answer": 0,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Mainly because of the new mobile app*. Nghe từ chỉ nguyên nhân **because of**.",
+     "translation_vi": "Điều gì khiến doanh số tăng?"
+    },
+    {
+     "id": "l4-0003-2",
+     "prompt": "What is the main purpose of the meeting?",
+     "choices": [
+      "To launch a mobile app",
+      "To improve delivery times",
+      "To hire new staff",
+      "To celebrate an award"
+     ],
+     "answer": 1,
+     "tags": [
+      "purpose"
+     ],
+     "explain_vi": "Tin vui chỉ là mở đầu. Sau **However** mới là ý chính: *speed up our shipping process* → cải thiện thời gian giao hàng.",
+     "translation_vi": "Mục đích chính của cuộc họp là gì?"
+    },
+    {
+     "id": "l4-0003-3",
+     "prompt": "What will happen after the break?",
+     "choices": [
+      "A guest will speak.",
+      "The meeting will end.",
+      "Sales figures will be reviewed.",
+      "Lunch will be served."
+     ],
+     "answer": 0,
+     "tags": [
+      "next"
+     ],
+     "explain_vi": "Anh Đào là người **được mời** từ công ty đối tác (khách mời) và sẽ *share some ideas after the break*.",
+     "translation_vi": "Điều gì sẽ diễn ra sau giờ giải lao?"
+    }
+   ]
+  },
+  {
+   "id": "l4-0004",
+   "part": "part4",
+   "level": "B2",
+   "label": "News report",
+   "speakers": [
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "In business news today, Delta Foods has announced that it will merge with Green Valley Farms, a major supplier of fresh vegetables.",
+     "vi": "Tin kinh doanh hôm nay: Delta Foods thông báo sẽ sáp nhập với Green Valley Farms, một nhà cung cấp rau tươi lớn."
+    },
+    {
+     "speaker": "M",
+     "text": "The merger, which is expected to be completed by the end of the year, will make Delta Foods the largest food company in the region.",
+     "vi": "Thương vụ sáp nhập, dự kiến hoàn tất trước cuối năm, sẽ đưa Delta Foods thành công ty thực phẩm lớn nhất khu vực."
+    },
+    {
+     "speaker": "M",
+     "text": "According to a company spokesperson, no stores will be closed and no jobs will be cut.",
+     "vi": "Theo người phát ngôn của công ty, sẽ không có cửa hàng nào bị đóng và không ai bị cắt giảm việc làm."
+    },
+    {
+     "speaker": "M",
+     "text": "Shareholders will vote on the deal next month.",
+     "vi": "Các cổ đông sẽ bỏ phiếu về thương vụ này vào tháng sau."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0004-1",
+     "prompt": "What is the report mainly about?",
+     "choices": [
+      "A drop in food prices",
+      "A farming festival",
+      "A merger of two companies",
+      "A new store opening"
+     ],
+     "answer": 2,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "**Merge / merger** = sáp nhập, từ bạn từng sai trong bài test.",
+     "translation_vi": "Bản tin chủ yếu nói về gì?"
+    },
+    {
+     "id": "l4-0004-2",
+     "prompt": "What did the spokesperson say?",
+     "choices": [
+      "The deal was cancelled.",
+      "No jobs will be cut.",
+      "Prices will go up.",
+      "Some stores will close."
+     ],
+     "answer": 1,
+     "tags": [
+      "detail",
+      "voice"
+     ],
+     "explain_vi": "*No stores will be closed and no jobs will be cut*: hai vế bị động phủ định. Đáp án *Some stores will close* là bẫy ngược nghĩa.",
+     "translation_vi": "Người phát ngôn nói gì?"
+    },
+    {
+     "id": "l4-0004-3",
+     "prompt": "What will happen next month?",
+     "choices": [
+      "The merger will be completed.",
+      "A new CEO will be named.",
+      "Shareholders will vote.",
+      "New products will be launched."
+     ],
+     "answer": 2,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "**Shareholders** = cổ đông. Sáp nhập hoàn tất **cuối năm**, còn bỏ phiếu là **tháng sau**.",
+     "translation_vi": "Tháng sau sẽ có chuyện gì?"
+    }
+   ]
+  },
+  {
+   "id": "l4-0005",
+   "part": "part4",
+   "level": "B1",
+   "label": "Tour",
+   "speakers": [
+    "W"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Welcome to the Minh Phat furniture factory. My name is Thu, and I'll be your guide today.",
+     "vi": "Chào mừng quý vị đến nhà máy nội thất Minh Phát. Tôi tên Thu, hôm nay tôi sẽ là hướng dẫn viên."
+    },
+    {
+     "speaker": "W",
+     "text": "Our tour will take about one hour.",
+     "vi": "Chuyến tham quan kéo dài khoảng một tiếng."
+    },
+    {
+     "speaker": "W",
+     "text": "First, we'll visit the design studio, where our team creates new products. Then we'll walk through the production area.",
+     "vi": "Đầu tiên ta ghé xưởng thiết kế, nơi đội ngũ tạo ra sản phẩm mới. Sau đó ta đi qua khu sản xuất."
+    },
+    {
+     "speaker": "W",
+     "text": "For your safety, please wear the helmets we've provided and stay behind the yellow lines.",
+     "vi": "Vì an toàn, quý vị vui lòng đội mũ bảo hộ chúng tôi phát và đứng sau vạch vàng."
+    },
+    {
+     "speaker": "W",
+     "text": "Taking photos is not allowed inside the production area.",
+     "vi": "Không được chụp ảnh trong khu sản xuất."
+    },
+    {
+     "speaker": "W",
+     "text": "At the end of the tour, you'll receive a small gift in our showroom.",
+     "vi": "Cuối chuyến tham quan, quý vị sẽ nhận một món quà nhỏ ở phòng trưng bày."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0005-1",
+     "prompt": "Where is the talk taking place?",
+     "choices": [
+      "At an airport",
+      "At a factory",
+      "At a hotel",
+      "At a museum"
+     ],
+     "answer": 1,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "Câu đầu: *Welcome to the Minh Phat furniture factory*.",
+     "translation_vi": "Bài nói diễn ra ở đâu?"
+    },
+    {
+     "id": "l4-0005-2",
+     "prompt": "What are listeners asked to do?",
+     "choices": [
+      "Leave their bags",
+      "Wear helmets",
+      "Sign a form",
+      "Turn off their phones"
+     ],
+     "answer": 1,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Please wear the helmets we've provided*. Không chụp ảnh là một quy định, nhưng không có yêu cầu tắt điện thoại.",
+     "translation_vi": "Người nghe được yêu cầu làm gì?"
+    },
+    {
+     "id": "l4-0005-3",
+     "prompt": "What will listeners receive at the end of the tour?",
+     "choices": [
+      "A product catalog",
+      "A discount coupon",
+      "A free meal",
+      "A gift"
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*You'll receive a small gift in our showroom*.",
+     "translation_vi": "Cuối chuyến người nghe sẽ nhận được gì?"
+    }
+   ]
+  },
+  {
+   "id": "l4-0006",
+   "part": "part4",
+   "level": "B2",
+   "label": "Voicemail",
+   "speakers": [
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "Hello, Ms. Hoang. This is David Park from the human resources department at Orion Bank.",
+     "vi": "Chào chị Hoàng. Tôi là David Park, phòng nhân sự ngân hàng Orion."
+    },
+    {
+     "speaker": "M",
+     "text": "Thank you for applying for the position of financial analyst. We were impressed by your qualifications, and we'd like to invite you for an interview.",
+     "vi": "Cảm ơn chị đã ứng tuyển vị trí chuyên viên phân tích tài chính. Chúng tôi rất ấn tượng với trình độ của chị và muốn mời chị phỏng vấn."
+    },
+    {
+     "speaker": "M",
+     "text": "Unfortunately, the date we suggested, next Monday, is no longer available, because our manager will be on a business trip.",
+     "vi": "Rất tiếc, ngày chúng tôi đề xuất là thứ Hai tới không còn được nữa vì quản lý của chúng tôi đi công tác."
+    },
+    {
+     "speaker": "M",
+     "text": "Would Wednesday at two p.m. work for you instead?",
+     "vi": "Thay vào đó, thứ Tư lúc 2 giờ chiều có tiện cho chị không?"
+    },
+    {
+     "speaker": "M",
+     "text": "Please reply to my e-mail by tomorrow so we can confirm the time.",
+     "vi": "Chị vui lòng trả lời e-mail của tôi trước ngày mai để chúng tôi xác nhận giờ."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0006-1",
+     "prompt": "Why is the speaker calling?",
+     "choices": [
+      "To open an account",
+      "To arrange an interview",
+      "To offer a job",
+      "To cancel an order"
+     ],
+     "answer": 1,
+     "tags": [
+      "purpose"
+     ],
+     "explain_vi": "Mời phỏng vấn và đổi lịch → **arrange an interview**. Chưa phải *offer a job* (nhận vào làm). **Qualifications** là từ bạn từng sai.",
+     "translation_vi": "Vì sao người nói gọi điện?"
+    },
+    {
+     "id": "l4-0006-2",
+     "prompt": "Why is the original date not possible?",
+     "choices": [
+      "The bank is being renovated.",
+      "The office will be closed.",
+      "The position has been filled.",
+      "A manager will be traveling."
+     ],
+     "answer": 3,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Our manager will be on a business trip* → đáp án đổi thành **will be traveling**.",
+     "translation_vi": "Vì sao ngày ban đầu không được?"
+    },
+    {
+     "id": "l4-0006-3",
+     "prompt": "What does the speaker ask Ms. Hoang to do?",
+     "choices": [
+      "Call the manager",
+      "Send her résumé",
+      "Reply to an e-mail",
+      "Visit the bank on Monday"
+     ],
+     "answer": 2,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Please reply to my e-mail by tomorrow*. Thứ Hai là ngày **không** còn dùng được nữa.",
+     "translation_vi": "Người nói đề nghị chị Hoàng làm gì?"
+    }
+   ]
+  },
+  {
+   "id": "l4-0007",
+   "part": "part4",
+   "level": "B1",
+   "label": "Announcement",
+   "speakers": [
+    "W"
+   ],
+   "lines": [
+    {
+     "speaker": "W",
+     "text": "Good afternoon, shoppers.",
+     "vi": "Chào buổi chiều quý khách."
+    },
+    {
+     "speaker": "W",
+     "text": "Today only, all kitchen appliances are twenty percent off as part of our spring promotion.",
+     "vi": "Chỉ hôm nay, mọi đồ gia dụng nhà bếp giảm 20% trong chương trình khuyến mãi mùa xuân."
+    },
+    {
+     "speaker": "W",
+     "text": "Members of our loyalty program can get an extra five percent off at the checkout.",
+     "vi": "Thành viên chương trình khách hàng thân thiết được giảm thêm 5% khi thanh toán."
+    },
+    {
+     "speaker": "W",
+     "text": "If you're not a member yet, you can sign up at the customer service desk near the main entrance. It only takes two minutes.",
+     "vi": "Nếu chưa là thành viên, quý khách có thể đăng ký ở quầy chăm sóc khách hàng gần cửa chính. Chỉ mất hai phút."
+    },
+    {
+     "speaker": "W",
+     "text": "Thank you for shopping at Homeplus.",
+     "vi": "Cảm ơn quý khách đã mua sắm tại Homeplus."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0007-1",
+     "prompt": "Where is the announcement being made?",
+     "choices": [
+      "At an airport",
+      "In an office",
+      "At a bank",
+      "In a store"
+     ],
+     "answer": 3,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "*Shoppers*, *checkout*, *Thank you for shopping* → trong cửa hàng.",
+     "translation_vi": "Thông báo đang được phát ở đâu?"
+    },
+    {
+     "id": "l4-0007-2",
+     "prompt": "What items are on sale?",
+     "choices": [
+      "Kitchen appliances",
+      "Computers",
+      "Garden furniture",
+      "Clothing"
+     ],
+     "answer": 0,
+     "tags": [
+      "detail",
+      "polysemy"
+     ],
+     "explain_vi": "**Promotion** ở đây là **khuyến mãi**, không phải *thăng chức*. **Appliances** = đồ gia dụng.",
+     "translation_vi": "Mặt hàng nào đang giảm giá?"
+    },
+    {
+     "id": "l4-0007-3",
+     "prompt": "How can listeners get an extra discount?",
+     "choices": [
+      "By being a program member",
+      "By buying two items",
+      "By shopping online",
+      "By paying in cash"
+     ],
+     "answer": 0,
+     "tags": [
+      "detail"
+     ],
+     "explain_vi": "*Members of our loyalty program can get an extra five percent*.",
+     "translation_vi": "Người nghe được giảm thêm bằng cách nào?"
+    }
+   ]
+  },
+  {
+   "id": "l4-0008",
+   "part": "part4",
+   "level": "B2+",
+   "label": "Workshop",
+   "speakers": [
+    "M"
+   ],
+   "lines": [
+    {
+     "speaker": "M",
+     "text": "Thanks for joining today's workshop on customer service.",
+     "vi": "Cảm ơn mọi người đã tham gia workshop chăm sóc khách hàng hôm nay."
+    },
+    {
+     "speaker": "M",
+     "text": "Let me start with a simple fact: most customers who complain don't want a discount. They want to be heard.",
+     "vi": "Tôi bắt đầu bằng một sự thật đơn giản: phần lớn khách phàn nàn không cần giảm giá. Họ muốn được lắng nghe."
+    },
+    {
+     "speaker": "M",
+     "text": "When a customer calls about a faulty product, listen carefully and don't interrupt. Then explain clearly what you will do and by when.",
+     "vi": "Khi khách gọi về một sản phẩm lỗi, hãy nghe kỹ và đừng ngắt lời. Sau đó giải thích rõ bạn sẽ làm gì và đến khi nào."
+    },
+    {
+     "speaker": "M",
+     "text": "I know what you're thinking: that takes too much time.",
+     "vi": "Tôi biết các bạn đang nghĩ gì: như vậy mất thời gian quá."
+    },
+    {
+     "speaker": "M",
+     "text": "But a customer who is treated well is likely to come back.",
+     "vi": "Nhưng một khách hàng được đối xử tốt thì nhiều khả năng sẽ quay lại."
+    },
+    {
+     "speaker": "M",
+     "text": "Now, let's watch a short video of a real call.",
+     "vi": "Giờ chúng ta xem một video ngắn về một cuộc gọi thật."
+    }
+   ],
+   "questions": [
+    {
+     "id": "l4-0008-1",
+     "prompt": "Who most likely are the listeners?",
+     "choices": [
+      "Product designers",
+      "New investors",
+      "Customer service staff",
+      "Store owners"
+     ],
+     "answer": 2,
+     "tags": [
+      "gist"
+     ],
+     "explain_vi": "Workshop về **customer service**, hướng dẫn cách nghe khách gọi tới → nhân viên chăm sóc khách hàng.",
+     "translation_vi": "Người nghe nhiều khả năng là ai?"
+    },
+    {
+     "id": "l4-0008-2",
+     "prompt": "Why does the speaker say, \"I know what you're thinking\"?",
+     "choices": [
+      "To end the workshop",
+      "To ask for questions",
+      "To respond to a likely concern",
+      "To change the topic"
+     ],
+     "answer": 2,
+     "tags": [
+      "implied"
+     ],
+     "explain_vi": "Anh đoán trước người nghe sẽ lo *mất thời gian* rồi trả lời luôn bằng *But...*. Đó là **đáp lại một mối lo**.",
+     "translation_vi": "Vì sao người nói nói \"Tôi biết các bạn đang nghĩ gì\"?"
+    },
+    {
+     "id": "l4-0008-3",
+     "prompt": "What will the listeners do next?",
+     "choices": [
+      "Take a break",
+      "Watch a video",
+      "Call a customer",
+      "Fill out a survey"
+     ],
+     "answer": 1,
+     "tags": [
+      "next"
+     ],
+     "explain_vi": "*Now, let's watch a short video of a real call*. **Faulty** (bị lỗi) là từ bạn từng sai.",
+     "translation_vi": "Tiếp theo người nghe sẽ làm gì?"
+    }
+   ]
+  }
+ ]
+}

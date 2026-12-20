@@ -6,6 +6,7 @@ import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
 import { mountReading } from "./views/reading.js";
 import { mountTranslate, mountQueue } from "./views/translate.js";
+import { mountListening } from "./views/listening.js";
 import { warmUp } from "./grader.js";
 import { translateStats } from "./practice.js";
 import { renderSoon, SOON_ROUTES } from "./views/soon.js";
@@ -16,13 +17,13 @@ const today = todayIso();
 const isDemo = new URLSearchParams(location.search).has("demo");
 const device = matchMedia("(min-width: 1024px)").matches ? "laptop" : "phone";
 let state = loadState(isDemo, today);
-let content = { deck: [], part5: [], part6: [], part7: [], translate: [] };
+let content = { deck: [], part2: [], part3: [], part4: [], part5: [], part6: [], part7: [], translate: [] };
 let account = { status: isDemo || !config.FIREBASE ? "local" : "loading", online: navigator.onLine };
 let unmount = null;
 
 function parseRoute() {
   const [route, param] = location.hash.replace(/^#\/?/, "").split("/");
-  return { route: ["quick", "review", "reading"].includes(route) || SOON_ROUTES.includes(route) ? route : "quick", param };
+  return { route: ["quick", "review", "reading", "listening"].includes(route) || SOON_ROUTES.includes(route) ? route : "quick", param };
 }
 
 function persist(kind, id, data) {
@@ -51,6 +52,8 @@ function render() {
     unmount = mountTranslate(view, { items: content.translate, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading") {
     unmount = mountReading(view, { part: param, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
+  } else if (route === "listening") {
+    unmount = mountListening(view, { part: param, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else {
     view.innerHTML = renderSoon(route);
   }
@@ -92,7 +95,7 @@ async function connectStore() {
     state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts };
     warmIfPending();
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, progress.days), online: navigator.onLine };
-    if (!["review", "reading"].includes(parseRoute().route) || !parseRoute().param) render();
+    if (!["review", "reading", "listening"].includes(parseRoute().route) || !parseRoute().param) render();
   });
 }
 

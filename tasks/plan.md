@@ -46,7 +46,7 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 ### Checkpoint C: đạt Success Criteria 4–5
 
 ### Phase 3: Listening và Writing
-- [ ] T12: Listening Part 2/3/4 (58 bài), chọn giọng và tốc độ
+- [x] T12: Listening Part 2/3/4 (58 bài), chọn giọng và tốc độ
 - [ ] T13: Writing (18 đề), AI chấm
 
 ### Phase 4: Học nhanh và tiến độ

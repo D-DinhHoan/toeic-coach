@@ -1,0 +1,53 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { englishVoices, castVoices, scriptFor, voiceGender } from "../js/speech.js";
+
+const voice = (name, lang, localService = true) => ({ name, lang, localService });
+const zira = voice("Microsoft Zira - English (United States)", "en-US");
+const david = voice("Microsoft David - English (United States)", "en-US");
+const hazel = voice("Microsoft Hazel - English (United Kingdom)", "en-GB");
+const remote = voice("Google UK English Male", "en-GB", false);
+const french = voice("Microsoft Julie", "fr-FR");
+
+test("only English voices, offline ones first", () => {
+  const list = englishVoices([remote, french, hazel, zira]);
+  assert.deepEqual(list.map((v) => v.name), [zira.name, hazel.name, remote.name]);
+});
+
+test("voice gender is guessed from the name", () => {
+  assert.equal(voiceGender(zira), "W");
+  assert.equal(voiceGender(david), "M");
+  assert.equal(voiceGender(remote), "M");
+  assert.equal(voiceGender(voice("English United States", "en-US")), null);
+});
+
+test("chosen voice goes to the matching speaker, others get different voices", () => {
+  const cast = castVoices(["M", "W", "M2"], [zira, david, hazel], zira.name);
+  assert.equal(cast.W.voice, zira);
+  assert.equal(cast.M.voice, david);
+  assert.equal(cast.M2.voice, david);
+  assert.notEqual(cast.M2.pitch, 1);
+  assert.equal(cast.W.pitch, 1);
+});
+
+test("with a single voice every speaker still sounds different", () => {
+  const cast = castVoices(["W", "M"], [zira], "");
+  assert.equal(cast.W.voice, zira);
+  assert.equal(cast.M.voice, zira);
+  assert.ok(cast.M.pitch < 1);
+});
+
+test("with no voices the browser default is used", () => {
+  const cast = castVoices(["W"], [], "");
+  assert.equal(cast.W.voice, null);
+});
+
+test("Part 2 reads the question, then A, B, C in the other voice", () => {
+  const lines = scriptFor({ part: "part2", speakers: ["W", "M"], question: "Where is it?", choices: ["Here.", "Yes.", "At ten."] });
+  assert.deepEqual(lines.map((l) => [l.speaker, l.text]), [["W", "Where is it?"], ["M", "A. Here."], ["M", "B. Yes."], ["M", "C. At ten."]]);
+});
+
+test("Part 3 and 4 read the lines in order", () => {
+  const lines = scriptFor({ part: "part3", lines: [{ speaker: "M", text: "Hi." }, { speaker: "W", text: "Hello." }] });
+  assert.deepEqual(lines.map((l) => l.speaker), ["M", "W"]);
+});

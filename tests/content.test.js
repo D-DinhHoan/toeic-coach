@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkVocab, checkGrammar, checkQuestions, checkPassages, checkTranslations, toDeck } from "../js/content.js";
+import { checkVocab, checkGrammar, checkQuestions, checkPassages, checkTranslations, checkListening, toDeck } from "../js/content.js";
 
 const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const vocab = load("content/vocab.json");
@@ -10,6 +10,7 @@ const part5 = load("content/part5.json");
 const part6 = load("content/part6.json");
 const part7 = load("content/part7.json");
 const translate = load("content/translate.json");
+const listening = load("content/listening.json");
 
 const PLACEMENT_MISSES = ["invoice", "front desk", "unload", "board", "headquarters", "suspend", "customs", "shipment", "brand", "proposal", "committee", "contractor", "bid", "faulty", "equipment", "merger", "workshop", "deadline", "audit", "sponsorship", "terms", "extend", "fluctuation", "exchange rate", "management", "postpone", "facility", "qualifications", "outline", "shareholder", "decline", "quarterly", "around the clock", "renovation", "disruption", "operations", "flaw", "recall", "thorough", "firm", "fraudulent", "meet", "cover", "launch", "promote"];
 
@@ -101,4 +102,21 @@ test("translation checker catches missing reference and bad level", () => {
   const problems = checkTranslations([{ id: "t-1", level: "C2", en: "Hi.", reference_vi: "", note_vi: "x", tags: ["vocab"] }]);
   assert.ok(problems.some((p) => p.includes("reference_vi")));
   assert.ok(problems.some((p) => p.includes("level")));
+});
+
+test("listening has 40 Part 2, 10 Part 3 and 8 Part 4 items, well formed", () => {
+  assert.deepEqual(checkListening(listening), []);
+  assert.equal(listening.part2.length, 40);
+  assert.equal(listening.part3.length, 10);
+  assert.equal(listening.part4.length, 8);
+  assert.ok(listening.part3.filter((t) => t.speakers.length === 3).length >= 2, "some Part 3 talks have 3 voices");
+});
+
+test("listening checker catches a missing translation and a wrong speaker count", () => {
+  const bad = structuredClone(listening);
+  bad.part2[0].choices_vi = ["a", "b"];
+  bad.part4[0].lines.push({ speaker: "M", text: "Hi.", vi: "Chào." });
+  const problems = checkListening(bad);
+  assert.ok(problems.some((p) => p.startsWith("part2[0]")));
+  assert.ok(problems.some((p) => p.startsWith("part4[0]")));
 });

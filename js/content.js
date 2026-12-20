@@ -1,6 +1,6 @@
 import { ERROR_TAGS } from "./grader.js";
 
-export const QUIZ_TAGS = [...ERROR_TAGS, "insert", "detail", "inference", "purpose"];
+export const QUIZ_TAGS = [...ERROR_TAGS, "insert", "detail", "inference", "purpose", "wh", "yesno", "request", "statement", "choice", "gist", "next", "implied"];
 
 const VOCAB_FIELDS = ["id", "word", "pos", "office_vi", "example", "example_vi"];
 const GRAMMAR_FIELDS = ["id", "pattern", "meaning_vi", "example", "example_vi", "trap_vi"];
@@ -81,6 +81,55 @@ export function checkPassages(list, part) {
   return problems;
 }
 
+const filled = (value) => typeof value === "string" && value.trim() !== "";
+const distinct = (list, n) => Array.isArray(list) && list.length === n && new Set(list).size === n && list.every(filled);
+const tagged = (tags) => Array.isArray(tags) && tags.length > 0 && tags.every((tag) => QUIZ_TAGS.includes(tag));
+
+export function checkListening(data) {
+  const problems = [];
+  const seen = new Set();
+  const once = (id, at) => {
+    if (seen.has(id)) problems.push(`${at}: trùng id ${id}`);
+    seen.add(id);
+  };
+  const part2 = Array.isArray(data?.part2) ? data.part2 : [];
+  if (!part2.length) problems.push("part2: không phải danh sách");
+  part2.forEach((q, index) => {
+    const at = `part2[${index}]`;
+    once(q.id, at);
+    if (!q.id?.startsWith("l2-") || q.part !== "part2") problems.push(`${at}: id hoặc part sai`);
+    for (const field of ["question", "question_vi", "explain_vi"]) if (!filled(q[field])) problems.push(`${at}: thiếu ${field}`);
+    if (!distinct(q.choices, 3) || !distinct(q.choices_vi, 3)) problems.push(`${at}: cần 3 câu trả lời khác nhau kèm bản dịch`);
+    if (![0, 1, 2].includes(q.answer)) problems.push(`${at}: answer phải từ 0 đến 2`);
+    if (!Array.isArray(q.speakers) || q.speakers.length !== 2) problems.push(`${at}: cần 2 người nói`);
+    if (!tagged(q.tags)) problems.push(`${at}: tags lạ`);
+  });
+  for (const [part, voices] of [["part3", [2, 3]], ["part4", [1, 1]]]) {
+    const list = Array.isArray(data?.[part]) ? data[part] : [];
+    if (!list.length) problems.push(`${part}: không phải danh sách`);
+    list.forEach((t, index) => {
+      const at = `${part}[${index}]`;
+      once(t.id, at);
+      if (!t.id?.startsWith(`l${part.slice(-1)}-`) || t.part !== part) problems.push(`${at}: id hoặc part sai`);
+      const lines = Array.isArray(t.lines) ? t.lines : [];
+      if (!lines.length || lines.some((l) => !filled(l.text) || !filled(l.vi) || !t.speakers?.includes(l.speaker))) problems.push(`${at}: lời thoại thiếu text, vi hoặc người nói`);
+      const count = new Set(lines.map((l) => l.speaker)).size;
+      if (count < voices[0] || count > voices[1] || t.speakers?.length !== count) problems.push(`${at}: số người nói phải từ ${voices[0]} đến ${voices[1]}`);
+      const questions = Array.isArray(t.questions) ? t.questions : [];
+      if (questions.length !== 3) problems.push(`${at}: cần đúng 3 câu hỏi`);
+      questions.forEach((q, n) => {
+        const qa = `${at}.questions[${n}]`;
+        if (q.id !== `${t.id}-${n + 1}`) problems.push(`${qa}: id phải là ${t.id}-${n + 1}`);
+        for (const field of ["prompt", "explain_vi", "translation_vi"]) if (!filled(q[field])) problems.push(`${qa}: thiếu ${field}`);
+        if (!distinct(q.choices, 4)) problems.push(`${qa}: choices phải là 4 đáp án khác nhau`);
+        if (![0, 1, 2, 3].includes(q.answer)) problems.push(`${qa}: answer phải từ 0 đến 3`);
+        if (!tagged(q.tags)) problems.push(`${qa}: tags lạ`);
+      });
+    });
+  }
+  return problems;
+}
+
 export function checkTranslations(list) {
   if (!Array.isArray(list)) return ["translate: không phải danh sách"];
   const problems = [];
@@ -109,6 +158,6 @@ export function toDeck(vocab, grammar) {
 }
 
 export async function loadContent(fetchImpl = fetch) {
-  const [vocab, grammar, part5, part6, part7, translate] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7", "translate"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
-  return { vocab, grammar, part5, part6, part7, translate, deck: toDeck(vocab, grammar) };
+  const [vocab, grammar, part5, part6, part7, translate, listening] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7", "translate", "listening"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
+  return { vocab, grammar, part5, part6, part7, translate, ...listening, deck: toDeck(vocab, grammar) };
 }
