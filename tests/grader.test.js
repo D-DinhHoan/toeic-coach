@@ -1,34 +1,87 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseGrade, gradeTranslation, buildPrompt, warmUp, isOllamaReady } from "../js/grader.js";
+import { parseGrade, gradeTranslation, buildPrompt, warmUp, isOllamaReady, findUnknowns } from "../js/grader.js";
 
 const item = { en: "The board is considering moving the headquarters.", reference_vi: "Hội đồng quản trị đang cân nhắc chuyển trụ sở chính." };
-const good = { vocab: 4, grammar: 3, context: 2, reference_vi: "Hội đồng quản trị…", errors: [{ span: "board", tag: "polysemy", explain_vi: "hội đồng quản trị" }], praise_vi: "Khá lắm" };
+const good = { errors: [{ span: "board", learner: "Cái bảng", tag: "polysemy", explain_vi: "hội đồng quản trị" }], verdict: "sai", vocab: 4, grammar: 3, context: 2, tip_vi: "Board làm chủ ngữ là hội đồng quản trị." };
 const opts = { url: "http://ollama", model: "m" };
 const reply = (body) => async () => ({ ok: true, json: async () => ({ response: typeof body === "string" ? body : JSON.stringify(body) }) });
+const proposal = { en: "The proposal will be reviewed by the committee next week.", reference_vi: "Đề xuất sẽ được ủy ban xem xét vào tuần sau." };
 
-test("parseGrade accepts a valid result and clamps scores", () => {
-  const ai = parseGrade(JSON.stringify({ ...good, vocab: 14, grammar: -2 }));
-  assert.equal(ai.vocab, 10);
+test("a question mark after a word means the learner did not know it, not a question", () => {
+  assert.deepEqual(findUnknowns("Proposal? Sẽ được xe lại committee? Vào tuần tới", proposal), ["proposal", "committee"]);
+  assert.deepEqual(findUnknowns("Bạn gửi tôi bản sao của (invoice?) nhé", { en: "Send me a copy of the invoice.", reference_vi: "Gửi tôi bản sao hóa đơn." }), ["invoice"]);
+});
+
+test("english words kept as is count as unknown unless the reference keeps them too", () => {
+  const item2 = { en: "The CEO will meet the committee.", reference_vi: "CEO sẽ gặp ủy ban." };
+  assert.deepEqual(findUnknowns("CEO sẽ gặp committee.", item2), ["committee"]);
+  assert.deepEqual(findUnknowns("CEO sẽ gặp ủy ban.", item2), []);
+});
+
+test("parseGrade clamps scores, normalises tags and needs a verdict", () => {
+  const ai = parseGrade(JSON.stringify({ ...good, vocab: 14, grammar: -2, errors: [{ span: "board", learner: "", tag: "weird", explain_vi: "b" }, { span: 3 }] }), item, []);
+  assert.equal(ai.vocab, 4);
   assert.equal(ai.grammar, 0);
-  assert.equal(ai.errors[0].tag, "polysemy");
+  assert.deepEqual(ai.errors, [{ span: "board", learner: "", tag: "structure", explain_vi: "b" }]);
+  assert.equal(parseGrade("not json", item, []), null);
+  assert.equal(parseGrade(JSON.stringify({ ...good, verdict: "ok" }), item, []), null);
+  assert.equal(parseGrade(JSON.stringify({ ...good, errors: "x" }), item, []), null);
 });
 
-test("parseGrade rejects broken json and missing fields", () => {
-  assert.equal(parseGrade("not json"), null);
-  assert.equal(parseGrade(JSON.stringify({ vocab: 1 })), null);
-  assert.equal(parseGrade(JSON.stringify({ ...good, errors: "x" })), null);
+test("errors must quote the english sentence, invented ones are dropped", () => {
+  const ai = parseGrade(JSON.stringify({ ...good, errors: [{ span: "Vào tuần tới", learner: "Vào tuần tới", tag: "voice", explain_vi: "bịa" }, { span: "The board", learner: "Cái bảng", tag: "polysemy", explain_vi: "đúng" }] }), item, []);
+  assert.deepEqual(ai.errors.map((e) => e.span), ["The board"]);
 });
 
-test("unknown tags fall back to structure, malformed errors dropped", () => {
-  const ai = parseGrade(JSON.stringify({ ...good, errors: [{ span: "a", tag: "weird", explain_vi: "b" }, { span: 3 }] }));
-  assert.deepEqual(ai.errors, [{ span: "a", tag: "structure", explain_vi: "b" }]);
+test("unknown words become errors, block a correct verdict and pull the vocab score down", () => {
+  const lenient = { errors: [], verdict: "dung", vocab: 9, grammar: 9, context: 8, tip_vi: "" };
+  const ai = parseGrade(JSON.stringify(lenient), proposal, ["proposal", "committee"]);
+  assert.equal(ai.verdict, "gan_dung");
+  assert.deepEqual(ai.errors.map((e) => e.span), ["proposal", "committee"]);
+  assert.ok(ai.vocab <= 5, `vocab ${ai.vocab}`);
+  assert.ok(Math.max(ai.vocab, ai.grammar, ai.context) <= 7);
+});
+
+test("a part the learner wrote exactly like the reference is never an error", () => {
+  const hotline = { en: "Should you have any problems with the device, call our hotline.", reference_vi: "Nếu bạn gặp vấn đề gì với thiết bị, hãy gọi đường dây nóng." };
+  const raw = { errors: [
+    { span: "call our hotline", learner: "gọi đường dây nóng", tag: "vocab", explain_vi: "bịa" },
+    { span: "have any problems with the device", learner: "có vấn đề với thiết bị", tag: "polysemy", explain_vi: "bắt bẻ" },
+    { span: "have any problems with", learner: "có vấn đề với", tag: "polysemy", explain_vi: "bắt bẻ" },
+    { span: "Should you", learner: "Bạn nên", tag: "disguised-opener", explain_vi: "Should you = nếu bạn, dịch là" }
+  ], verdict: "gan_dung", vocab: 7, grammar: 5, context: 6, tip_vi: "" };
+  const ai = parseGrade(JSON.stringify(raw), hotline, []);
+  assert.deepEqual(ai.errors.map((e) => e.span), ["Should you"]);
+  assert.match(ai.errors[0].explain_vi, /\(xem bản dịch chuẩn ở trên\)\.$/);
+});
+
+test("a short part is only dropped when it sits word for word in the reference", () => {
+  const branch = { en: "The board is considering opening a new branch in Can Tho.", reference_vi: "Hội đồng quản trị đang cân nhắc mở chi nhánh mới ở Cần Thơ." };
+  const raw = { errors: [
+    { span: "opening", learner: "mở", tag: "vocab", explain_vi: "bắt bẻ" },
+    { span: "is considering", learner: "được cân nhắc", tag: "voice", explain_vi: "đang cân nhắc" }
+  ], verdict: "gan_dung", vocab: 7, grammar: 5, context: 7, tip_vi: "" };
+  assert.deepEqual(parseGrade(JSON.stringify(raw), branch, []).errors.map((e) => e.span), ["is considering"]);
+  const meet = { en: "We were not able to meet the deadline.", reference_vi: "Chúng tôi đã không kịp hạn chót." };
+  const wrong = { errors: [{ span: "meet", learner: "gặp", tag: "polysemy", explain_vi: "meet = kịp" }], verdict: "sai", vocab: 4, grammar: 4, context: 2, tip_vi: "" };
+  assert.equal(parseGrade(JSON.stringify(wrong), meet, []).errors.length, 1);
+});
+
+test("the prompt forbids double quotes inside explanations", () => {
+  assert.match(buildPrompt(item, "x", []), /ngoặc kép/);
+});
+
+test("a wrong main meaning caps every score at 4", () => {
+  const ai = parseGrade(JSON.stringify({ ...good, vocab: 8, grammar: 9, context: 7 }), item, []);
+  assert.deepEqual([ai.vocab, ai.grammar, ai.context], [4, 4, 4]);
 });
 
 test("grading returns done on a valid reply", async () => {
-  const result = await gradeTranslation(item, "Cái bảng…", { ...opts, fetchImpl: reply(good) });
+  const result = await gradeTranslation(item, "Cái bảng đang cân nhắc chuyển trụ sở chính.", { ...opts, fetchImpl: reply(good) });
   assert.equal(result.status, "done");
   assert.equal(result.ai.context, 2);
+  assert.equal(result.ai.verdict, "sai");
 });
 
 test("grading retries once when the reply is off-schema", async () => {
@@ -52,11 +105,13 @@ test("grading stays pending when ollama is unreachable", async () => {
   assert.equal(await warmUp({ ...opts, fetchImpl }), false);
 });
 
-test("prompt carries the sentence, the answer and the learner weaknesses", () => {
-  const prompt = buildPrompt(item, "Cái bảng");
-  assert.match(prompt, /The board is considering/);
-  assert.match(prompt, /Cái bảng/);
+test("prompt carries the sentence, the answer, the weaknesses and the unknown words", () => {
+  const prompt = buildPrompt(proposal, "Proposal? Sẽ được xe lại committee?", ["proposal", "committee"]);
+  assert.match(prompt, /The proposal will be reviewed/);
+  assert.match(prompt, /xe lại committee/);
   assert.match(prompt, /chủ động\/bị động/);
+  assert.match(prompt, /không biết/iu);
+  assert.match(prompt, /proposal, committee/);
 });
 
 test("ollama readiness is a quick yes or no that never throws", async () => {

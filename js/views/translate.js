@@ -9,13 +9,19 @@ const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
 const SET_SIZE = 5;
 const SCORES = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ngữ cảnh"]];
 const mean = (ai) => Math.round(((ai.vocab + ai.grammar + ai.context) / 3) * 10) / 10;
+const VERDICT = {
+  dung: ["Đúng ý", "Hiểu đúng ý chính, lỗi nhỏ không đáng kể."],
+  gan_dung: ["Gần đúng", "Đúng khung câu nhưng còn thiếu hoặc sai từ quan trọng."],
+  sai: ["Sai nghĩa chính", "Câu dịch hiểu sai ý chính của câu gốc."]
+};
+const resultLabel = (ai) => (ai.verdict ? `${VERDICT[ai.verdict][0]} · ${mean(ai)}/10` : `${mean(ai)}/10`);
 
 function aiBlock(entry) {
   if (entry.grade === "checking") return `<div class="ai-grade"><p class="mono">Đang tìm AI trên laptop…</p></div>`;
   if (entry.grade === "grading") {
     return `
       <div class="ai-grade is-busy">
-        <p class="mono">AI đang chấm · <b class="ai-elapsed">${Math.round((Date.now() - entry.startedAt) / 1000)}</b> / ~30 giây</p>
+        <p class="mono">AI đang chấm · <b class="ai-elapsed">${Math.round((Date.now() - entry.startedAt) / 1000)}</b> / ~15 giây</p>
         ${entry.queue ? "" : `<p class="ai-note">Bài đã được lưu. Bạn sang câu tiếp cũng được, AI vẫn chấm tiếp và tự lưu điểm.</p>`}
       </div>`;
   }
@@ -23,13 +29,18 @@ function aiBlock(entry) {
     const ai = entry.ai;
     return `
       <div class="ai-grade">
+        ${ai.verdict ? `<p class="ai-verdict is-${ai.verdict}"><b>${VERDICT[ai.verdict][0]}</b><span>${VERDICT[ai.verdict][1]}</span></p>` : ""}
         <dl class="ai-scores">
           ${SCORES.map(([key, label]) => `<div><dt class="mono">${label}</dt><dd class="mono">${ai[key]}</dd></div>`).join("")}
         </dl>
         ${ai.errors.length ? `<ol class="ai-errors">${ai.errors.map((e) => `
-          <li><span class="err-span" lang="en">${escapeHtml(e.span)}</span><span class="mono">${TAG_VI[e.tag] || e.tag}</span><p>${escapeHtml(e.explain_vi)}</p></li>`).join("")}</ol>` : `<p class="ai-note">AI không thấy lỗi nào.</p>`}
-        ${ai.praise_vi ? `<p class="ai-praise">${escapeHtml(ai.praise_vi)}</p>` : ""}
-        <p class="ai-note">AI 4B đôi khi chấm hoặc khen chưa chuẩn. Luôn đối chiếu với bản dịch chuẩn ở trên.</p>
+          <li>
+            <span class="err-span" lang="en">${escapeHtml(e.span)}</span><span class="mono">${TAG_VI[e.tag] || e.tag}</span>
+            <p class="err-learner">${e.learner ? `Bạn viết: <s>${escapeHtml(e.learner)}</s>` : "Bạn chưa dịch chỗ này"}</p>
+            <p>${escapeHtml(e.explain_vi)}</p>
+          </li>`).join("")}</ol>` : ""}
+        ${ai.tip_vi ? `<p class="ai-tip"><span class="mono">Mẹo</span>${escapeHtml(ai.tip_vi)}</p>` : ""}
+        <p class="ai-note">AI chạy trên laptop nên đôi khi vẫn chấm lệch. Luôn đối chiếu với bản dịch chuẩn ở trên.</p>
       </div>`;
   }
   return `
@@ -61,7 +72,7 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
       ? `
         <label class="field-label mono" for="tr-input">Bản dịch của bạn</label>
         <textarea id="tr-input" class="tr-input" rows="4" lang="vi" autocomplete="off" spellcheck="false" placeholder="Gõ bản dịch tiếng Việt…"></textarea>
-        <p class="answer-hint">Dịch cả câu cho đúng ý, không cần giống từng chữ.</p>
+        <p class="answer-hint">Dịch cả câu cho đúng ý, không cần giống từng chữ. Không biết từ nào thì gõ từ đó kèm dấu ?, ví dụ <i lang="en">proposal?</i>, AI sẽ hiểu là bạn chưa biết từ đó.</p>
         <button type="button" class="primary" data-action="submit">Nộp bài <span class="mono key-hint">Ctrl+Enter</span>${arrow}</button>`
       : `
         <div class="tr-compare">
@@ -99,7 +110,7 @@ export function mountTranslate(root, { items, attempts, device, config, onSave }
           ${entries.map((e) => `
             <li class="${e.grade === "done" && e.attempt.correct ? "" : "missed"}">
               <span class="recap-sentence"><span lang="en">${escapeHtml(e.item.en)}</span><br>${escapeHtml(e.attempt.answerText)}</span>
-              <span class="mono">${e.grade === "done" ? `${mean(e.ai)}/10` : e.grade === "grading" ? "Đang chấm" : "Chờ chấm"}</span>
+              <span class="mono">${e.grade === "done" ? resultLabel(e.ai) : e.grade === "grading" ? "Đang chấm" : "Chờ chấm"}</span>
             </li>`).join("")}
         </ol>
         <button type="button" class="primary" data-action="again">Dịch ${SET_SIZE} câu nữa${arrow}</button>
@@ -237,7 +248,7 @@ export function mountQueue(root, { items, attempts, device, config, onSave }) {
   function rowView(job, open) {
     const item = byId[job.attempt.itemId];
     const entry = rowEntry(job);
-    const status = entry.grade === "done" ? `${mean(entry.ai)}/10` : entry.grade === "grading" ? "Đang chấm" : "Chờ chấm";
+    const status = entry.grade === "done" ? resultLabel(entry.ai) : entry.grade === "grading" ? "Đang chấm" : "Chờ chấm";
     return `
       <li class="${entry.grade === "done" ? "" : "is-pending"}">
         <details data-id="${job.id}" ${open ? "open" : ""}>
@@ -269,7 +280,7 @@ export function mountQueue(root, { items, attempts, device, config, onSave }) {
     } else if (ai === "offline") {
       action = `<button type="button" class="secondary wide" data-action="retry">Thử lại</button>`;
     } else if (ai === "ready" && stats.pending) {
-      action = `<button type="button" class="primary" data-action="grade-all">Chấm hết ${stats.pending} bài <span class="mono">~${Math.max(1, Math.round((stats.pending * 30) / 60))} phút</span>${arrow}</button>`;
+      action = `<button type="button" class="primary" data-action="grade-all">Chấm hết ${stats.pending} bài <span class="mono">~${Math.max(1, Math.round((stats.pending * 15) / 60))} phút</span>${arrow}</button>`;
     }
     const line = running && progress ? `Đang chấm ${progress.at}/${progress.total}` : AI_STATE[ai];
     return `

@@ -51,7 +51,7 @@ export function makeTranslation(item, answer, device, ts = Date.now()) {
 const meanScore = (ai) => (ai.vocab + ai.grammar + ai.context) / 3;
 
 export function gradedAttempt(attempt, ai) {
-  return { ...attempt, status: "done", ai, correct: meanScore(ai) >= 7 };
+  return { ...attempt, status: "done", ai, correct: ai.verdict ? ai.verdict === "dung" : meanScore(ai) >= 7 };
 }
 
 export function translateStats(attempts) {

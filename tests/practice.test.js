@@ -57,11 +57,12 @@ test("a translation is saved as pending with the learner's text", () => {
   assert.deepEqual(a, { itemId: "t-0001", part: "translate", ts: 9, device: "phone", answerText: "Cuộc họp đã được dời.", status: "pending" });
 });
 
-test("grading marks the attempt done and right only when the mean score reaches 7", () => {
+test("grading marks the attempt done and right only when the verdict is correct", () => {
   const base = { itemId: "t-1", part: "translate", ts: 1, status: "pending", answerText: "x" };
-  const good = gradedAttempt(base, { vocab: 8, grammar: 7, context: 6.5, errors: [] });
+  const good = gradedAttempt(base, { verdict: "dung", vocab: 8, grammar: 7, context: 6.5, errors: [] });
   assert.equal(good.status, "done");
   assert.equal(good.correct, true);
+  assert.equal(gradedAttempt(base, { verdict: "gan_dung", vocab: 7, grammar: 7, context: 7, errors: [] }).correct, false);
   assert.equal(gradedAttempt(base, { vocab: 5, grammar: 7, context: 6, errors: [] }).correct, false);
 });
 
