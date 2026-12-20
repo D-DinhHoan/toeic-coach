@@ -21,25 +21,41 @@ test("voice gender is guessed from the name", () => {
   assert.equal(voiceGender(voice("English United States", "en-US")), null);
 });
 
-test("chosen voice goes to the matching speaker, others get different voices", () => {
-  const cast = castVoices(["M", "W", "M2"], [zira, david, hazel], zira.name);
+test("on a laptop each speaker gets a real voice of the right gender", () => {
+  const cast = castVoices(["M", "W", "M2"], [zira, david, hazel], {});
   assert.equal(cast.W.voice, zira);
   assert.equal(cast.M.voice, david);
+  assert.equal(cast.M.pitch, 1);
   assert.equal(cast.M2.voice, david);
-  assert.notEqual(cast.M2.pitch, 1);
+  assert.ok(cast.M2.pitch < 1);
+});
+
+test("on Android, where voices are only regions, the man is pitched down", () => {
+  const us = voice("English United States", "en-US");
+  const uk = voice("English United Kingdom", "en-GB");
+  const cast = castVoices(["W", "M"], [us, uk], {});
   assert.equal(cast.W.pitch, 1);
+  assert.notEqual(cast.M.voice, cast.W.voice);
+  assert.ok(cast.M.pitch < 1);
+});
+
+test("a voice the learner picked for men is trusted as is", () => {
+  const us = voice("English United States", "en-US");
+  const uk = voice("English United Kingdom", "en-GB");
+  const cast = castVoices(["W", "M"], [us, uk], { M: uk.name });
+  assert.equal(cast.M.voice, uk);
+  assert.equal(cast.M.pitch, 1);
 });
 
 test("with a single voice every speaker still sounds different", () => {
-  const cast = castVoices(["W", "M"], [zira], "");
+  const cast = castVoices(["W", "M"], [zira], {});
   assert.equal(cast.W.voice, zira);
   assert.equal(cast.M.voice, zira);
   assert.ok(cast.M.pitch < 1);
 });
 
 test("with no voices the browser default is used", () => {
-  const cast = castVoices(["W"], [], "");
-  assert.equal(cast.W.voice, null);
+  assert.equal(castVoices(["W"], [], {}).W.voice, null);
 });
 
 test("Part 2 reads the question, then A, B, C in the other voice", () => {

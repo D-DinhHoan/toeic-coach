@@ -22,7 +22,8 @@ const ERROR_VI = {
 };
 const synth = globalThis.speechSynthesis;
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const loadSettings = () => ({ voice: "", rate: 1, ...loadLocal("settings") });
+const loadSettings = () => ({ voiceW: "", voiceM: "", rate: 1, ...loadLocal("settings") });
+const picks = (settings) => ({ W: settings.voiceW, M: settings.voiceM });
 const voices = () => (synth ? englishVoices(synth.getVoices()) : []);
 
 function speedButtons(rate) {
@@ -31,24 +32,27 @@ function speedButtons(rate) {
 }
 
 function castLine(cast) {
-  return Object.entries(cast).map(([speaker, role]) => `${SPEAKER_VI[speaker]}: ${escapeHtml(role.voice?.name.split(" - ")[0] || "giọng mặc định")}`).join(" · ");
+  return Object.entries(cast).map(([speaker, role]) => `${SPEAKER_VI[speaker]}: ${escapeHtml(role.voice?.name.split(" - ")[0] || "giọng mặc định")}${role.pitch < 1 ? " (hạ giọng)" : role.pitch > 1 ? " (nâng giọng)" : ""}`).join(" · ");
 }
 
 function settingsBlock(settings) {
   if (!synth) return `<section class="voice-settings"><p class="answer-hint">Trình duyệt này không có giọng đọc. Mở app bằng Chrome nha.</p></section>`;
   const list = voices();
-  const options = list.map((v) => `<option value="${escapeHtml(v.name)}" ${v.name === settings.voice ? "selected" : ""}>${escapeHtml(v.name.split(" - ")[0])} · ${escapeHtml(v.lang)}${v.localService ? "" : " · cần mạng"}</option>`).join("");
+  const options = (chosen) => `<option value="">Tự chọn</option>${list.map((v) => `<option value="${escapeHtml(v.name)}" ${v.name === chosen ? "selected" : ""}>${escapeHtml(v.name.split(" - ")[0])} · ${escapeHtml(v.lang)}${v.localService ? "" : " · cần mạng"}</option>`).join("")}`;
   return `
     <section class="voice-settings" aria-labelledby="voice-title">
       <h2 id="voice-title" class="settings-title">Giọng đọc</h2>
       ${list.length ? `
-        <label class="field-label mono" for="voice-pick">Giọng chính</label>
-        <select id="voice-pick" class="voice-pick" data-action="voice">${options}</select>` : `
+        <label class="field-label mono" for="voice-w">Giọng nữ</label>
+        <select id="voice-w" class="voice-pick" data-action="voice" data-gender="W">${options(settings.voiceW)}</select>
+        <label class="field-label mono" for="voice-m">Giọng nam</label>
+        <select id="voice-m" class="voice-pick" data-action="voice" data-gender="M">${options(settings.voiceM)}</select>
+        <p class="voice-help">Điện thoại Android thường chỉ có giọng nữ, nên app hạ giọng cho vai nam. Muốn có giọng nam thật: vào Cài đặt › Chuyển văn bản thành giọng nói › Google › Cài đặt dữ liệu giọng nói › English, chọn một giọng nam cho một vùng (ví dụ United Kingdom), rồi chọn vùng đó ở ô Giọng nam.</p>` : `
         <p class="answer-hint">Máy chưa có giọng tiếng Anh. Trên Android: Cài đặt › Chuyển văn bản thành giọng nói › tải gói English.</p>`}
       <p class="field-label mono">Tốc độ</p>
       ${speedButtons(settings.rate)}
       <button type="button" class="secondary" data-action="sample">Nghe thử hai giọng${icon("play")}</button>
-      <p class="readout mono">${list.length ? `${castLine(castVoices(["W", "M"], synth.getVoices(), settings.voice))} · ` : ""}lưu trên máy này</p>
+      <p class="readout mono">${list.length ? `${castLine(castVoices(["W", "M"], synth.getVoices(), picks(settings)))} · ` : ""}lưu trên máy này</p>
     </section>`;
 }
 
@@ -91,14 +95,14 @@ function mountHub(root, { content, attempts }) {
     }
     if (target.dataset.action === "sample") {
       stop?.();
-      stop = play(SAMPLE, castVoices(["W", "M"], synth.getVoices(), settings.voice), settings.rate);
+      stop = play(SAMPLE, castVoices(["W", "M"], synth.getVoices(), picks(settings)), settings.rate);
     }
   };
   const onChange = (event) => {
     if (event.target.dataset.action !== "voice") return;
-    settings.voice = event.target.value;
+    settings[event.target.dataset.gender === "M" ? "voiceM" : "voiceW"] = event.target.value;
     save();
-    root.querySelector(".voice-settings .readout").innerHTML = `${castLine(castVoices(["W", "M"], synth.getVoices(), settings.voice))} · lưu trên máy này`;
+    root.querySelector(".voice-settings .readout").innerHTML = `${castLine(castVoices(["W", "M"], synth.getVoices(), picks(settings)))} · lưu trên máy này`;
   };
   const onVoices = () => { if (!root.querySelector(".voice-pick")) draw(); };
   root.addEventListener("click", onClick);
@@ -191,7 +195,7 @@ export function mountListening(root, { part, content, attempts, device, onSave }
     const item = itemOf(queue[index]);
     const lines = scriptFor(item);
     listen = { status: "playing", line: 0, total: lines.length, error: "" };
-    stop = play(lines, castVoices(item.speakers, synth.getVoices(), settings.voice), settings.rate, {
+    stop = play(lines, castVoices(item.speakers, synth.getVoices(), picks(settings)), settings.rate, {
       onLine: (line) => { listen.line = line; syncPlayer(); },
       onEnd: () => { listen.status = "done"; syncPlayer(); },
       onError: (error) => { listen = { ...listen, status: "error", error: ERROR_VI[error] || `Không phát được (${error}).` }; syncPlayer(); }

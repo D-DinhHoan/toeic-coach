@@ -16,20 +16,25 @@ export function englishVoices(voices) {
     .sort((a, b) => Number(b.localService) - Number(a.localService) || langRank(a) - langRank(b) || a.name.localeCompare(b.name));
 }
 
-export function castVoices(speakers, voices, preferred) {
+const SHIFT = { W: 1.2, M: 0.75 };
+
+export function castVoices(speakers, voices, picks = {}) {
   const list = englishVoices(voices);
-  const main = list.find((v) => v.name === preferred) || list[0] || null;
-  const lead = speakers.find((s) => main && s[0] === voiceGender(main)) || speakers[0];
-  const cast = { [lead]: { voice: main, pitch: 1 } };
-  const used = new Set([main]);
-  for (const speaker of speakers) {
-    if (cast[speaker]) continue;
+  const used = new Set();
+  const cast = {};
+  for (const speaker of [...speakers].sort((a, b) => a.length - b.length)) {
     const gender = speaker[0];
-    const voice = list.find((v) => !used.has(v) && voiceGender(v) === gender)
-      || [...used].find((v) => v && voiceGender(v) === gender)
+    const picked = list.find((v) => v.name === picks[gender]);
+    const voice = (!cast[gender] && picked)
+      || list.find((v) => !used.has(v) && voiceGender(v) === gender)
+      || [...used].find((v) => voiceGender(v) === gender)
       || list.find((v) => !used.has(v) && !voiceGender(v))
-      || main;
-    cast[speaker] = { voice, pitch: used.has(voice) ? (gender === "W" ? 1.25 : 0.8) : 1 };
+      || picked || list[0] || null;
+    const sounds = voice && voiceGender(voice);
+    const pitch = used.has(voice) || !voice ? SHIFT[gender]
+      : voice === picked || sounds === gender ? 1
+      : gender === "M" ? SHIFT.M : 1;
+    cast[speaker] = { voice, pitch, shifted: pitch !== 1 };
     used.add(voice);
   }
   return cast;

@@ -401,6 +401,7 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
 .listening-hub .voice-settings { border-top: 0; padding-top: 8px; }
 .listening-hub .voice-settings p { padding: 0; font-size: 16px; }
 .listening-hub .voice-settings p.field-label { font-size: 11.5px; }
+.listening-hub .voice-settings p.voice-help { font-size: 15px; color: var(--ink-2); max-width: 60ch; }
 .settings-title { font-size: 22px; font-weight: normal; font-variation-settings: "wght" 760, "wdth" 100, "opsz" 22; letter-spacing: -.01em; margin-bottom: 4px; }
 .voice-settings .field-label { margin-top: 8px; }
 .voice-pick { width: 100%; min-height: 48px; padding: 0 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px; font: inherit; font-size: 16px; accent-color: var(--blue); }
