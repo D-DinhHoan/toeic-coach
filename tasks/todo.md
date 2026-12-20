@@ -101,11 +101,11 @@ Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công
 
 ## Phase 2: Reading
 
-### T8: Part 5 và màn trắc nghiệm dùng chung
+### T8: Part 5 và màn trắc nghiệm dùng chung ✅
 - **Tiêu chí đạt:**
-  - [ ] `part5.json` có ≥ 60 câu, gắn tags điểm yếu.
-  - [ ] Màn `reading.js` dùng chung cho mọi bài trắc nghiệm: chọn đáp án → hiện đúng/sai và giải thích tiếng Việt → lưu attempt.
-  - [ ] Mỗi bài khoảng 10 câu; dừng giữa chừng thì câu đã làm vẫn được lưu.
+  - [x] `part5.json` có ≥ 60 câu, gắn tags điểm yếu.
+  - [x] Màn `reading.js` dùng chung cho mọi bài trắc nghiệm: chọn đáp án → hiện đúng/sai và giải thích tiếng Việt → lưu attempt.
+  - [x] Mỗi bài khoảng 10 câu; dừng giữa chừng thì câu đã làm vẫn được lưu.
 - **Kiểm tra:** `node --test` và thủ công.
 - **Phụ thuộc:** T7
 - **File:** `content/part5.json`, `js/views/reading.js`, `js/store.js`, `tests/content.test.js`

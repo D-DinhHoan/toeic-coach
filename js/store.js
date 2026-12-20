@@ -42,19 +42,14 @@ export function markDay(uid, day, device) {
   setDoc(doc(api.db, "users", uid, "days", day), { device, openedAt: serverTimestamp() }, { merge: true }).catch(() => {});
 }
 
-export function saveCard(uid, id, card) {
+export function saveDoc(uid, kind, id, data) {
   const { doc, setDoc } = api.fs;
-  setDoc(doc(api.db, "users", uid, "cards", id), card).catch(() => {});
+  setDoc(doc(api.db, "users", uid, kind, id), data).catch(() => {});
 }
 
 export async function loadProgress(uid) {
   const { collection, getDocs } = api.fs;
-  const [cards, days] = await Promise.all([
-    getDocs(collection(api.db, "users", uid, "cards")),
-    getDocs(collection(api.db, "users", uid, "days"))
-  ]);
-  return {
-    cards: Object.fromEntries(cards.docs.map((d) => [d.id, d.data()])),
-    days: days.size
-  };
+  const [cards, attempts, days] = await Promise.all(["cards", "attempts", "days"].map((kind) => getDocs(collection(api.db, "users", uid, kind))));
+  const toMap = (snap) => Object.fromEntries(snap.docs.map((d) => [d.id, d.data()]));
+  return { cards: toMap(cards), attempts: toMap(attempts), days: days.size };
 }

@@ -85,7 +85,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .nav a[aria-current="page"]::before { transform: scaleX(1); }
 .nav a[aria-current="page"] svg { color: var(--blue); stroke-width: 2.2; }
 
-main { outline: none; }
+main, main:focus-visible { outline: none; }
 
 .quick { display: grid; grid-template-areas: "account" "stage" "words" "panel"; }
 
@@ -242,10 +242,42 @@ main { outline: none; }
 .review-answer button.primary { border: 0; cursor: pointer; width: 100%; font-family: var(--sans); }
 .review-done .primary { margin-top: 28px; max-width: 560px; }
 
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
+.reading-hub .readout { padding: 0; margin-top: 4px; font-size: 11.5px; }
+.reading-hub .primary { max-width: 560px; margin: 0 0 32px; }
+.sentence {
+  width: fit-content; max-width: 26ch; background: var(--paper);
+  font-size: 26px; line-height: 1.42; letter-spacing: -.01em;
+  font-variation-settings: "wght" 460, "opsz" 26; text-wrap: pretty;
+}
+.gap { display: inline-block; min-width: 4.2em; height: .95em; margin: 0 .12em; border-bottom: 2px solid var(--ink); vertical-align: -.08em; }
+.gap.is-filled { display: inline; margin: 0; border-bottom-color: var(--blue); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.gap b { color: var(--blue); font-weight: normal; font-variation-settings: "wght" 780, "opsz" 26; }
+.gap s { color: var(--red); text-decoration-thickness: 2px; font-variation-settings: "wght" 400, "opsz" 26; }
+.translation {
+  width: fit-content; max-width: 34ch; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ink); background: var(--paper);
+  font-size: 20px; line-height: 1.45; font-variation-settings: "wght" 460, "opsz" 20; color: var(--ink);
+}
+.quiz .readout { margin-top: 18px; }
+.quiz .choices button .mono { font-size: 12.5px; }
+.explain { max-width: 46ch; width: fit-content; background: var(--paper); color: var(--ink-2); }
+.explain b { color: var(--ink); font-weight: normal; font-variation-settings: "wght" 700, "opsz" 17; }
+.quiz-recap { list-style: none; max-width: 720px; border-top: 1px solid var(--ink); background: var(--paper); margin-bottom: 4px; }
+.quiz-recap li { display: grid; gap: 4px 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--divider); }
+.quiz-recap .recap-sentence { font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.quiz-recap .gap b, .quiz-recap .gap s { font-variation-settings: "wght" 700, "opsz" 16; }
+.quiz-recap .gap s { font-variation-settings: "wght" 400, "opsz" 16; }
+.quiz-recap .mono { color: var(--ink-2); }
+.quiz-recap .missed .mono { color: var(--ink); }
+.quiz-done .link { display: flex; align-items: center; width: fit-content; margin-top: 10px; background: var(--paper); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+
 @media (min-width: 640px) {
   :root { --pad: 32px; }
   .cells { grid-template-columns: repeat(4, 1fr); }
   .cells .pad.p3 { display: none; }
+  .quiz-recap li { grid-template-columns: 1fr auto; }
+  .quiz-recap .mono { text-align: right; }
   .cells .pad.p4 { display: block; }
 }
 
@@ -299,6 +331,13 @@ main { outline: none; }
   .review-stage { padding: 56px var(--pad); border-bottom: 0; border-right: 1px solid var(--ink); min-height: calc(100dvh - 62px); }
   .review-stage .word { font-size: min(232px, calc((100vw - 240px - 440px - 2 * var(--pad)) / (var(--len) * .0051 * var(--wd, 110)))); }
   .review-answer { padding: 56px 32px; }
+  .sentence { font-size: clamp(34px, 3vw, 50px); line-height: 1.32; max-width: 720px; font-variation-settings: "wght" 440, "opsz" 48; }
+  .quiz { grid-template-columns: minmax(0, 1fr); grid-template-areas: "progress" "stage" "answer"; }
+  .translation { font-size: 24px; max-width: 720px; font-variation-settings: "wght" 440, "opsz" 24; }
+  .quiz .review-stage { min-height: 0; border-right: 0; padding: 48px var(--pad) 0; }
+  .quiz .review-answer { width: 100%; max-width: calc(720px + 2 * var(--pad)); padding: 28px var(--pad) 56px; }
+  .gap b { font-variation-settings: "wght" 780, "opsz" 48; }
+  .gap s { font-variation-settings: "wght" 400, "opsz" 48; }
   .soon { padding: 56px var(--pad); }
   .soon p { padding-top: 32px; max-width: 560px; }
   .soon .word { font-size: min(180px, calc((100vw - 240px - 2 * var(--pad)) / (var(--len) * .0051 * var(--wd, 110)))); }

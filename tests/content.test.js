@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkVocab, checkGrammar, toDeck } from "../js/content.js";
+import { checkVocab, checkGrammar, checkQuestions, toDeck } from "../js/content.js";
 
 const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const vocab = load("content/vocab.json");
 const grammar = load("content/grammar.json");
+const part5 = load("content/part5.json");
 
 const PLACEMENT_MISSES = ["invoice", "front desk", "unload", "board", "headquarters", "suspend", "customs", "shipment", "brand", "proposal", "committee", "contractor", "bid", "faulty", "equipment", "merger", "workshop", "deadline", "audit", "sponsorship", "terms", "extend", "fluctuation", "exchange rate", "management", "postpone", "facility", "qualifications", "outline", "shareholder", "decline", "quarterly", "around the clock", "renovation", "disruption", "operations", "flaw", "recall", "thorough", "firm", "fraudulent", "meet", "cover", "launch", "promote"];
 
@@ -45,4 +46,20 @@ test("deck keeps every card once and mixes one pattern into every ten", () => {
   const deck = toDeck(vocab, grammar);
   assert.equal(new Set(deck.map((e) => e.id)).size, vocab.length + grammar.length);
   assert.equal(deck.slice(0, 10).filter((e) => e.kind === "grammar").length, 1);
+});
+
+test("part 5 has 100+ well formed questions covering the weak spots", () => {
+  assert.deepEqual(checkQuestions(part5, "part5"), []);
+  assert.ok(part5.length >= 100, `part5 ${part5.length}`);
+  const tags = new Set(part5.flatMap((q) => q.tags));
+  for (const tag of ["voice", "disguised-opener", "causative", "conditional", "polysemy", "vocab"]) assert.ok(tags.has(tag), tag);
+});
+
+test("question checker catches bad answers, blanks and duplicate choices", () => {
+  const bad = [{ id: "p5-x", part: "part5", level: "B1", tags: ["voice"], prompt: "No blank here.", choices: ["a", "a", "b", "c"], answer: 4, explain_vi: "x" }];
+  const problems = checkQuestions(bad, "part5");
+  assert.ok(problems.some((p) => p.includes("answer")));
+  assert.ok(problems.some((p) => p.includes("___")));
+  assert.ok(problems.some((p) => p.includes("choices")));
+  assert.ok(problems.some((p) => p.includes("thiếu translation_vi")));
 });

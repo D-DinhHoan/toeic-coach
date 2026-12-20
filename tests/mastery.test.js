@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { weightForBox, progressForBox, widthForWord, daysUntil, NEW_WEIGHT } from "../js/mastery.js";
+import { weightForBox, weightForRate, progressForBox, widthForWord, daysUntil, NEW_WEIGHT } from "../js/mastery.js";
 
 test("weight grows with box and clamps", () => {
   assert.equal(weightForBox(null), NEW_WEIGHT);
@@ -28,4 +28,11 @@ test("long words get condensed, short words wide", () => {
 test("days until exam never negative", () => {
   assert.equal(daysUntil("2026-12-20", "2026-12-19"), 1);
   assert.equal(daysUntil("2026-12-01", "2026-12-19"), 0);
+});
+
+test("accuracy maps onto the same weight scale as the boxes", () => {
+  assert.equal(weightForRate(0, 0), NEW_WEIGHT);
+  assert.equal(weightForRate(0, 10), 200);
+  assert.equal(weightForRate(7, 10), 620);
+  assert.equal(weightForRate(10, 10), 900);
 });

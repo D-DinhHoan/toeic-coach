@@ -1,0 +1,1819 @@
+[
+ {
+  "id": "p5-0001",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The board ___ moving the headquarters to Da Nang next year.",
+  "choices": [
+   "considers to",
+   "consideration",
+   "is considered",
+   "is considering"
+  ],
+  "answer": 3,
+  "translation_vi": "Hội đồng quản trị đang cân nhắc việc dời trụ sở chính ra Đà Nẵng vào năm sau.",
+  "explain_vi": "Hội đồng quản trị **tự** cân nhắc việc dời trụ sở, phía sau còn có tân ngữ *moving the headquarters*, nên phải là chủ động tiếp diễn. *Is considered* là bị động (được cân nhắc), sai nghĩa."
+ },
+ {
+  "id": "p5-0002",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "All invoices must ___ by the end of the month.",
+  "choices": [
+   "have submitting",
+   "submit",
+   "submitting",
+   "be submitted"
+  ],
+  "answer": 3,
+  "translation_vi": "Mọi hóa đơn phải được nộp chậm nhất vào cuối tháng.",
+  "explain_vi": "Hóa đơn không tự nộp được, nó **được** nộp. Sau *must* dùng bị động: **must be + V3**."
+ },
+ {
+  "id": "p5-0003",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The new safety regulations ___ to all employees last Monday.",
+  "choices": [
+   "explained",
+   "were explained",
+   "were explaining",
+   "have explained"
+  ],
+  "answer": 1,
+  "translation_vi": "Các quy định an toàn mới đã được giải thích cho toàn bộ nhân viên vào thứ Hai tuần trước.",
+  "explain_vi": "Quy định **được** giải thích cho nhân viên, và có *last Monday* nên dùng bị động quá khứ: **were explained**."
+ },
+ {
+  "id": "p5-0004",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Ms. Tran ___ the quarterly report before the meeting started.",
+  "choices": [
+   "was reviewed",
+   "had been reviewed",
+   "had reviewed",
+   "reviewing"
+  ],
+  "answer": 2,
+  "translation_vi": "Chị Trần đã xem lại báo cáo quý trước khi cuộc họp bắt đầu.",
+  "explain_vi": "Ms. Tran **tự** xem lại báo cáo (có tân ngữ *the quarterly report*) nên dùng chủ động. Việc này xảy ra trước *started* nên dùng quá khứ hoàn thành: **had reviewed**."
+ },
+ {
+  "id": "p5-0005",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Applications received after June 30 will not ___.",
+  "choices": [
+   "be accepted",
+   "accepting",
+   "to accept",
+   "accept"
+  ],
+  "answer": 0,
+  "translation_vi": "Hồ sơ nhận được sau ngày 30/6 sẽ không được chấp nhận.",
+  "explain_vi": "Đơn **được** chấp nhận chứ không tự chấp nhận, nên dùng **will not be + V3**."
+ },
+ {
+  "id": "p5-0006",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The conference room ___ for the training session at the moment.",
+  "choices": [
+   "has prepared",
+   "is preparing",
+   "prepares",
+   "is being prepared"
+  ],
+  "answer": 3,
+  "translation_vi": "Lúc này phòng họp đang được chuẩn bị cho buổi đào tạo.",
+  "explain_vi": "Phòng họp **đang được** chuẩn bị (có *at the moment*). Bị động tiếp diễn: **is being + V3**."
+ },
+ {
+  "id": "p5-0007",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The factory, which ___ in 1998, still produces most of the company's furniture.",
+  "choices": [
+   "was building",
+   "built",
+   "was built",
+   "has built"
+  ],
+  "answer": 2,
+  "translation_vi": "Nhà máy, được xây năm 1998, vẫn sản xuất phần lớn đồ nội thất của công ty.",
+  "explain_vi": "Nhà máy **được** xây năm 1998 nên dùng bị động quá khứ: **was built**. *Built* đứng một mình sẽ thành nhà máy tự xây."
+ },
+ {
+  "id": "p5-0008",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Our sales team ___ its target three months in a row.",
+  "choices": [
+   "exceeding",
+   "has exceeded",
+   "has been exceeded",
+   "was exceeded"
+  ],
+  "answer": 1,
+  "translation_vi": "Đội bán hàng của chúng tôi đã vượt chỉ tiêu ba tháng liên tiếp.",
+  "explain_vi": "Đội bán hàng **tự** vượt chỉ tiêu, phía sau có tân ngữ *its target*, nên dùng chủ động. *Three months in a row* kéo đến hiện tại nên dùng hiện tại hoàn thành."
+ },
+ {
+  "id": "p5-0009",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Customers ___ to keep their receipts for any returns.",
+  "choices": [
+   "are advised",
+   "advised them",
+   "are advising",
+   "advise"
+  ],
+  "answer": 0,
+  "translation_vi": "Quý khách được khuyên giữ lại hóa đơn để đổi trả khi cần.",
+  "explain_vi": "Khách hàng **được** khuyên giữ hóa đơn: **are advised to + V**. Đây là mẫu thông báo rất hay gặp trong TOEIC."
+ },
+ {
+  "id": "p5-0010",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The shipment ___ yet because the warehouse is closed for inventory.",
+  "choices": [
+   "not delivering",
+   "has not delivered",
+   "has not been delivered",
+   "did not deliver"
+  ],
+  "answer": 2,
+  "translation_vi": "Lô hàng vẫn chưa được giao vì kho đang đóng cửa để kiểm kê.",
+  "explain_vi": "Lô hàng **được** giao chứ không tự giao. Có *yet* nên dùng bị động hiện tại hoàn thành: **has not been delivered**."
+ },
+ {
+  "id": "p5-0011",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The marketing director ___ by the CEO for her excellent campaign.",
+  "choices": [
+   "has praised",
+   "was praised",
+   "praised",
+   "was praising"
+  ],
+  "answer": 1,
+  "translation_vi": "Giám đốc marketing được CEO khen ngợi vì chiến dịch xuất sắc của cô ấy.",
+  "explain_vi": "Có *by the CEO* (bởi CEO) là dấu hiệu rõ của bị động: **was praised**."
+ },
+ {
+  "id": "p5-0012",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The project deadline ___ by two weeks due to supply delays.",
+  "choices": [
+   "has been extended",
+   "is extending",
+   "has extended",
+   "extends"
+  ],
+  "answer": 0,
+  "translation_vi": "Hạn chót của dự án đã được lùi thêm hai tuần do nguồn hàng về chậm.",
+  "explain_vi": "Hạn chót **được** gia hạn. Ở đây *by two weeks* nghĩa là **thêm hai tuần**, không phải người làm. Dùng bị động: **has been extended**."
+ },
+ {
+  "id": "p5-0013",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "prompt": "___ the client approve the design, we will start production immediately.",
+  "choices": [
+   "If",
+   "Unless",
+   "Whether",
+   "Should"
+  ],
+  "answer": 3,
+  "translation_vi": "Nếu khách hàng duyệt thiết kế, chúng tôi sẽ bắt đầu sản xuất ngay.",
+  "explain_vi": "**Should + S + V nguyên mẫu** = *If S approves*: đây là đảo ngữ của câu điều kiện loại 1. Muốn dùng *If* thì phải viết *If the client approves*."
+ },
+ {
+  "id": "p5-0014",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "prompt": "___ it not been for the generous sponsor, the festival would have been cancelled.",
+  "choices": [
+   "Had",
+   "Should",
+   "Were",
+   "If"
+  ],
+  "answer": 0,
+  "translation_vi": "Nếu không nhờ nhà tài trợ hào phóng, lễ hội đã bị hủy rồi.",
+  "explain_vi": "**Had it not been for** = nếu không nhờ (quá khứ), đi với *would have been*. Còn *Were it not for* dùng cho hiện tại."
+ },
+ {
+  "id": "p5-0015",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "prompt": "___ it not for the new software, our team would still be working overtime.",
+  "choices": [
+   "Was",
+   "Should",
+   "Had",
+   "Were"
+  ],
+  "answer": 3,
+  "translation_vi": "Nếu không có phần mềm mới, nhóm chúng tôi vẫn còn phải làm thêm giờ.",
+  "explain_vi": "**Were it not for** = nếu không có (hiện tại), đi với *would still be*. Đảo ngữ luôn dùng *were*, không dùng *was*."
+ },
+ {
+  "id": "p5-0016",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "prompt": "___ the manager known about the delay, she would have informed the client.",
+  "choices": [
+   "If",
+   "Had",
+   "Should",
+   "Were"
+  ],
+  "answer": 1,
+  "translation_vi": "Nếu quản lý biết về sự chậm trễ, cô ấy đã báo cho khách hàng rồi.",
+  "explain_vi": "**Had + S + V3** = *If the manager had known*: điều kiện loại 3 đảo ngữ. Dùng *If* thì phải có *had*."
+ },
+ {
+  "id": "p5-0017",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "prompt": "___ that the budget is approved, the renovation will begin in May.",
+  "choices": [
+   "Despite",
+   "Provided",
+   "Even",
+   "Unless"
+  ],
+  "answer": 1,
+  "translation_vi": "Với điều kiện ngân sách được duyệt, việc cải tạo sẽ bắt đầu vào tháng Năm.",
+  "explain_vi": "**Provided that** = với điều kiện là. *Despite* không đi với *that*. *Unless* thì không cần *that*."
+ },
+ {
+  "id": "p5-0018",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "prompt": "Not only ___ the report late, but it also contained several errors.",
+  "choices": [
+   "has",
+   "it was",
+   "did",
+   "was"
+  ],
+  "answer": 3,
+  "translation_vi": "Bản báo cáo không chỉ nộp trễ mà còn có nhiều lỗi.",
+  "explain_vi": "**Not only** đứng đầu câu thì phải đảo ngữ: *Not only **was** the report late*. Câu không có động từ chính nên dùng *was*, không dùng *did*."
+ },
+ {
+  "id": "p5-0019",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "prompt": "Only after the contract was signed ___ the payment.",
+  "choices": [
+   "the client did send",
+   "sent the client",
+   "the client sent",
+   "did the client send"
+  ],
+  "answer": 3,
+  "translation_vi": "Mãi đến khi hợp đồng được ký, khách hàng mới gửi tiền thanh toán.",
+  "explain_vi": "**Only after …** đứng đầu câu thì mệnh đề chính phải đảo ngữ: **did + S + V**."
+ },
+ {
+  "id": "p5-0020",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "prompt": "Rarely ___ such a large order from a single customer.",
+  "choices": [
+   "receive we",
+   "we do receive",
+   "do we receive",
+   "we receive"
+  ],
+  "answer": 2,
+  "translation_vi": "Hiếm khi chúng tôi nhận được một đơn hàng lớn như vậy từ một khách hàng.",
+  "explain_vi": "**Rarely** (hiếm khi) đứng đầu câu thì phải đảo ngữ: **do we receive**."
+ },
+ {
+  "id": "p5-0021",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "voice"
+  ],
+  "prompt": "___ to the head office, the documents must be signed by a manager.",
+  "choices": [
+   "Before sending",
+   "Before being sent",
+   "Before send",
+   "Before they send"
+  ],
+  "answer": 1,
+  "translation_vi": "Trước khi được gửi lên trụ sở chính, các tài liệu phải được quản lý ký.",
+  "explain_vi": "Tài liệu **được** gửi đi, nên đây là mệnh đề bị động rút gọn: **Before being sent**. *Before sending* sẽ thành tài liệu tự đi gửi."
+ },
+ {
+  "id": "p5-0022",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "disguised-opener",
+   "voice"
+  ],
+  "prompt": "___ in 1975, Hai Long Textiles is one of the oldest firms in the region.",
+  "choices": [
+   "Founding",
+   "To found",
+   "Having founded",
+   "Founded"
+  ],
+  "answer": 3,
+  "translation_vi": "Được thành lập năm 1975, Dệt may Hải Long là một trong những công ty lâu đời nhất trong vùng.",
+  "explain_vi": "Công ty **được** thành lập năm 1975: rút gọn bị động bằng **V3** đứng đầu câu. *Founding* và *Having founded* là chủ động, sai."
+ },
+ {
+  "id": "p5-0023",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "If the shipment ___ on time, we would not have lost the contract.",
+  "choices": [
+   "had arrived",
+   "has arrived",
+   "would arrive",
+   "arrived"
+  ],
+  "answer": 0,
+  "translation_vi": "Nếu lô hàng đến đúng hạn, chúng tôi đã không mất hợp đồng.",
+  "explain_vi": "Vế sau là *would not have lost* nên đây là điều kiện loại 3: **If + had + V3**."
+ },
+ {
+  "id": "p5-0024",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "If you ___ any questions about your order, please contact our support team.",
+  "choices": [
+   "had",
+   "would have",
+   "will have",
+   "have"
+  ],
+  "answer": 3,
+  "translation_vi": "Nếu quý khách có thắc mắc gì về đơn hàng, vui lòng liên hệ đội hỗ trợ của chúng tôi.",
+  "explain_vi": "Đây là lời mời thật, ở hiện tại, nên dùng điều kiện loại 1: **If + hiện tại đơn**. Không dùng *will* sau *if*."
+ },
+ {
+  "id": "p5-0025",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "Unless the printer ___ repaired today, we will have to print the brochures elsewhere.",
+  "choices": [
+   "was",
+   "will be",
+   "isn't",
+   "is"
+  ],
+  "answer": 3,
+  "translation_vi": "Nếu hôm nay máy in không được sửa xong, chúng ta sẽ phải in tờ rơi ở chỗ khác.",
+  "explain_vi": "**Unless** đã có nghĩa là *if not*, nên không phủ định thêm lần nữa. Mệnh đề điều kiện loại 1 dùng hiện tại: **is**."
+ },
+ {
+  "id": "p5-0026",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "We would hire more staff if our budget ___ larger.",
+  "choices": [
+   "were",
+   "is",
+   "had been",
+   "will be"
+  ],
+  "answer": 0,
+  "translation_vi": "Chúng tôi sẽ tuyển thêm nhân viên nếu ngân sách lớn hơn.",
+  "explain_vi": "Vế chính có *would hire* nên đây là điều kiện loại 2: **if + were** (dùng *were* cho mọi ngôi)."
+ },
+ {
+  "id": "p5-0027",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "In case the flight ___ delayed, the hotel will hold your room until midnight.",
+  "choices": [
+   "is",
+   "would be",
+   "will be",
+   "was being"
+  ],
+  "answer": 0,
+  "translation_vi": "Phòng khi chuyến bay bị hoãn, khách sạn sẽ giữ phòng cho quý khách đến nửa đêm.",
+  "explain_vi": "**In case** (phòng khi) theo quy tắc như *if*: dùng hiện tại đơn, không dùng *will*."
+ },
+ {
+  "id": "p5-0028",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional",
+   "structure"
+  ],
+  "prompt": "The order will be shipped tomorrow ___ payment is received today.",
+  "choices": [
+   "as long as",
+   "even though",
+   "in spite of",
+   "as soon"
+  ],
+  "answer": 0,
+  "translation_vi": "Đơn hàng sẽ được gửi đi vào ngày mai, miễn là hôm nay nhận được thanh toán.",
+  "explain_vi": "**As long as** = miễn là. *In spite of* phải đi với danh từ. *Even though* (mặc dù) thì sai nghĩa."
+ },
+ {
+  "id": "p5-0029",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "The manager had her assistant ___ the meeting room.",
+  "choices": [
+   "book",
+   "to book",
+   "booking",
+   "booked"
+  ],
+  "answer": 0,
+  "translation_vi": "Quản lý nhờ trợ lý đặt phòng họp.",
+  "explain_vi": "**Have + người + V nguyên mẫu** = nhờ ai làm gì. Trợ lý tự đi đặt phòng nên dùng **book**."
+ },
+ {
+  "id": "p5-0030",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "We need to get the air conditioner ___ before summer.",
+  "choices": [
+   "repairing",
+   "repaired",
+   "to repair",
+   "repair"
+  ],
+  "answer": 1,
+  "translation_vi": "Chúng ta cần cho người sửa máy lạnh trước mùa hè.",
+  "explain_vi": "**Get + vật + V3** = cho người ta sửa giúp. Máy lạnh **được** sửa: **repaired**."
+ },
+ {
+  "id": "p5-0031",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "The director got the IT team ___ the new system over the weekend.",
+  "choices": [
+   "to install",
+   "install",
+   "installed",
+   "installing"
+  ],
+  "answer": 0,
+  "translation_vi": "Giám đốc đã cho đội IT cài hệ thống mới vào cuối tuần.",
+  "explain_vi": "**Get + người + to V** (khác với *have + người + V*). Phải có **to**: *got the IT team to install*."
+ },
+ {
+  "id": "p5-0032",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "Mr. Lee had his car ___ while he attended the conference.",
+  "choices": [
+   "to wash",
+   "washing",
+   "washed",
+   "wash"
+  ],
+  "answer": 2,
+  "translation_vi": "Anh Lee cho người rửa xe trong lúc anh dự hội nghị.",
+  "explain_vi": "**Have + vật + V3**: xe **được** rửa, người khác rửa giùm. Đáp án là **washed**."
+ },
+ {
+  "id": "p5-0033",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "The new policy makes employees ___ more responsible for their schedules.",
+  "choices": [
+   "felt",
+   "feeling",
+   "feel",
+   "to feel"
+  ],
+  "answer": 2,
+  "translation_vi": "Chính sách mới khiến nhân viên thấy có trách nhiệm hơn với lịch làm việc của mình.",
+  "explain_vi": "**Make + người + V nguyên mẫu** (không có *to*): *makes employees feel*."
+ },
+ {
+  "id": "p5-0034",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "___ employee must wear an ID badge inside the building.",
+  "choices": [
+   "Every",
+   "Few",
+   "All",
+   "Most"
+  ],
+  "answer": 0,
+  "translation_vi": "Mọi nhân viên phải đeo thẻ nhân viên khi ở trong tòa nhà.",
+  "explain_vi": "Ở đây *employee* là danh từ số ít và động từ cũng số ít, nên dùng **Every**. Nếu dùng *All*, *Most*, *Few* thì phải là *employees*."
+ },
+ {
+  "id": "p5-0035",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "Only ___ of the applicants had experience in international sales.",
+  "choices": [
+   "a few",
+   "every",
+   "much",
+   "a little"
+  ],
+  "answer": 0,
+  "translation_vi": "Chỉ một vài ứng viên có kinh nghiệm bán hàng quốc tế.",
+  "explain_vi": "*Applicants* đếm được, số nhiều, nên dùng **a few**. Còn *a little* và *much* đi với danh từ không đếm được."
+ },
+ {
+  "id": "p5-0036",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "scope"
+  ],
+  "prompt": "The new model is ___ more efficient than the previous one.",
+  "choices": [
+   "very",
+   "much",
+   "more",
+   "most"
+  ],
+  "answer": 1,
+  "translation_vi": "Mẫu mới hiệu quả hơn nhiều so với mẫu trước.",
+  "explain_vi": "**Much + so sánh hơn** = hơn nhiều. Không ai nói *very more*."
+ },
+ {
+  "id": "p5-0037",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "scope",
+   "structure"
+  ],
+  "prompt": "Neither the manager nor the assistants ___ aware of the change.",
+  "choices": [
+   "were",
+   "was",
+   "has been",
+   "is"
+  ],
+  "answer": 0,
+  "translation_vi": "Cả quản lý lẫn các trợ lý đều không biết về thay đổi này.",
+  "explain_vi": "Với **Neither A nor B**, động từ chia theo B (danh từ gần nhất). Ở đây B là *the assistants* (số nhiều) nên dùng **were**."
+ },
+ {
+  "id": "p5-0038",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Please ___ out the attached form and return it by Friday.",
+  "choices": [
+   "make",
+   "fill",
+   "write",
+   "take"
+  ],
+  "answer": 1,
+  "translation_vi": "Vui lòng điền vào biểu mẫu đính kèm và gửi lại chậm nhất vào thứ Sáu.",
+  "explain_vi": "**Fill out a form** = điền vào biểu mẫu. Đây là cụm cố định trong văn phòng."
+ },
+ {
+  "id": "p5-0039",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "The company offers a generous ___ package, including health insurance.",
+  "choices": [
+   "profits",
+   "benefits",
+   "interests",
+   "savings"
+  ],
+  "answer": 1,
+  "translation_vi": "Công ty có gói phúc lợi hậu hĩnh, bao gồm cả bảo hiểm y tế.",
+  "explain_vi": "**Benefits package** = gói phúc lợi (bảo hiểm, nghỉ phép…). *Profits* là lợi nhuận của công ty."
+ },
+ {
+  "id": "p5-0040",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "All staff are required to attend the ___ session on the new software.",
+  "choices": [
+   "learning",
+   "training",
+   "studying",
+   "teaching"
+  ],
+  "answer": 1,
+  "translation_vi": "Toàn bộ nhân viên bắt buộc phải dự buổi đào tạo về phần mềm mới.",
+  "explain_vi": "**Training session** = buổi đào tạo nội bộ. Trong môi trường công sở, người ta dùng *training*, không dùng *teaching*."
+ },
+ {
+  "id": "p5-0041",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Our company will ___ a press conference to announce the merger.",
+  "choices": [
+   "take",
+   "do",
+   "hold",
+   "make"
+  ],
+  "answer": 2,
+  "translation_vi": "Công ty chúng tôi sẽ tổ chức họp báo để công bố việc sáp nhập.",
+  "explain_vi": "**Hold a conference / meeting** = tổ chức hội nghị, cuộc họp. Không dùng *make a conference*."
+ },
+ {
+  "id": "p5-0042",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Due to high ___, the store will stay open until 10 p.m. this week.",
+  "choices": [
+   "demand",
+   "request",
+   "order",
+   "need"
+  ],
+  "answer": 0,
+  "translation_vi": "Do nhu cầu cao, tuần này cửa hàng sẽ mở cửa đến 10 giờ tối.",
+  "explain_vi": "**High demand** = nhu cầu cao (của thị trường). *Request* là một lời đề nghị cụ thể."
+ },
+ {
+  "id": "p5-0043",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Mr. Park was ___ to regional manager after five years with the firm.",
+  "choices": [
+   "promoted",
+   "increased",
+   "grown",
+   "raised"
+  ],
+  "answer": 0,
+  "translation_vi": "Anh Park được thăng chức lên quản lý khu vực sau năm năm làm ở công ty.",
+  "explain_vi": "**Be promoted to** = được thăng chức lên. *Raise* dùng cho lương (*a pay raise*), không dùng cho chức vụ."
+ },
+ {
+  "id": "p5-0044",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "The ___ for submitting expense reports is the fifth of each month.",
+  "choices": [
+   "deadline",
+   "period",
+   "limit",
+   "timeline"
+  ],
+  "answer": 0,
+  "translation_vi": "Hạn chót nộp báo cáo chi phí là ngày mùng 5 hằng tháng.",
+  "explain_vi": "**Deadline** = hạn chót, là một mốc ngày cụ thể. *Timeline* là cả tiến trình, *period* là một khoảng thời gian."
+ },
+ {
+  "id": "p5-0045",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Please keep your ___ as proof of purchase.",
+  "choices": [
+   "receipt",
+   "recipe",
+   "receiver",
+   "reception"
+  ],
+  "answer": 0,
+  "translation_vi": "Vui lòng giữ hóa đơn làm bằng chứng mua hàng.",
+  "explain_vi": "**Receipt** = hóa đơn, biên lai. Cẩn thận vì *recipe* (công thức nấu ăn) và *reception* (lễ tân) nhìn rất giống."
+ },
+ {
+  "id": "p5-0046",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Employees can ___ travel expenses by submitting receipts to the finance office.",
+  "choices": [
+   "demand",
+   "require",
+   "claim",
+   "ask"
+  ],
+  "answer": 2,
+  "translation_vi": "Nhân viên có thể đề nghị hoàn chi phí công tác bằng cách nộp hóa đơn cho phòng tài chính.",
+  "explain_vi": "**Claim expenses** = làm thủ tục đòi hoàn chi phí công tác. *Demand* mang nghĩa đòi một cách gay gắt."
+ },
+ {
+  "id": "p5-0047",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab",
+   "structure"
+  ],
+  "prompt": "We apologize for any ___ caused by the temporary closure.",
+  "choices": [
+   "inconveniently",
+   "inconvenient",
+   "convenience",
+   "inconvenience"
+  ],
+  "answer": 3,
+  "translation_vi": "Chúng tôi xin lỗi vì mọi bất tiện do việc tạm đóng cửa gây ra.",
+  "explain_vi": "Sau *any* cần một danh từ: **inconvenience** (sự bất tiện). Đây là câu xin lỗi kinh điển trong các thông báo."
+ },
+ {
+  "id": "p5-0048",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "The new factory will help us ___ the growing demand for electric bikes.",
+  "choices": [
+   "join",
+   "gather",
+   "meet",
+   "contact"
+  ],
+  "answer": 2,
+  "translation_vi": "Nhà máy mới sẽ giúp chúng tôi đáp ứng nhu cầu ngày càng tăng về xe đạp điện.",
+  "explain_vi": "**Meet the demand** = **đáp ứng** nhu cầu. Đây là nghĩa công sở, không phải nghĩa *gặp*."
+ },
+ {
+  "id": "p5-0049",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "Visitors must ___ the safety rules at all times.",
+  "choices": [
+   "watch",
+   "see",
+   "observe",
+   "look"
+  ],
+  "answer": 2,
+  "translation_vi": "Khách tham quan phải luôn tuân thủ các quy định an toàn.",
+  "explain_vi": "**Observe the rules** = **tuân thủ** quy định, không phải *quan sát*. Đây là nghĩa công sở hay bị bỏ sót."
+ },
+ {
+  "id": "p5-0050",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "The CEO will ___ shareholders' concerns at the annual meeting.",
+  "choices": [
+   "tell",
+   "say",
+   "speak",
+   "address"
+  ],
+  "answer": 3,
+  "translation_vi": "CEO sẽ giải đáp những lo ngại của cổ đông tại cuộc họp thường niên.",
+  "explain_vi": "**Address concerns** = **giải quyết, trả lời** các mối lo ngại, không phải *địa chỉ*. *Speak* cần *to/about* mới đi được với tân ngữ."
+ },
+ {
+  "id": "p5-0051",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "Sales figures for the third ___ were higher than expected.",
+  "choices": [
+   "quarter",
+   "fourth",
+   "piece",
+   "part"
+  ],
+  "answer": 0,
+  "translation_vi": "Doanh số quý 3 cao hơn dự kiến.",
+  "explain_vi": "**Quarter** = **quý** (3 tháng). *The third quarter* là quý 3."
+ },
+ {
+  "id": "p5-0052",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "polysemy",
+   "structure"
+  ],
+  "prompt": "The manager asked us to ___ the issue at the next meeting.",
+  "choices": [
+   "rise",
+   "arise",
+   "raise",
+   "grow"
+  ],
+  "answer": 2,
+  "translation_vi": "Quản lý bảo chúng tôi nêu vấn đề này ra ở cuộc họp tới.",
+  "explain_vi": "**Raise an issue** = **nêu** vấn đề ra. *Rise* và *arise* là nội động từ, không có tân ngữ đi kèm."
+ },
+ {
+  "id": "p5-0053",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "The company will ___ the costs of your relocation.",
+  "choices": [
+   "protect",
+   "cover",
+   "hide",
+   "close"
+  ],
+  "answer": 1,
+  "translation_vi": "Công ty sẽ chi trả chi phí chuyển chỗ ở của bạn.",
+  "explain_vi": "**Cover the costs** = **chi trả** chi phí, không phải *che đậy*."
+ },
+ {
+  "id": "p5-0054",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "The receptionist will ___ your call to the right department.",
+  "choices": [
+   "direct",
+   "show",
+   "bring",
+   "lead"
+  ],
+  "answer": 0,
+  "translation_vi": "Lễ tân sẽ chuyển cuộc gọi của bạn đến đúng phòng ban.",
+  "explain_vi": "**Direct a call** = **chuyển** cuộc gọi đến đúng nơi. *Direct* ở đây là động từ, không phải tính từ *trực tiếp*."
+ },
+ {
+  "id": "p5-0055",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "The two companies signed an ___ to share research facilities.",
+  "choices": [
+   "agreeably",
+   "agreeable",
+   "agreement",
+   "agree"
+  ],
+  "answer": 2,
+  "translation_vi": "Hai công ty đã ký thỏa thuận dùng chung cơ sở nghiên cứu.",
+  "explain_vi": "Sau mạo từ *an* cần một danh từ: **agreement** (thỏa thuận)."
+ },
+ {
+  "id": "p5-0056",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "Ms. Nguyen handled the client's complaint very ___.",
+  "choices": [
+   "professionally",
+   "professionalism",
+   "profession",
+   "professional"
+  ],
+  "answer": 0,
+  "translation_vi": "Chị Nguyễn đã xử lý lời phàn nàn của khách hàng rất chuyên nghiệp.",
+  "explain_vi": "Cần một trạng từ để bổ nghĩa cho động từ *handled*: **professionally**."
+ },
+ {
+  "id": "p5-0057",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "The seminar has been postponed ___ the speaker's illness.",
+  "choices": [
+   "although",
+   "because of",
+   "because",
+   "despite"
+  ],
+  "answer": 1,
+  "translation_vi": "Buổi hội thảo đã bị hoãn vì diễn giả bị ốm.",
+  "explain_vi": "Phía sau là cụm danh từ *the speaker's illness* nên dùng **because of**. *Because* thì cần cả một mệnh đề."
+ },
+ {
+  "id": "p5-0058",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "___ the heavy rain, the outdoor event attracted over 500 visitors.",
+  "choices": [
+   "Although",
+   "Because",
+   "However",
+   "Despite"
+  ],
+  "answer": 3,
+  "translation_vi": "Dù mưa to, sự kiện ngoài trời vẫn thu hút hơn 500 khách.",
+  "explain_vi": "Phía sau là cụm danh từ, và hai vế ngược nghĩa nhau (mưa to nhưng vẫn đông khách), nên dùng **Despite**."
+ },
+ {
+  "id": "p5-0059",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "scope"
+  ],
+  "prompt": "Please submit your report ___ Friday at the latest.",
+  "choices": [
+   "by",
+   "until",
+   "since",
+   "within"
+  ],
+  "answer": 0,
+  "translation_vi": "Vui lòng nộp báo cáo chậm nhất vào thứ Sáu.",
+  "explain_vi": "**By + thời điểm** = **chậm nhất là**. *Until* (cho đến khi) dùng cho việc kéo dài liên tục."
+ },
+ {
+  "id": "p5-0060",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "Mr. Hoang, ___ joined the company last month, will lead the new project.",
+  "choices": [
+   "whom",
+   "whose",
+   "who",
+   "which"
+  ],
+  "answer": 2,
+  "translation_vi": "Anh Hoàng, người mới vào công ty tháng trước, sẽ dẫn dắt dự án mới.",
+  "explain_vi": "Chỗ trống chỉ người và làm chủ ngữ cho *joined*, nên dùng **who**."
+ },
+ {
+  "id": "p5-0061",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "By the time the CEO arrives, the team ___ the presentation.",
+  "choices": [
+   "finished",
+   "has finished",
+   "will finish",
+   "will have finished"
+  ],
+  "answer": 3,
+  "translation_vi": "Đến lúc CEO tới thì nhóm đã làm xong bài thuyết trình rồi.",
+  "explain_vi": "**By the time + hiện tại** thì vế chính dùng tương lai hoàn thành: **will have finished** (đã xong trước lúc CEO đến)."
+ },
+ {
+  "id": "p5-0062",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "The manager asked ___ to double-check the figures before the meeting.",
+  "choices": [
+   "ours",
+   "us",
+   "our",
+   "we"
+  ],
+  "answer": 1,
+  "translation_vi": "Quản lý bảo chúng tôi kiểm tra lại các số liệu trước cuộc họp.",
+  "explain_vi": "Sau động từ *asked* cần tân ngữ: **us**."
+ },
+ {
+  "id": "p5-0063",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "The office will be closed ___ December 24 to January 2.",
+  "choices": [
+   "between",
+   "during",
+   "since",
+   "from"
+  ],
+  "answer": 3,
+  "translation_vi": "Văn phòng sẽ đóng cửa từ ngày 24/12 đến ngày 2/1.",
+  "explain_vi": "**From … to …** = từ ngày … đến ngày … *Between* thì phải đi với *and*."
+ },
+ {
+  "id": "p5-0064",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The quarterly results ___ at tomorrow's shareholder meeting.",
+  "choices": [
+   "are announcing",
+   "will announce",
+   "announced",
+   "will be announced"
+  ],
+  "answer": 3,
+  "translation_vi": "Kết quả quý sẽ được công bố tại cuộc họp cổ đông ngày mai.",
+  "explain_vi": "Kết quả **được** công bố chứ không tự công bố. Có *tomorrow* nên dùng bị động tương lai: **will be + V3**."
+ },
+ {
+  "id": "p5-0065",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Our technicians ___ the equipment every six months.",
+  "choices": [
+   "inspection",
+   "inspect",
+   "inspected by",
+   "are inspected"
+  ],
+  "answer": 1,
+  "translation_vi": "Kỹ thuật viên của chúng tôi kiểm tra thiết bị sáu tháng một lần.",
+  "explain_vi": "Kỹ thuật viên **tự** kiểm tra, phía sau có tân ngữ *the equipment*, nên dùng chủ động. *Every six months* là việc lặp lại nên dùng hiện tại đơn: **inspect**."
+ },
+ {
+  "id": "p5-0066",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Sales of the new phone are expected ___ by 20 percent next year.",
+  "choices": [
+   "rising",
+   "to be risen",
+   "to rise",
+   "rise"
+  ],
+  "answer": 2,
+  "translation_vi": "Doanh số điện thoại mới được dự kiến sẽ tăng 20% vào năm sau.",
+  "explain_vi": "**Be expected to + V** = được dự kiến sẽ. *Rise* (tăng) là nội động từ nên không có dạng bị động: *to be risen* sai."
+ },
+ {
+  "id": "p5-0067",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Lunch ___ in the cafeteria on the second floor.",
+  "choices": [
+   "is serving",
+   "will be served",
+   "serves",
+   "will serve"
+  ],
+  "answer": 1,
+  "translation_vi": "Bữa trưa sẽ được phục vụ ở căng tin tầng hai.",
+  "explain_vi": "Bữa trưa **được** phục vụ, nó không tự phục vụ ai. Dùng bị động: **will be served**."
+ },
+ {
+  "id": "p5-0068",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "The candidates who ___ for the second interview will be contacted by e-mail.",
+  "choices": [
+   "have selected",
+   "are selecting",
+   "have been selected",
+   "select"
+  ],
+  "answer": 2,
+  "translation_vi": "Những ứng viên được chọn vào vòng phỏng vấn thứ hai sẽ được liên hệ qua e-mail.",
+  "explain_vi": "Ứng viên **được** chọn vào vòng hai, không phải tự đi chọn. Dùng bị động: **have been selected**."
+ },
+ {
+  "id": "p5-0069",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Mr. Vo ___ the new branch in Can Tho since last June.",
+  "choices": [
+   "is managed",
+   "has managed",
+   "has been managed",
+   "managing"
+  ],
+  "answer": 1,
+  "translation_vi": "Anh Võ đã quản lý chi nhánh mới ở Cần Thơ từ tháng Sáu năm ngoái.",
+  "explain_vi": "Anh Võ **tự** quản lý chi nhánh (có tân ngữ *the new branch*) nên dùng chủ động. Có *since* nên dùng hiện tại hoàn thành: **has managed**."
+ },
+ {
+  "id": "p5-0070",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "voice"
+  ],
+  "prompt": "Several complaints ___ about the noise from the construction site.",
+  "choices": [
+   "are receiving",
+   "have received",
+   "receive",
+   "have been received"
+  ],
+  "answer": 3,
+  "translation_vi": "Công ty đã nhận được một số lời phàn nàn về tiếng ồn từ công trường.",
+  "explain_vi": "Lời phàn nàn **được** (công ty) nhận, chứ không tự nhận cái gì. Dùng bị động: **have been received**."
+ },
+ {
+  "id": "p5-0071",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "prompt": "___ the recent drop in sales, the company has decided to cut its advertising budget.",
+  "choices": [
+   "Giving",
+   "Gave",
+   "Give",
+   "Given"
+  ],
+  "answer": 3,
+  "translation_vi": "Xét đến việc doanh số giảm gần đây, công ty đã quyết định cắt ngân sách quảng cáo.",
+  "explain_vi": "**Given + danh từ** = xét đến, vì. Đây là cấu trúc đầu câu nằm trong danh sách điểm yếu của bạn."
+ },
+ {
+  "id": "p5-0072",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "prompt": "___ the meeting, all participants will receive a copy of the minutes.",
+  "choices": [
+   "Followed",
+   "To follow",
+   "Following",
+   "Follows"
+  ],
+  "answer": 2,
+  "translation_vi": "Sau cuộc họp, mọi người tham dự sẽ nhận được một bản biên bản.",
+  "explain_vi": "**Following + danh từ** = sau (khi). Không phải *theo dõi*. Còn *minutes* ở đây là **biên bản** cuộc họp, không phải *phút*."
+ },
+ {
+  "id": "p5-0073",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "conditional"
+  ],
+  "prompt": "___ you need further assistance, please call our hotline.",
+  "choices": [
+   "Should",
+   "Would",
+   "Had",
+   "Were"
+  ],
+  "answer": 0,
+  "translation_vi": "Nếu quý khách cần hỗ trợ thêm, vui lòng gọi đường dây nóng.",
+  "explain_vi": "**Should you need** = *If you need*. Mẫu này rất hay gặp ở cuối thư và thông báo."
+ },
+ {
+  "id": "p5-0074",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "prompt": "Under no circumstances ___ share their passwords with others.",
+  "choices": [
+   "employees should",
+   "employees",
+   "should employees",
+   "should"
+  ],
+  "answer": 2,
+  "translation_vi": "Trong bất kỳ trường hợp nào, nhân viên cũng không được chia sẻ mật khẩu với người khác.",
+  "explain_vi": "**Under no circumstances** (trong bất kỳ trường hợp nào cũng không) đứng đầu câu thì phải đảo ngữ: **should employees share**."
+ },
+ {
+  "id": "p5-0075",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener",
+   "voice"
+  ],
+  "prompt": "___ by the board, the proposal will be sent to all departments.",
+  "choices": [
+   "Once approving",
+   "Once approved",
+   "Once it approves",
+   "Once approve"
+  ],
+  "answer": 1,
+  "translation_vi": "Sau khi được hội đồng quản trị duyệt, đề xuất sẽ được gửi đến mọi phòng ban.",
+  "explain_vi": "Đề xuất **được** hội đồng duyệt, nên dùng rút gọn bị động: **Once approved** = *Once it is approved*."
+ },
+ {
+  "id": "p5-0076",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "disguised-opener"
+  ],
+  "prompt": "Never before ___ so many orders in a single week.",
+  "choices": [
+   "the company received",
+   "had the company received",
+   "received the company",
+   "the company had received"
+  ],
+  "answer": 1,
+  "translation_vi": "Chưa bao giờ công ty nhận được nhiều đơn hàng như vậy chỉ trong một tuần.",
+  "explain_vi": "**Never before** đứng đầu câu thì phải đảo ngữ: **had + S + V3**."
+ },
+ {
+  "id": "p5-0077",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "If the weather ___ bad tomorrow, the company picnic will be postponed.",
+  "choices": [
+   "would be",
+   "will be",
+   "is",
+   "was"
+  ],
+  "answer": 2,
+  "translation_vi": "Nếu ngày mai thời tiết xấu, buổi dã ngoại của công ty sẽ bị hoãn.",
+  "explain_vi": "Đây là điều kiện loại 1: **If + hiện tại đơn**, dù đang nói về ngày mai. Không dùng *will* sau *if*."
+ },
+ {
+  "id": "p5-0078",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "If we had hired more staff last year, we ___ these orders now.",
+  "choices": [
+   "could handle",
+   "will handle",
+   "can handle",
+   "could have handled"
+  ],
+  "answer": 0,
+  "translation_vi": "Nếu năm ngoái chúng tôi tuyển thêm người thì giờ đã xử lý được những đơn hàng này.",
+  "explain_vi": "Đây là điều kiện **hỗn hợp**: vế *if* nói về quá khứ (*last year*), vế chính nói về hiện tại (*now*), nên dùng **could + V**."
+ },
+ {
+  "id": "p5-0079",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "You will receive a 10 percent discount ___ you pay in cash.",
+  "choices": [
+   "if",
+   "so that",
+   "unless",
+   "although"
+  ],
+  "answer": 0,
+  "translation_vi": "Quý khách sẽ được giảm 10% nếu trả bằng tiền mặt.",
+  "explain_vi": "Trả tiền mặt là **điều kiện** để được giảm giá, nên dùng **if**. *Unless* sẽ thành *nếu không trả tiền mặt*, ngược nghĩa."
+ },
+ {
+  "id": "p5-0080",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "conditional",
+   "disguised-opener"
+  ],
+  "prompt": "___ the bad weather, the shipment would have arrived on Monday.",
+  "choices": [
+   "Except",
+   "Without that",
+   "But for",
+   "Unless"
+  ],
+  "answer": 2,
+  "translation_vi": "Nếu không vì thời tiết xấu, lô hàng đã đến vào thứ Hai.",
+  "explain_vi": "**But for + danh từ** = nếu không vì, đi với *would have*. *Unless* thì cần cả một mệnh đề phía sau."
+ },
+ {
+  "id": "p5-0081",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "conditional"
+  ],
+  "prompt": "The contract will be cancelled ___ the supplier fails to deliver on time.",
+  "choices": [
+   "despite",
+   "if",
+   "whether",
+   "unless"
+  ],
+  "answer": 1,
+  "translation_vi": "Hợp đồng sẽ bị hủy nếu nhà cung cấp không giao hàng đúng hạn.",
+  "explain_vi": "Phía sau đã có *fails to* (không làm được), nên dùng **if**. Nếu dùng *unless* thì thành phủ định hai lần, ngược nghĩa."
+ },
+ {
+  "id": "p5-0082",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "We had the brochures ___ by a professional designer.",
+  "choices": [
+   "design",
+   "to design",
+   "designing",
+   "designed"
+  ],
+  "answer": 3,
+  "translation_vi": "Chúng tôi đã thuê một nhà thiết kế chuyên nghiệp thiết kế tờ rơi.",
+  "explain_vi": "**Have + vật + V3**: tờ rơi **được** người khác thiết kế giùm, nên dùng **designed**."
+ },
+ {
+  "id": "p5-0083",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "The supervisor let the new employees ___ early on Friday.",
+  "choices": [
+   "to leave",
+   "leaving",
+   "left",
+   "leave"
+  ],
+  "answer": 3,
+  "translation_vi": "Giám sát cho nhân viên mới về sớm vào thứ Sáu.",
+  "explain_vi": "**Let + người + V nguyên mẫu** (không có *to*) = cho phép ai làm gì."
+ },
+ {
+  "id": "p5-0084",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "causative"
+  ],
+  "prompt": "You should have your contract ___ by a lawyer before signing it.",
+  "choices": [
+   "checking",
+   "checked",
+   "check",
+   "to check"
+  ],
+  "answer": 1,
+  "translation_vi": "Bạn nên nhờ luật sư xem lại hợp đồng trước khi ký.",
+  "explain_vi": "**Have + vật + V3**: hợp đồng **được** luật sư xem giùm, nên dùng **checked**."
+ },
+ {
+  "id": "p5-0085",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "causative",
+   "structure"
+  ],
+  "prompt": "The manager asked the staff ___ the storage room before the inspection.",
+  "choices": [
+   "cleaned",
+   "to clean",
+   "clean",
+   "cleaning"
+  ],
+  "answer": 1,
+  "translation_vi": "Quản lý yêu cầu nhân viên dọn kho trước đợt kiểm tra.",
+  "explain_vi": "**Ask + người + to V** = yêu cầu ai làm gì. Khác với *have / let / make*, ở đây phải có **to**."
+ },
+ {
+  "id": "p5-0086",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "Our firm will ___ a new advertising campaign in April.",
+  "choices": [
+   "throw",
+   "launch",
+   "fire",
+   "shoot"
+  ],
+  "answer": 1,
+  "translation_vi": "Công ty chúng tôi sẽ tung ra chiến dịch quảng cáo mới vào tháng Tư.",
+  "explain_vi": "**Launch a campaign / product** = **tung ra** chiến dịch, sản phẩm. Không phải nghĩa *phóng tên lửa*. Còn *firm* ở đây là **công ty**."
+ },
+ {
+  "id": "p5-0087",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "Sales of winter clothing tend to ___ in early spring.",
+  "choices": [
+   "decline",
+   "refuse",
+   "deny",
+   "reject"
+  ],
+  "answer": 0,
+  "translation_vi": "Doanh số quần áo mùa đông thường sụt giảm vào đầu xuân.",
+  "explain_vi": "**Decline** ở đây nghĩa là **sụt giảm**, không phải *từ chối*. *Refuse*, *reject*, *deny* đều cần tân ngữ và mang nghĩa từ chối."
+ },
+ {
+  "id": "p5-0088",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "The manufacturer decided to ___ 5,000 heaters because of a safety problem.",
+  "choices": [
+   "remember",
+   "recollect",
+   "recall",
+   "remind"
+  ],
+  "answer": 2,
+  "translation_vi": "Nhà sản xuất quyết định thu hồi 5.000 máy sưởi vì lỗi an toàn.",
+  "explain_vi": "**Recall a product** = **thu hồi** sản phẩm lỗi, không phải *nhớ lại*."
+ },
+ {
+  "id": "p5-0089",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "Mr. Dang has been with the ___ for over ten years.",
+  "choices": [
+   "firm",
+   "strong",
+   "solid",
+   "hard"
+  ],
+  "answer": 0,
+  "translation_vi": "Anh Đặng đã làm ở công ty hơn mười năm.",
+  "explain_vi": "Sau *the* cần một danh từ. **Firm** ở đây là danh từ = **công ty**, không phải tính từ *chắc chắn*."
+ },
+ {
+  "id": "p5-0090",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "polysemy"
+  ],
+  "prompt": "The warranty does not ___ damage caused by water.",
+  "choices": [
+   "protect",
+   "cover",
+   "hide",
+   "wrap"
+  ],
+  "answer": 1,
+  "translation_vi": "Chế độ bảo hành không bao gồm hư hỏng do nước.",
+  "explain_vi": "Bảo hành **cover** (bao gồm, chi trả) một loại hư hỏng nào đó. *Protect damage* là sai nghĩa."
+ },
+ {
+  "id": "p5-0091",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Please ___ your seat at least 24 hours before departure.",
+  "choices": [
+   "preserve",
+   "reserve",
+   "observe",
+   "deserve"
+  ],
+  "answer": 1,
+  "translation_vi": "Vui lòng đặt chỗ ít nhất 24 tiếng trước giờ khởi hành.",
+  "explain_vi": "**Reserve** = đặt trước (chỗ, bàn, phòng). *Preserve* (bảo tồn), *deserve* (xứng đáng) nhìn rất giống."
+ },
+ {
+  "id": "p5-0092",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "The company plans to ___ 50 new workers for its new factory.",
+  "choices": [
+   "rent",
+   "hire",
+   "lend",
+   "borrow"
+  ],
+  "answer": 1,
+  "translation_vi": "Công ty dự định tuyển 50 công nhân mới cho nhà máy mới.",
+  "explain_vi": "**Hire** = tuyển, thuê người. *Rent* dùng cho thuê nhà, xe, không dùng cho người."
+ },
+ {
+  "id": "p5-0093",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "Interested candidates should send their résumé to the human ___ department.",
+  "choices": [
+   "resources",
+   "relations",
+   "rights",
+   "powers"
+  ],
+  "answer": 0,
+  "translation_vi": "Ứng viên quan tâm nên gửi sơ yếu lý lịch đến phòng nhân sự.",
+  "explain_vi": "**Human resources (HR)** = phòng nhân sự. Đây là cụm cố định."
+ },
+ {
+  "id": "p5-0094",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "vocab"
+  ],
+  "prompt": "All visitors must ___ at the front desk upon arrival.",
+  "choices": [
+   "register",
+   "enroll",
+   "subscribe",
+   "apply"
+  ],
+  "answer": 0,
+  "translation_vi": "Mọi khách đến đều phải đăng ký ở quầy lễ tân khi tới nơi.",
+  "explain_vi": "**Register** = đăng ký, ghi danh (khi đến nơi). *Enroll* dùng cho khóa học, *subscribe* dùng cho dịch vụ."
+ },
+ {
+  "id": "p5-0095",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "vocab",
+   "structure"
+  ],
+  "prompt": "The store offers free ___ on orders over 500,000 dong.",
+  "choices": [
+   "delivery",
+   "delivered",
+   "deliverer",
+   "deliver"
+  ],
+  "answer": 0,
+  "translation_vi": "Cửa hàng miễn phí giao hàng cho đơn trên 500.000 đồng.",
+  "explain_vi": "Sau tính từ *free* cần một danh từ: **delivery** (việc giao hàng). *Deliverer* là người giao hàng, sai nghĩa."
+ },
+ {
+  "id": "p5-0096",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "scope"
+  ],
+  "prompt": "The renovation should be completed ___ the end of the year.",
+  "choices": [
+   "until",
+   "by",
+   "for",
+   "since"
+  ],
+  "answer": 1,
+  "translation_vi": "Việc cải tạo phải xong chậm nhất vào cuối năm.",
+  "explain_vi": "**By + mốc thời gian** = **chậm nhất là**. *Until* đi với việc kéo dài liên tục, không đi với *be completed*."
+ },
+ {
+  "id": "p5-0097",
+  "part": "part5",
+  "level": "B2",
+  "tags": [
+   "scope",
+   "structure"
+  ],
+  "prompt": "Profits this year were ___ higher than we had predicted.",
+  "choices": [
+   "considerable",
+   "consider",
+   "consideration",
+   "considerably"
+  ],
+  "answer": 3,
+  "translation_vi": "Lợi nhuận năm nay cao hơn đáng kể so với dự đoán của chúng tôi.",
+  "explain_vi": "Đứng trước so sánh hơn *higher* cần một trạng từ chỉ mức độ: **considerably** (đáng kể). Cách dùng giống *much higher*."
+ },
+ {
+  "id": "p5-0098",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "The manager, ___ office is on the third floor, will meet you at 2 p.m.",
+  "choices": [
+   "whom",
+   "which",
+   "who",
+   "whose"
+  ],
+  "answer": 3,
+  "translation_vi": "Quản lý, người có văn phòng ở tầng ba, sẽ gặp bạn lúc 2 giờ chiều.",
+  "explain_vi": "Văn phòng là **của** quản lý, nên dùng **whose + danh từ**."
+ },
+ {
+  "id": "p5-0099",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "Neither the printer ___ the scanner is working this morning.",
+  "choices": [
+   "or",
+   "but",
+   "and",
+   "nor"
+  ],
+  "answer": 3,
+  "translation_vi": "Sáng nay cả máy in lẫn máy quét đều không hoạt động.",
+  "explain_vi": "**Neither … nor …** = cả hai đều không. Đây là cặp cố định, không dùng *or*."
+ },
+ {
+  "id": "p5-0100",
+  "part": "part5",
+  "level": "B1",
+  "tags": [
+   "structure"
+  ],
+  "prompt": "The training will take place ___ Monday morning.",
+  "choices": [
+   "at",
+   "on",
+   "in",
+   "by"
+  ],
+  "answer": 1,
+  "translation_vi": "Buổi đào tạo sẽ diễn ra vào sáng thứ Hai.",
+  "explain_vi": "Dùng **on** trước thứ và ngày cụ thể, kể cả *Monday morning*. Còn *in the morning* (không có thứ) thì dùng *in*."
+ }
+]

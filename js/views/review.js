@@ -61,7 +61,7 @@ export function mountReview(root, { deck, cards, today, config, startId, onSave 
         ${choiceList(choices, picked)}
         ${picked == null ? `<p class="answer-hint key-hint mono">Phím 1–4 để chọn</p>` : ""}
         ${picked != null ? `<p class="feedback" role="status">${feedback(choices[picked])}</p>${backBlock(entry, false)}
-          <button type="button" class="primary" data-action="next">Thẻ tiếp <span class="mono">Enter</span>${arrow}</button>` : ""}`;
+          <button type="button" class="primary" data-action="next">Thẻ tiếp <span class="mono key-hint">Enter</span>${arrow}</button>` : ""}`;
     } else if (phase === "front") {
       answer = `
         <p class="answer-hint">Tự nhớ nghĩa công sở trong đầu, rồi lật thẻ kiểm tra.</p>

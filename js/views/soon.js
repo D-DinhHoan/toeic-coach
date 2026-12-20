@@ -1,9 +1,4 @@
 const SOON = {
-  reading: {
-    title: "Reading",
-    body: "Part 5, 6, 7 chấm tự động, có giải thích tiếng Việt. Dịch câu thì có AI trên laptop chấm.",
-    items: [["Part 5 · 60 câu", "T8"], ["Part 6 · 8 đoạn, Part 7 · 12 bài", "T9"], ["Dịch câu · 80 câu", "T10"]]
-  },
   listening: {
     title: "Listening",
     body: "Nghe Part 2, 3, 4 bằng giọng đọc của máy, chọn được giọng Mỹ, Anh, Úc và tốc độ.",

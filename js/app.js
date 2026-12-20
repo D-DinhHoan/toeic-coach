@@ -1,9 +1,10 @@
 import { daysUntil } from "./mastery.js";
-import { loadState, todayIso, saveLocalCards, loadLocalCards, clearLocalCards } from "./state.js";
-import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveCard } from "./store.js";
+import { loadState, todayIso, saveLocal, loadLocal, clearLocal } from "./state.js";
+import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc } from "./store.js";
 import { loadContent } from "./content.js";
 import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
+import { mountReading } from "./views/reading.js";
 import { renderSoon, SOON_ROUTES } from "./views/soon.js";
 
 const config = self.APP_CONFIG;
@@ -12,20 +13,20 @@ const today = todayIso();
 const isDemo = new URLSearchParams(location.search).has("demo");
 const device = matchMedia("(min-width: 1024px)").matches ? "laptop" : "phone";
 let state = loadState(isDemo, today);
-let deck = [];
+let content = { deck: [], part5: [] };
 let account = { status: isDemo || !config.FIREBASE ? "local" : "loading", online: navigator.onLine };
 let unmount = null;
 
 function parseRoute() {
   const [route, param] = location.hash.replace(/^#\/?/, "").split("/");
-  return { route: route === "quick" || route === "review" || SOON_ROUTES.includes(route) ? route : "quick", param };
+  return { route: ["quick", "review", "reading"].includes(route) || SOON_ROUTES.includes(route) ? route : "quick", param };
 }
 
-function persistCard(id, card) {
-  state.cards[id] = card;
+function persist(kind, id, data) {
+  state[kind][id] = data;
   if (state.demo) return;
-  if (account.status === "signed-in") saveCard(account.uid, id, card);
-  else saveLocalCards(state.cards);
+  if (account.status === "signed-in") saveDoc(account.uid, kind, id, data);
+  else saveLocal(kind, state[kind]);
 }
 
 function render() {
@@ -37,10 +38,12 @@ function render() {
     else link.removeAttribute("aria-current");
   });
   if (route === "quick") {
-    view.innerHTML = renderQuick({ deck, state, today, config, account });
+    view.innerHTML = renderQuick({ deck: content.deck, state, today, config, account });
     settleQuick(view);
   } else if (route === "review") {
-    unmount = mountReview(view, { deck, cards: state.cards, today, config, startId: param, onSave: persistCard });
+    unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
+  } else if (route === "reading") {
+    unmount = mountReading(view, { part: param, items: content.part5, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else {
     view.innerHTML = renderSoon(route);
   }
@@ -62,18 +65,19 @@ async function connectStore() {
       return render();
     }
     markDay(user.uid, today, device);
-    const progress = await loadProgress(user.uid).catch(() => ({ cards: {}, days: 1 }));
-    const local = loadLocalCards();
-    for (const [id, card] of Object.entries(local)) {
-      if (!progress.cards[id]) {
-        progress.cards[id] = card;
-        saveCard(user.uid, id, card);
+    const progress = await loadProgress(user.uid).catch(() => ({ cards: {}, attempts: {}, days: 1 }));
+    for (const kind of ["cards", "attempts"]) {
+      for (const [id, data] of Object.entries(loadLocal(kind))) {
+        if (!progress[kind][id]) {
+          progress[kind][id] = data;
+          saveDoc(user.uid, kind, id, data);
+        }
       }
+      clearLocal(kind);
     }
-    clearLocalCards();
-    state = { ...loadState(false, today), cards: progress.cards };
+    state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts };
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, progress.days), online: navigator.onLine };
-    if (parseRoute().route !== "review") render();
+    if (!["review", "reading"].includes(parseRoute().route) || !parseRoute().param) render();
   });
 }
 
@@ -98,7 +102,7 @@ async function start() {
   document.getElementById("countdown").textContent = `${daysUntil(config.EXAM_DATE, today)} ngày · ${config.TARGET_SCORE}+`;
   if (isDemo) document.querySelector(".top").insertAdjacentHTML("beforeend", `<span class="demo-flag mono">Dữ liệu mẫu</span>`);
   try {
-    deck = (await loadContent()).deck;
+    content = await loadContent();
   } catch {
     view.innerHTML = `<section class="soon"><p>Chưa tải được bài học. Kiểm tra mạng rồi mở lại app nha.</p></section>`;
     return;
