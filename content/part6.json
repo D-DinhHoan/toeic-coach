@@ -1,0 +1,612 @@
+[
+ {
+  "id": "p6-0001",
+  "part": "part6",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "E-mail",
+    "text": "To: All staff\nFrom: Facilities Department\nSubject: Office renovation\n\nDear colleagues,\n\nThe renovation of the third floor [1] next Monday and is expected to last two weeks. During this period, staff working on the third floor will be moved to the meeting rooms on the first floor. [2] Please pack your personal items in the boxes provided by Friday afternoon. Our team will [3] all equipment, including computers and printers. We apologize for any [4] this may cause and thank you for your patience.\n\nBest regards,\nFacilities Department"
+   }
+  ],
+  "translation_vi": [
+   "Gửi: Toàn thể nhân viên\nTừ: Phòng Cơ sở vật chất\nTiêu đề: Cải tạo văn phòng\n\nCác đồng nghiệp thân mến,\n\nViệc cải tạo tầng ba sẽ bắt đầu vào thứ Hai tới và dự kiến kéo dài hai tuần. Trong thời gian này, nhân viên làm việc ở tầng ba sẽ được chuyển xuống các phòng họp ở tầng một. Sơ đồ chỗ ngồi chi tiết được đính kèm trong e-mail này. Vui lòng xếp đồ dùng cá nhân vào các thùng được phát sẵn trước chiều thứ Sáu. Đội của chúng tôi sẽ lo di chuyển toàn bộ thiết bị, kể cả máy tính và máy in. Chúng tôi xin lỗi vì mọi xáo trộn mà việc này có thể gây ra và cảm ơn sự kiên nhẫn của các bạn.\n\nTrân trọng,\nPhòng Cơ sở vật chất"
+  ],
+  "questions": [
+   {
+    "id": "p6-0001-1",
+    "choices": [
+     "has begun",
+     "beginning",
+     "will begin",
+     "began"
+    ],
+    "answer": 2,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "Có *next Monday* nên việc này chưa xảy ra: dùng tương lai **will begin**. *Has begun* và *began* là chuyện đã rồi.",
+    "translation_vi": "Việc cải tạo tầng ba sẽ bắt đầu vào thứ Hai tới và dự kiến kéo dài hai tuần."
+   },
+   {
+    "id": "p6-0001-2",
+    "choices": [
+     "A detailed seating plan is attached to this e-mail.",
+     "Please submit your expense reports on time.",
+     "The renovation was completed ahead of schedule.",
+     "The cafeteria will be closed on weekends."
+    ],
+    "answer": 0,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Câu trước vừa nói nhân viên sẽ **chuyển chỗ ngồi** xuống tầng một, nên câu tiếp theo hợp lý là đính kèm **sơ đồ chỗ ngồi**. Câu *was completed* mâu thuẫn vì việc cải tạo còn chưa bắt đầu.",
+    "translation_vi": "Sơ đồ chỗ ngồi chi tiết được đính kèm trong e-mail này."
+   },
+   {
+    "id": "p6-0001-3",
+    "choices": [
+     "handled",
+     "handle",
+     "be handled",
+     "handling"
+    ],
+    "answer": 1,
+    "tags": [
+     "voice"
+    ],
+    "explain_vi": "Sau *will* dùng V nguyên mẫu. *Our team* **tự** lo thiết bị, phía sau có tân ngữ *all equipment*, nên dùng chủ động: **handle**.",
+    "translation_vi": "Đội của chúng tôi sẽ lo di chuyển toàn bộ thiết bị, kể cả máy tính và máy in."
+   },
+   {
+    "id": "p6-0001-4",
+    "choices": [
+     "disruption",
+     "disruptive",
+     "disrupted",
+     "disrupt"
+    ],
+    "answer": 0,
+    "tags": [
+     "vocab",
+     "structure"
+    ],
+    "explain_vi": "Sau *any* cần một danh từ: **disruption** (sự xáo trộn). Đây là một từ bạn từng sai trong bài test đầu vào.",
+    "translation_vi": "Chúng tôi xin lỗi vì mọi xáo trộn mà việc này có thể gây ra và cảm ơn sự kiên nhẫn của các bạn."
+   }
+  ]
+ },
+ {
+  "id": "p6-0002",
+  "part": "part6",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Notice",
+    "text": "NOTICE TO CUSTOMERS\n\nSunwave Electronics is voluntarily [1] its SW-200 portable heater. A small number of units have a faulty switch that may cause the heater to overheat. [2], no injuries have been reported so far. Customers who own an SW-200 should stop using it immediately and return it to any Sunwave store. A full refund will be [3] within ten business days. [4] For more information, please visit www.sunwave-electronics.com/recall."
+   }
+  ],
+  "translation_vi": [
+   "THÔNG BÁO GỬI KHÁCH HÀNG\n\nSunwave Electronics đang tự nguyện thu hồi máy sưởi cầm tay SW-200. Một số ít sản phẩm có công tắc bị lỗi, có thể làm máy sưởi quá nóng. May mắn là đến nay chưa có ai bị thương. Khách hàng đang dùng SW-200 nên ngừng sử dụng ngay và mang trả ở bất kỳ cửa hàng Sunwave nào. Tiền sẽ được hoàn lại đầy đủ trong vòng mười ngày làm việc. Không cần hóa đơn gốc. Để biết thêm thông tin, vui lòng truy cập www.sunwave-electronics.com/recall."
+  ],
+  "questions": [
+   {
+    "id": "p6-0002-1",
+    "choices": [
+     "remembering",
+     "recording",
+     "reminding",
+     "recalling"
+    ],
+    "answer": 3,
+    "tags": [
+     "polysemy"
+    ],
+    "explain_vi": "**Recall a product** = **thu hồi** sản phẩm lỗi, không phải *nhớ lại*. Câu sau có nói *faulty switch* (công tắc lỗi), đúng ngữ cảnh thu hồi.",
+    "translation_vi": "Sunwave Electronics đang tự nguyện thu hồi máy sưởi cầm tay SW-200."
+   },
+   {
+    "id": "p6-0002-2",
+    "choices": [
+     "Instead",
+     "Otherwise",
+     "Fortunately",
+     "Therefore"
+    ],
+    "answer": 2,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "Câu trước nói về lỗi nguy hiểm, câu này báo tin tốt (chưa ai bị thương), nên dùng **Fortunately** (may mắn là). *Therefore* (vì vậy) sai logic.",
+    "translation_vi": "May mắn là đến nay chưa có ai bị thương."
+   },
+   {
+    "id": "p6-0002-3",
+    "choices": [
+     "to issue",
+     "issued",
+     "issuing",
+     "issue"
+    ],
+    "answer": 1,
+    "tags": [
+     "voice"
+    ],
+    "explain_vi": "Tiền hoàn lại **được** công ty chi trả: **will be + V3** → *will be issued*.",
+    "translation_vi": "Tiền sẽ được hoàn lại đầy đủ trong vòng mười ngày làm việc."
+   },
+   {
+    "id": "p6-0002-4",
+    "choices": [
+     "The heater comes in three colors.",
+     "The original receipt is not required.",
+     "Please read the manual before installation.",
+     "Our new store opens next month."
+    ],
+    "answer": 1,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Cả đoạn đang nói về **thủ tục trả hàng và hoàn tiền**, nên câu *không cần hóa đơn gốc* nối tiếp tự nhiên. Ba câu còn lại lạc đề.",
+    "translation_vi": "Không cần hóa đơn gốc."
+   }
+  ]
+ },
+ {
+  "id": "p6-0003",
+  "part": "part6",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Memo",
+    "text": "MEMO\nTo: Sales team\nFrom: Hoa Nguyen, Finance Manager\nRe: Travel expense claims\n\nStarting next month, all travel expense claims must be submitted through the new online system. Paper forms will no longer [1]. Claims should be submitted [2] the fifth day of the following month. Please attach a photo of each receipt to your claim. [3] If you have trouble [4] the system, contact the IT help desk at extension 204."
+   }
+  ],
+  "translation_vi": [
+   "BẢN GHI NHỚ\nGửi: Nhóm bán hàng\nTừ: Nguyễn Hoa, Trưởng phòng Tài chính\nV/v: Đề nghị thanh toán chi phí công tác\n\nTừ tháng sau, mọi đề nghị thanh toán chi phí công tác phải được nộp qua hệ thống trực tuyến mới. Mẫu giấy sẽ không còn được chấp nhận nữa. Đề nghị thanh toán phải được nộp chậm nhất vào ngày mùng 5 của tháng kế tiếp. Vui lòng đính kèm ảnh chụp từng hóa đơn vào đề nghị. Đề nghị không kèm hóa đơn sẽ không được xử lý. Nếu bạn gặp khó khăn khi dùng hệ thống, hãy liên hệ bộ phận hỗ trợ IT qua số máy lẻ 204."
+  ],
+  "questions": [
+   {
+    "id": "p6-0003-1",
+    "choices": [
+     "be accepted",
+     "accept",
+     "accepting",
+     "have accepted"
+    ],
+    "answer": 0,
+    "tags": [
+     "voice"
+    ],
+    "explain_vi": "Mẫu giấy **được** chấp nhận chứ không tự chấp nhận cái gì. Sau *will no longer* dùng **be + V3**.",
+    "translation_vi": "Mẫu giấy sẽ không còn được chấp nhận nữa."
+   },
+   {
+    "id": "p6-0003-2",
+    "choices": [
+     "since",
+     "during",
+     "until",
+     "by"
+    ],
+    "answer": 3,
+    "tags": [
+     "scope"
+    ],
+    "explain_vi": "**By + mốc thời gian** = **chậm nhất là**. *Until* đi với việc kéo dài liên tục, không đi với *be submitted*.",
+    "translation_vi": "Đề nghị thanh toán phải được nộp chậm nhất vào ngày mùng 5 của tháng kế tiếp."
+   },
+   {
+    "id": "p6-0003-3",
+    "choices": [
+     "Claims without receipts cannot be processed.",
+     "Paper forms are available at the front desk.",
+     "The sales team exceeded its target last quarter.",
+     "Our office will move to a new building."
+    ],
+    "answer": 0,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Câu trước yêu cầu **đính kèm hóa đơn**, nên câu nối tiếp nói về hậu quả nếu không có hóa đơn. Câu *Paper forms are available* mâu thuẫn với việc mẫu giấy đã bị bỏ.",
+    "translation_vi": "Đề nghị không kèm hóa đơn sẽ không được xử lý."
+   },
+   {
+    "id": "p6-0003-4",
+    "choices": [
+     "use",
+     "using",
+     "used",
+     "to use"
+    ],
+    "answer": 1,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "**Have trouble + V-ing** = gặp khó khăn khi làm gì. Không dùng *to V* sau *trouble*.",
+    "translation_vi": "Nếu bạn gặp khó khăn khi dùng hệ thống, hãy liên hệ bộ phận hỗ trợ IT qua số máy lẻ 204."
+   }
+  ]
+ },
+ {
+  "id": "p6-0004",
+  "part": "part6",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Advertisement",
+    "text": "Bright Path Logistics is looking for an experienced warehouse supervisor for our new distribution center in Binh Duong. The successful candidate will [1] a team of 25 workers and make sure that all orders are shipped on time. Applicants must have at least three years of experience in a similar role. [2] experience with inventory software is preferred, it is not required. We offer a competitive salary and a generous [3] package. To apply, send your résumé to jobs@brightpath.vn by June 15. [4]"
+   }
+  ],
+  "translation_vi": [
+   "Bright Path Logistics đang tìm một giám sát kho có kinh nghiệm cho trung tâm phân phối mới ở Bình Dương. Ứng viên trúng tuyển sẽ giám sát một đội gồm 25 công nhân và bảo đảm mọi đơn hàng được giao đúng hạn. Ứng viên phải có ít nhất ba năm kinh nghiệm ở vị trí tương tự. Dù kinh nghiệm dùng phần mềm quản lý kho là một lợi thế, đó không phải là yêu cầu bắt buộc. Chúng tôi trả lương cạnh tranh và có gói phúc lợi hậu hĩnh. Để ứng tuyển, hãy gửi sơ yếu lý lịch đến jobs@brightpath.vn trước ngày 15/6. Những ứng viên phù hợp sẽ được liên hệ phỏng vấn trong vòng hai tuần."
+  ],
+  "questions": [
+   {
+    "id": "p6-0004-1",
+    "choices": [
+     "overhear",
+     "oversee",
+     "overtake",
+     "overlook"
+    ],
+    "answer": 1,
+    "tags": [
+     "vocab",
+     "polysemy"
+    ],
+    "explain_vi": "**Oversee** = **giám sát**. Bẫy: *overlook* nhìn giống nhưng nghĩa là **bỏ sót**, ngược hẳn nghĩa.",
+    "translation_vi": "Ứng viên trúng tuyển sẽ giám sát một đội gồm 25 công nhân và bảo đảm mọi đơn hàng được giao đúng hạn."
+   },
+   {
+    "id": "p6-0004-2",
+    "choices": [
+     "Since",
+     "Because",
+     "Although",
+     "Unless"
+    ],
+    "answer": 2,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "Hai vế ngược nhau: *được ưu tiên* nhưng *không bắt buộc*, nên dùng **Although** (mặc dù).",
+    "translation_vi": "Dù kinh nghiệm dùng phần mềm quản lý kho là một lợi thế, đó không phải là yêu cầu bắt buộc."
+   },
+   {
+    "id": "p6-0004-3",
+    "choices": [
+     "payment",
+     "benefits",
+     "profits",
+     "charges"
+    ],
+    "answer": 1,
+    "tags": [
+     "vocab"
+    ],
+    "explain_vi": "**Benefits package** = gói phúc lợi. Đây là cụm cố định trong tin tuyển dụng.",
+    "translation_vi": "Chúng tôi trả lương cạnh tranh và có gói phúc lợi hậu hĩnh."
+   },
+   {
+    "id": "p6-0004-4",
+    "choices": [
+     "Successful candidates will be contacted for an interview within two weeks.",
+     "The warehouse was closed last year.",
+     "Our trucks are serviced every month.",
+     "Customers can track their orders online."
+    ],
+    "answer": 0,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Câu trước hướng dẫn cách **nộp hồ sơ**, nên câu cuối hợp lý là bước tiếp theo: **liên hệ phỏng vấn**. Câu *warehouse was closed* mâu thuẫn với việc đang tuyển người cho kho mới.",
+    "translation_vi": "Những ứng viên phù hợp sẽ được liên hệ phỏng vấn trong vòng hai tuần."
+   }
+  ]
+ },
+ {
+  "id": "p6-0005",
+  "part": "part6",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "Letter",
+    "text": "Dear Mr. Tanaka,\n\nOn behalf of the Vietnam Trade Association, I am pleased to invite you to speak at our annual business conference, which [1] in Ho Chi Minh City on October 12. [2] your experience in expanding Japanese firms into Southeast Asia, we believe your talk would be extremely valuable to our members. [3] All travel and accommodation costs will be [4] by the association.\n\nShould you accept this invitation, please let us know by August 30.\n\nSincerely,\nLe Thu Trang\nEvent Coordinator"
+   }
+  ],
+  "translation_vi": [
+   "Kính gửi ông Tanaka,\n\nThay mặt Hiệp hội Thương mại Việt Nam, tôi rất vui được mời ông làm diễn giả tại hội nghị kinh doanh thường niên của chúng tôi, sẽ được tổ chức tại TP. Hồ Chí Minh vào ngày 12/10. Xét đến kinh nghiệm của ông trong việc đưa các công ty Nhật mở rộng sang Đông Nam Á, chúng tôi tin bài nói của ông sẽ vô cùng giá trị với các hội viên. Mỗi diễn giả có 30 phút, sau đó là phần hỏi đáp ngắn. Toàn bộ chi phí đi lại và ăn ở sẽ do hiệp hội chi trả.\n\nNếu ông nhận lời mời này, vui lòng báo cho chúng tôi trước ngày 30/8.\n\nTrân trọng,\nLê Thu Trang\nĐiều phối sự kiện"
+  ],
+  "questions": [
+   {
+    "id": "p6-0005-1",
+    "choices": [
+     "will be held",
+     "holds",
+     "is holding",
+     "will hold"
+    ],
+    "answer": 0,
+    "tags": [
+     "voice"
+    ],
+    "explain_vi": "Hội nghị **được** tổ chức, nó không tự tổ chức cái gì. Dùng bị động tương lai: **will be held**.",
+    "translation_vi": "...hội nghị kinh doanh thường niên của chúng tôi, sẽ được tổ chức tại TP. Hồ Chí Minh vào ngày 12/10."
+   },
+   {
+    "id": "p6-0005-2",
+    "choices": [
+     "Although",
+     "Given",
+     "Unless",
+     "Despite"
+    ],
+    "answer": 1,
+    "tags": [
+     "disguised-opener"
+    ],
+    "explain_vi": "**Given + danh từ** = xét đến, vì. Kinh nghiệm của ông Tanaka là **lý do** họ tin bài nói có giá trị, nên không dùng *Despite* hay *Although*.",
+    "translation_vi": "Xét đến kinh nghiệm của ông trong việc đưa các công ty Nhật mở rộng sang Đông Nam Á, chúng tôi tin bài nói của ông sẽ vô cùng giá trị với các hội viên."
+   },
+   {
+    "id": "p6-0005-3",
+    "choices": [
+     "Tickets for the conference are sold out.",
+     "Unfortunately, the conference has been cancelled.",
+     "Our association was founded by Mr. Tanaka.",
+     "Each speaker will have 30 minutes, followed by a short question-and-answer session."
+    ],
+    "answer": 3,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Thư đang **mời làm diễn giả**, nên câu nói về thời lượng bài nói là hợp lý. Câu *has been cancelled* mâu thuẫn với lời mời.",
+    "translation_vi": "Mỗi diễn giả có 30 phút, sau đó là phần hỏi đáp ngắn."
+   },
+   {
+    "id": "p6-0005-4",
+    "choices": [
+     "covered",
+     "recovered",
+     "protected",
+     "hidden"
+    ],
+    "answer": 0,
+    "tags": [
+     "polysemy"
+    ],
+    "explain_vi": "**Cover the costs** = **chi trả** chi phí. Đây là nghĩa công sở của *cover*, không phải *che*. Cuối thư còn có *Should you accept* = *If you accept*: đảo ngữ bạn hay sót.",
+    "translation_vi": "Toàn bộ chi phí đi lại và ăn ở sẽ do hiệp hội chi trả."
+   }
+  ]
+ },
+ {
+  "id": "p6-0006",
+  "part": "part6",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "Article",
+    "text": "HANOI — Minh Phat Foods announced yesterday that it [1] with Green Valley Dairy, one of the country's largest milk producers. The merger is expected to be completed by the end of the year. [2] the deal, Minh Phat will gain access to Green Valley's 30 farms across northern Vietnam. Company spokesperson Ngo Bao Chau said that no jobs would be cut [3] the merger. [4] Shares of Minh Phat rose 6 percent after the announcement."
+   }
+  ],
+  "translation_vi": [
+   "HÀ NỘI — Hôm qua, Minh Phát Foods thông báo sẽ sáp nhập với Green Valley Dairy, một trong những nhà sản xuất sữa lớn nhất cả nước. Việc sáp nhập dự kiến hoàn tất chậm nhất vào cuối năm. Theo thỏa thuận, Minh Phát sẽ được tiếp cận 30 trang trại của Green Valley khắp miền Bắc. Người phát ngôn của công ty, ông Ngô Bảo Châu, cho biết sẽ không có việc làm nào bị cắt giảm do việc sáp nhập. Ngược lại, công ty dự định tuyển 200 nhân viên mới vào năm sau. Cổ phiếu Minh Phát tăng 6% sau thông báo."
+  ],
+  "questions": [
+   {
+    "id": "p6-0006-1",
+    "choices": [
+     "would merge",
+     "merges to",
+     "will be merged",
+     "merging"
+    ],
+    "answer": 0,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "Động từ tường thuật ở quá khứ (*announced that…*) nên vế sau lùi thì: **will → would**. *Merge with* là chủ động, không cần bị động.",
+    "translation_vi": "Hôm qua, Minh Phát Foods thông báo sẽ sáp nhập với Green Valley Dairy, một trong những nhà sản xuất sữa lớn nhất cả nước."
+   },
+   {
+    "id": "p6-0006-2",
+    "choices": [
+     "Under",
+     "Between",
+     "Among",
+     "Over"
+    ],
+    "answer": 0,
+    "tags": [
+     "vocab"
+    ],
+    "explain_vi": "**Under the deal / agreement** = **theo** thỏa thuận. Đây là cụm cố định trong tin kinh doanh.",
+    "translation_vi": "Theo thỏa thuận, Minh Phát sẽ được tiếp cận 30 trang trại của Green Valley khắp miền Bắc."
+   },
+   {
+    "id": "p6-0006-3",
+    "choices": [
+     "as a result of",
+     "so that",
+     "even if",
+     "in order to"
+    ],
+    "answer": 0,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "Phía sau là cụm danh từ *the merger*, nên cần một giới từ chỉ nguyên nhân: **as a result of** (do, vì). *In order to* phải đi với động từ.",
+    "translation_vi": "...sẽ không có việc làm nào bị cắt giảm do việc sáp nhập."
+   },
+   {
+    "id": "p6-0006-4",
+    "choices": [
+     "Most employees were laid off last month.",
+     "The company was founded in 2015.",
+     "Milk prices have fallen sharply in Europe.",
+     "Instead, the company plans to hire 200 new workers next year."
+    ],
+    "answer": 3,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Câu trước nói **không cắt giảm** việc làm, nên **Instead** (ngược lại, còn tuyển thêm) nối tiếp tự nhiên. Câu *were laid off* (bị sa thải) mâu thuẫn.",
+    "translation_vi": "Ngược lại, công ty dự định tuyển 200 nhân viên mới vào năm sau."
+   }
+  ]
+ },
+ {
+  "id": "p6-0007",
+  "part": "part6",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Notice",
+    "text": "Attention, residents of Sunrise Tower:\n\nThe water supply to the building will be turned off on Saturday, May 18, from 8 a.m. to 2 p.m. During this time, the management office [1] the main pipes replaced. We recommend that residents [2] enough water for drinking and cooking before 8 a.m. [3] We understand this may be inconvenient, but the work is necessary to [4] the safety of the building's water system.\n\nSunrise Tower Management"
+   }
+  ],
+  "translation_vi": [
+   "Kính gửi cư dân tòa Sunrise Tower:\n\nNước sẽ bị cắt trong toàn tòa nhà vào thứ Bảy, ngày 18/5, từ 8 giờ sáng đến 2 giờ chiều. Trong thời gian này, ban quản lý sẽ cho thay các đường ống chính. Chúng tôi khuyên cư dân trữ đủ nước để uống và nấu ăn trước 8 giờ sáng. Thang máy vẫn hoạt động bình thường. Chúng tôi hiểu việc này có thể gây bất tiện, nhưng công việc này là cần thiết để bảo đảm an toàn cho hệ thống nước của tòa nhà.\n\nBan quản lý Sunrise Tower"
+  ],
+  "questions": [
+   {
+    "id": "p6-0007-1",
+    "choices": [
+     "will make",
+     "will get to",
+     "will let",
+     "will have"
+    ],
+    "answer": 3,
+    "tags": [
+     "causative"
+    ],
+    "explain_vi": "**Have + vật + V3** = cho người ta làm giùm: ban quản lý **cho thay** ống (*have the pipes replaced*). *Make* và *let* thì phải đi với V nguyên mẫu.",
+    "translation_vi": "Trong thời gian này, ban quản lý sẽ cho thay các đường ống chính."
+   },
+   {
+    "id": "p6-0007-2",
+    "choices": [
+     "stored",
+     "store",
+     "storing",
+     "stores"
+    ],
+    "answer": 1,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "**Recommend that + S + V nguyên mẫu** (không chia theo chủ ngữ): *residents store*, không phải *stores*.",
+    "translation_vi": "Chúng tôi khuyên cư dân trữ đủ nước để uống và nấu ăn trước 8 giờ sáng."
+   },
+   {
+    "id": "p6-0007-3",
+    "choices": [
+     "The building was painted last year.",
+     "The water supply was restored last week.",
+     "Residents must pay their rent by Saturday.",
+     "The elevators will continue to operate as usual."
+    ],
+    "answer": 3,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Thông báo đang nói về ảnh hưởng của việc cắt nước, nên câu cho biết **thang máy vẫn chạy bình thường** là hợp lý. Ba câu kia lạc đề hoặc sai thời điểm.",
+    "translation_vi": "Thang máy vẫn hoạt động bình thường."
+   },
+   {
+    "id": "p6-0007-4",
+    "choices": [
+     "assure",
+     "insure",
+     "ensure",
+     "sure"
+    ],
+    "answer": 2,
+    "tags": [
+     "vocab"
+    ],
+    "explain_vi": "**Ensure** = **bảo đảm** một điều gì đó. *Assure* là trấn an một người, *insure* là mua bảo hiểm. Ba từ này nhìn rất giống nhau.",
+    "translation_vi": "...nhưng công việc này là cần thiết để bảo đảm an toàn cho hệ thống nước của tòa nhà."
+   }
+  ]
+ },
+ {
+  "id": "p6-0008",
+  "part": "part6",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "E-mail",
+    "text": "Dear Ms. Pham,\n\nThank you for contacting us about your recent order. We are sorry that the desk you purchased arrived with a damaged leg. [1] we had checked the item more carefully before shipping, this would not have happened. [2] A replacement leg [3] to your address tomorrow, and you should receive it within three days. If the problem continues, please do not hesitate to [4] us again.\n\nKind regards,\nBui Minh Khoa\nCustomer Service, HomeStyle Furniture"
+   }
+  ],
+  "translation_vi": [
+   "Chị Phạm thân mến,\n\nCảm ơn chị đã liên hệ với chúng tôi về đơn hàng gần đây. Chúng tôi rất tiếc vì chiếc bàn chị mua bị hỏng một chân khi giao đến. Nếu chúng tôi kiểm tra hàng kỹ hơn trước khi gửi, chuyện này đã không xảy ra. Để bù lại, chúng tôi đã cộng thêm mã giảm giá 15% vào tài khoản của chị. Chân bàn thay thế sẽ được gửi đến địa chỉ của chị vào ngày mai, và chị sẽ nhận được trong vòng ba ngày. Nếu vẫn còn vấn đề, chị đừng ngần ngại liên hệ lại với chúng tôi.\n\nTrân trọng,\nBùi Minh Khoa\nChăm sóc khách hàng, HomeStyle Furniture"
+  ],
+  "questions": [
+   {
+    "id": "p6-0008-1",
+    "choices": [
+     "Whether",
+     "Even",
+     "Unless",
+     "If"
+    ],
+    "answer": 3,
+    "tags": [
+     "conditional"
+    ],
+    "explain_vi": "Có *had checked* và *would not have happened*: đây là câu điều kiện loại 3 với **If**. *Unless* sẽ làm ngược nghĩa.",
+    "translation_vi": "Nếu chúng tôi kiểm tra hàng kỹ hơn trước khi gửi, chuyện này đã không xảy ra."
+   },
+   {
+    "id": "p6-0008-2",
+    "choices": [
+     "Our store is open from 9 a.m. to 9 p.m.",
+     "We have received many orders for this desk.",
+     "Please return the desk within 30 days for a full refund.",
+     "To make up for this, we have added a 15 percent discount to your account."
+    ],
+    "answer": 3,
+    "tags": [
+     "insert"
+    ],
+    "explain_vi": "Sau lời xin lỗi thì câu **bù đắp** (giảm giá 15%) là hợp lý. Câu *return the desk* mâu thuẫn với câu sau (họ gửi **chân bàn thay thế**, không bảo trả bàn).",
+    "translation_vi": "Để bù lại, chúng tôi đã cộng thêm mã giảm giá 15% vào tài khoản của chị."
+   },
+   {
+    "id": "p6-0008-3",
+    "choices": [
+     "will send",
+     "will be sent",
+     "sent",
+     "is sending"
+    ],
+    "answer": 1,
+    "tags": [
+     "voice"
+    ],
+    "explain_vi": "Chân bàn **được** gửi đi, không tự gửi. Có *tomorrow* nên dùng bị động tương lai: **will be sent**.",
+    "translation_vi": "Chân bàn thay thế sẽ được gửi đến địa chỉ của chị vào ngày mai, và chị sẽ nhận được trong vòng ba ngày."
+   },
+   {
+    "id": "p6-0008-4",
+    "choices": [
+     "contact",
+     "contacting",
+     "contacted",
+     "contact to"
+    ],
+    "answer": 0,
+    "tags": [
+     "structure"
+    ],
+    "explain_vi": "**Hesitate to + V nguyên mẫu**. *Contact* đi thẳng với tân ngữ, không có *to*: *contact us*.",
+    "translation_vi": "Nếu vẫn còn vấn đề, chị đừng ngần ngại liên hệ lại với chúng tôi."
+   }
+  ]
+ }
+]

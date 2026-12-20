@@ -111,11 +111,11 @@ Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công
 - **File:** `content/part5.json`, `js/views/reading.js`, `js/store.js`, `tests/content.test.js`
 - **Cỡ:** M
 
-### T9: Part 6 và Part 7
+### T9: Part 6 và Part 7 ✅
 - **Tiêu chí đạt:**
-  - [ ] `part6.json` có ≥ 8 đoạn, mỗi đoạn 4 chỗ trống.
-  - [ ] `part7.json` có ≥ 12 bài (có cả bài đơn và bài kép).
-  - [ ] Màn `reading.js` hiện đoạn văn phía trên câu hỏi; đoạn văn cuộn được trên điện thoại.
+  - [x] `part6.json` có ≥ 8 đoạn, mỗi đoạn 4 chỗ trống.
+  - [x] `part7.json` có ≥ 12 bài (có cả bài đơn và bài kép).
+  - [x] Màn `reading.js` hiện đoạn văn phía trên câu hỏi; đoạn văn cuộn được trên điện thoại.
 - **Kiểm tra:** `node --test` và thủ công.
 - **Phụ thuộc:** T8
 - **File:** `content/part6.json`, `content/part7.json`, `js/views/reading.js`, `tests/content.test.js`

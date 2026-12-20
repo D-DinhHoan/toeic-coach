@@ -28,3 +28,15 @@ export function makeAttempt(item, picked, device, ts = Date.now()) {
     attempt: { itemId: item.id, part: item.part, ts, device, correct: picked === item.answer, answerText: item.choices[picked], status: "done" }
   };
 }
+
+export function passageAttempts(passages, attempts) {
+  const latest = Object.values(latestByItem(attempts));
+  const out = {};
+  for (const p of passages) {
+    const mine = latest.filter((a) => a.itemId.startsWith(`${p.id}-`));
+    if (mine.length) out[p.id] = { itemId: p.id, ts: Math.max(...mine.map((a) => a.ts)), correct: mine.every((a) => a.correct) };
+  }
+  return out;
+}
+
+export const flatten = (passages) => passages.flatMap((p) => p.questions.map((q) => ({ ...q, part: p.part, passage: p })));

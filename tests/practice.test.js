@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildSet, partStats, makeAttempt } from "../js/practice.js";
+import { buildSet, partStats, makeAttempt, passageAttempts, flatten } from "../js/practice.js";
 
 const items = Array.from({ length: 14 }, (_, i) => ({ id: `p5-${i}`, part: "part5", choices: ["a", "b", "c", "d"], answer: 0 }));
 const attempt = (itemId, correct, ts) => ({ itemId, part: "part5", correct, ts, status: "done" });
@@ -28,4 +28,25 @@ test("an attempt records the picked text and whether it was right", () => {
   const { id, attempt: a } = makeAttempt(items[0], 2, "phone", 1700000000000);
   assert.ok(id.endsWith("-p5-0"));
   assert.deepEqual(a, { itemId: "p5-0", part: "part5", ts: 1700000000000, device: "phone", correct: false, answerText: "c", status: "done" });
+});
+
+const passages = ["p6-1", "p6-2", "p6-3"].map((id) => ({ id, part: "part6", questions: [1, 2].map((n) => ({ id: `${id}-${n}`, choices: ["a", "b", "c", "d"], answer: 0 })) }));
+
+test("a passage counts as missed when any of its questions was last answered wrong", () => {
+  const attempts = {
+    a: { itemId: "p6-1-1", part: "part6", correct: true, ts: 1 }, b: { itemId: "p6-1-2", part: "part6", correct: false, ts: 2 },
+    c: { itemId: "p6-2-1", part: "part6", correct: true, ts: 3 }, d: { itemId: "p6-2-2", part: "part6", correct: true, ts: 4 }
+  };
+  assert.deepEqual(passageAttempts(passages, attempts), {
+    "p6-1": { itemId: "p6-1", ts: 2, correct: false },
+    "p6-2": { itemId: "p6-2", ts: 4, correct: true }
+  });
+  assert.deepEqual(buildSet(passages, passageAttempts(passages, attempts), 3).map((p) => p.id), ["p6-3", "p6-1", "p6-2"]);
+});
+
+test("flatten keeps question order and links each question to its passage and part", () => {
+  const qs = flatten(passages.slice(0, 2));
+  assert.deepEqual(qs.map((q) => q.id), ["p6-1-1", "p6-1-2", "p6-2-1", "p6-2-2"]);
+  assert.equal(qs[2].passage, passages[1]);
+  assert.equal(makeAttempt(qs[0], 0, "laptop", 5).attempt.part, "part6");
 });

@@ -1,0 +1,854 @@
+[
+ {
+  "id": "p7-0001",
+  "part": "part7",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Notice",
+    "text": "Greenfield Public Library\nHoliday Hours\n\nThe library will be closed on Monday, September 2, for National Day. On Tuesday, September 3, the library will open at 10 a.m. instead of the usual 8 a.m. Regular hours will resume on Wednesday. Books due during the closure may be returned on Tuesday without a late fee. The online catalog and e-book service will remain available throughout the holiday."
+   }
+  ],
+  "translation_vi": [
+   "Thư viện Công cộng Greenfield\nGiờ mở cửa dịp lễ\n\nThư viện đóng cửa vào thứ Hai, ngày 2/9, nhân dịp Quốc khánh. Thứ Ba, ngày 3/9, thư viện mở cửa lúc 10 giờ sáng thay vì 8 giờ như thường lệ. Giờ mở cửa bình thường áp dụng lại từ thứ Tư. Sách đến hạn trả trong thời gian đóng cửa có thể trả vào thứ Ba mà không bị phạt trễ hạn. Danh mục trực tuyến và dịch vụ sách điện tử vẫn hoạt động suốt kỳ nghỉ."
+  ],
+  "questions": [
+   {
+    "id": "p7-0001-1",
+    "prompt": "What is the purpose of the notice?",
+    "choices": [
+     "To ask members to return books early",
+     "To announce changes to opening hours",
+     "To introduce a new online catalog",
+     "To advertise a holiday event"
+    ],
+    "answer": 1,
+    "tags": [
+     "purpose"
+    ],
+    "explain_vi": "Tiêu đề là **Holiday Hours** và cả bài nói giờ đóng, mở cửa dịp lễ. Danh mục trực tuyến chỉ được nhắc thoáng qua, không phải mục đích chính.",
+    "translation_vi": "Mục đích của thông báo là gì? → Để thông báo thay đổi giờ mở cửa."
+   },
+   {
+    "id": "p7-0001-2",
+    "prompt": "What time will the library open on September 3?",
+    "choices": [
+     "At 9 a.m.",
+     "It will be closed",
+     "At 10 a.m.",
+     "At 8 a.m."
+    ],
+    "answer": 2,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "Câu *On Tuesday, September 3, the library will open at **10 a.m.** instead of the usual 8 a.m.* Bẫy là *8 a.m.*: đó là giờ mở cửa thường ngày.",
+    "translation_vi": "Thư viện mở cửa lúc mấy giờ vào ngày 3/9? → Lúc 10 giờ sáng."
+   },
+   {
+    "id": "p7-0001-3",
+    "prompt": "What is indicated about late fees?",
+    "choices": [
+     "They can be paid online.",
+     "They have recently increased.",
+     "They apply to e-books only.",
+     "They will not be charged for books returned on September 3."
+    ],
+    "answer": 3,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "*Books due during the closure may be returned on **Tuesday** without a late fee*, và thứ Ba chính là ngày **3/9**. Phải ghép hai chi tiết này mới ra đáp án.",
+    "translation_vi": "Thông báo cho biết gì về tiền phạt trễ hạn? → Sách trả vào ngày 3/9 sẽ không bị phạt."
+   }
+  ]
+ },
+ {
+  "id": "p7-0002",
+  "part": "part7",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Text messages",
+    "text": "Linh Tran (9:12 a.m.): Hi Duc, are you already at the client's office? I'm stuck in traffic on Vo Van Kiet Street.\nDuc Le (9:14 a.m.): Yes, I just arrived. The meeting starts at 9:30. How far away are you?\nLinh Tran (9:15 a.m.): About 20 minutes, I think. Could you start the presentation without me?\nDuc Le (9:16 a.m.): Sure. I have the slides on my laptop.\nLinh Tran (9:17 a.m.): Great. I'll take over when we get to the budget section."
+   }
+  ],
+  "translation_vi": [
+   "Linh Trần (9:12): Chào Đức, anh tới văn phòng khách hàng chưa? Em đang kẹt xe trên đường Võ Văn Kiệt.\nĐức Lê (9:14): Rồi, anh vừa tới. 9:30 họp. Em còn cách bao xa?\nLinh Trần (9:15): Chắc khoảng 20 phút. Anh bắt đầu thuyết trình trước giúp em được không?\nĐức Lê (9:16): Được. Slide có sẵn trong laptop anh rồi.\nLinh Trần (9:17): Tuyệt. Tới phần ngân sách thì em sẽ tiếp tục."
+  ],
+  "questions": [
+   {
+    "id": "p7-0002-1",
+    "prompt": "Why did Ms. Tran contact Mr. Le?",
+    "choices": [
+     "She needs the client's address.",
+     "She will be late for a meeting.",
+     "She wants to cancel the meeting.",
+     "She forgot her laptop."
+    ],
+    "answer": 1,
+    "tags": [
+     "purpose"
+    ],
+    "explain_vi": "*I'm **stuck in traffic***: cô ấy kẹt xe, còn khoảng 20 phút nữa mới tới, trong khi 9:30 đã họp. Vậy là sẽ đến trễ.",
+    "translation_vi": "Vì sao chị Trần liên lạc với anh Lê? → Chị ấy sẽ đến cuộc họp trễ."
+   },
+   {
+    "id": "p7-0002-2",
+    "prompt": "At 9:16 a.m., what does Mr. Le mean when he writes, \"Sure\"?",
+    "choices": [
+     "He is sure the meeting will be cancelled.",
+     "He knows where the office is.",
+     "He will send the slides by e-mail.",
+     "He agrees to begin the presentation."
+    ],
+    "answer": 3,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "*Sure* trả lời cho câu hỏi ngay trước đó: *Could you start the presentation without me?* Nên ở đây *Sure* nghĩa là **đồng ý**, không phải *chắc chắn*.",
+    "translation_vi": "Lúc 9:16, anh Lê có ý gì khi viết \"Sure\"? → Anh ấy đồng ý bắt đầu buổi thuyết trình."
+   },
+   {
+    "id": "p7-0002-3",
+    "prompt": "What will Ms. Tran most likely do at the meeting?",
+    "choices": [
+     "Introduce the client",
+     "Present the budget information",
+     "Set up the laptop",
+     "Take notes"
+    ],
+    "answer": 1,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "*I'll **take over** when we get to the **budget section***: cô ấy sẽ tiếp tục thuyết trình phần **ngân sách**. *Take over* = tiếp quản, làm thay phần còn lại.",
+    "translation_vi": "Nhiều khả năng chị Trần sẽ làm gì ở cuộc họp? → Trình bày phần ngân sách."
+   }
+  ]
+ },
+ {
+  "id": "p7-0003",
+  "part": "part7",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Advertisement",
+    "text": "Grand Opening – Café Lotus\n\nCafé Lotus is opening its second location at 45 Nguyen Hue Street on March 1! To celebrate, all drinks will be 20 percent off during the first week. Customers who spend more than 100,000 dong will receive a free reusable cup. Our new location offers free Wi-Fi, quiet work areas, and meeting rooms that can be reserved by the hour. Visit www.cafelotus.vn to book a room."
+   }
+  ],
+  "translation_vi": [
+   "Khai trương – Café Lotus\n\nCafé Lotus khai trương chi nhánh thứ hai tại số 45 đường Nguyễn Huệ vào ngày 1/3! Để mừng khai trương, mọi đồ uống được giảm 20% trong tuần đầu tiên. Khách chi trên 100.000 đồng sẽ được tặng một chiếc ly dùng nhiều lần. Chi nhánh mới có Wi-Fi miễn phí, khu làm việc yên tĩnh và phòng họp có thể đặt theo giờ. Truy cập www.cafelotus.vn để đặt phòng."
+  ],
+  "questions": [
+   {
+    "id": "p7-0003-1",
+    "prompt": "What is being advertised?",
+    "choices": [
+     "A coffee machine",
+     "A job opening",
+     "A new branch of a café",
+     "A cooking class"
+    ],
+    "answer": 2,
+    "tags": [
+     "purpose"
+    ],
+    "explain_vi": "*Café Lotus is opening its **second location***: quảng cáo cho **chi nhánh mới** của quán. *Location* ở đây = chi nhánh, cơ sở.",
+    "translation_vi": "Quảng cáo nói về điều gì? → Một chi nhánh mới của quán cà phê."
+   },
+   {
+    "id": "p7-0003-2",
+    "prompt": "How can customers get a free cup?",
+    "choices": [
+     "By spending over 100,000 dong",
+     "By downloading an app",
+     "By booking a meeting room",
+     "By visiting on March 1"
+    ],
+    "answer": 0,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*Customers who **spend more than 100,000 dong** will receive a free reusable cup.*",
+    "translation_vi": "Khách hàng được tặng ly bằng cách nào? → Chi trên 100.000 đồng."
+   },
+   {
+    "id": "p7-0003-3",
+    "prompt": "The word \"reserved\" in the advertisement is closest in meaning to",
+    "choices": [
+     "saved for later",
+     "kept quiet",
+     "booked",
+     "shy"
+    ],
+    "answer": 2,
+    "tags": [
+     "polysemy"
+    ],
+    "explain_vi": "*Reserved* có nghĩa đời thường là **kín đáo, dè dặt**, nhưng ở đây (*rooms that can be reserved by the hour*) nghĩa là **đặt trước**. Câu sau còn có *book a room* xác nhận.",
+    "translation_vi": "Từ \"reserved\" trong quảng cáo gần nghĩa nhất với từ nào? → booked (được đặt trước)."
+   }
+  ]
+ },
+ {
+  "id": "p7-0004",
+  "part": "part7",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Memo",
+    "text": "MEMO\nTo: All employees\nFrom: Human Resources\nDate: April 3\nSubject: Updated vacation policy\n\nBeginning May 1, employees will be able to carry over up to five unused vacation days into the next year. Previously, unused days were lost at the end of each year. Requests for vacation of more than three days must now be submitted at least two weeks in advance. Managers will review requests within five business days. Please direct any questions to hr@vinatech.vn."
+   }
+  ],
+  "translation_vi": [
+   "BẢN GHI NHỚ\nGửi: Toàn thể nhân viên\nTừ: Phòng Nhân sự\nNgày: 3/4\nTiêu đề: Chính sách nghỉ phép mới\n\nTừ ngày 1/5, nhân viên được chuyển tối đa năm ngày phép chưa dùng sang năm sau. Trước đây, ngày phép chưa dùng sẽ mất vào cuối mỗi năm. Đơn xin nghỉ phép trên ba ngày giờ phải được nộp trước ít nhất hai tuần. Quản lý sẽ xem xét đơn trong vòng năm ngày làm việc. Mọi thắc mắc xin gửi về hr@vinatech.vn."
+  ],
+  "questions": [
+   {
+    "id": "p7-0004-1",
+    "prompt": "What is the main topic of the memo?",
+    "choices": [
+     "A new hiring process",
+     "A change to vacation rules",
+     "An office relocation",
+     "A company holiday party"
+    ],
+    "answer": 1,
+    "tags": [
+     "purpose"
+    ],
+    "explain_vi": "Tiêu đề *Updated vacation policy* và cả bài nói về **quy định nghỉ phép mới**.",
+    "translation_vi": "Chủ đề chính của bản ghi nhớ là gì? → Thay đổi quy định nghỉ phép."
+   },
+   {
+    "id": "p7-0004-2",
+    "prompt": "What will employees be able to do starting May 1?",
+    "choices": [
+     "Request vacation online for the first time",
+     "Keep some unused vacation days",
+     "Take unlimited vacation",
+     "Work from home on Fridays"
+    ],
+    "answer": 1,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*Carry over up to five unused vacation days* = được **giữ lại** (chuyển sang năm sau) tối đa 5 ngày phép chưa dùng.",
+    "translation_vi": "Từ ngày 1/5, nhân viên sẽ được làm gì? → Giữ lại một số ngày phép chưa dùng."
+   },
+   {
+    "id": "p7-0004-3",
+    "prompt": "What is true about a request for a four-day vacation?",
+    "choices": [
+     "It is no longer allowed.",
+     "It must be approved by HR.",
+     "It must be submitted by May 1.",
+     "It must be made two weeks before the vacation."
+    ],
+    "answer": 3,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "Nghỉ 4 ngày tức là *more than three days*, nên áp dụng quy định *submitted at least **two weeks in advance***. Người duyệt là **manager**, không phải HR.",
+    "translation_vi": "Điều nào đúng về đơn xin nghỉ bốn ngày? → Phải nộp trước kỳ nghỉ hai tuần."
+   }
+  ]
+ },
+ {
+  "id": "p7-0005",
+  "part": "part7",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "E-mail",
+    "text": "To: Nam Hoang <nam.hoang@mail.com>\nFrom: Orders <orders@booknest.vn>\nSubject: Your order #48213\n\nDear Mr. Hoang,\n\nThank you for your order. Unfortunately, one of the items you ordered, \"Business English for Beginners,\" is temporarily out of stock. The other two books were shipped this morning and should arrive by Thursday. We expect to receive more copies of the missing book next week. Would you prefer to wait for it, or would you like a refund for that item? Please reply to this e-mail to let us know.\n\nBookNest Customer Service"
+   }
+  ],
+  "translation_vi": [
+   "Gửi: Hoàng Nam <nam.hoang@mail.com>\nTừ: Bộ phận đơn hàng <orders@booknest.vn>\nTiêu đề: Đơn hàng số 48213 của anh\n\nAnh Hoàng thân mến,\n\nCảm ơn anh đã đặt hàng. Rất tiếc, một trong các sản phẩm anh đặt, cuốn \"Business English for Beginners\", hiện đang tạm hết hàng. Hai cuốn còn lại đã được gửi đi sáng nay và sẽ đến chậm nhất vào thứ Năm. Chúng tôi dự kiến tuần sau sẽ nhập thêm cuốn còn thiếu. Anh muốn chờ cuốn này, hay muốn được hoàn tiền cho sản phẩm đó? Vui lòng trả lời e-mail này để báo cho chúng tôi biết.\n\nChăm sóc khách hàng BookNest"
+  ],
+  "questions": [
+   {
+    "id": "p7-0005-1",
+    "prompt": "Why was the e-mail sent?",
+    "choices": [
+     "To request payment",
+     "To report a problem with an order",
+     "To advertise a new book",
+     "To confirm a cancellation"
+    ],
+    "answer": 1,
+    "tags": [
+     "purpose"
+    ],
+    "explain_vi": "*Unfortunately, one of the items … is temporarily **out of stock***: e-mail báo một **vấn đề** của đơn hàng.",
+    "translation_vi": "Vì sao e-mail này được gửi? → Để báo một vấn đề của đơn hàng."
+   },
+   {
+    "id": "p7-0005-2",
+    "prompt": "How many books did Mr. Hoang order?",
+    "choices": [
+     "Two",
+     "One",
+     "Three",
+     "Four"
+    ],
+    "answer": 2,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "Có **một** cuốn hết hàng cộng với *the other **two** books* đã gửi, vậy tổng cộng là **ba** cuốn. Bẫy là *Two*.",
+    "translation_vi": "Anh Hoàng đã đặt bao nhiêu cuốn sách? → Ba cuốn."
+   },
+   {
+    "id": "p7-0005-3",
+    "prompt": "What is Mr. Hoang asked to do?",
+    "choices": [
+     "Order a different book",
+     "Pay a shipping fee",
+     "Pick up his books at a store",
+     "Choose between waiting and a refund"
+    ],
+    "answer": 3,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*Would you prefer to **wait** for it, or would you like a **refund**? Please reply…*: anh ấy được yêu cầu **chọn** một trong hai.",
+    "translation_vi": "Anh Hoàng được yêu cầu làm gì? → Chọn giữa chờ hàng và nhận hoàn tiền."
+   }
+  ]
+ },
+ {
+  "id": "p7-0006",
+  "part": "part7",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "Article",
+    "text": "Da Nang Startup Wins National Award\n\nDA NANG — SeaTech, a three-year-old company that makes water-cleaning equipment for fish farms, won this year's Young Innovator Award on Friday. The company's device, which uses solar power, has helped farmers reduce fish deaths by up to 40 percent. SeaTech's founder, Ms. Vu Thi Ha, said the prize money will be used to open a factory in Quang Nam next year. \"Our goal is to reach 1,000 farms by 2028,\" she said. The company currently employs 35 people."
+   }
+  ],
+  "translation_vi": [
+   "Startup Đà Nẵng đoạt giải thưởng quốc gia\n\nĐÀ NẴNG — SeaTech, công ty ba năm tuổi chuyên sản xuất thiết bị lọc nước cho trang trại nuôi cá, đã đoạt giải Nhà sáng tạo trẻ năm nay vào thứ Sáu. Thiết bị của công ty chạy bằng năng lượng mặt trời, đã giúp nông dân giảm tới 40% lượng cá chết. Nhà sáng lập SeaTech, chị Vũ Thị Hà, cho biết tiền thưởng sẽ được dùng để mở một nhà máy ở Quảng Nam vào năm sau. \"Mục tiêu của chúng tôi là có mặt ở 1.000 trang trại vào năm 2028\", chị nói. Hiện công ty có 35 nhân viên."
+  ],
+  "questions": [
+   {
+    "id": "p7-0006-1",
+    "prompt": "What does SeaTech produce?",
+    "choices": [
+     "Fishing boats",
+     "Software for farmers",
+     "Solar panels for homes",
+     "Equipment for fish farms"
+    ],
+    "answer": 3,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*A company that makes **water-cleaning equipment for fish farms***. Bẫy là *solar*: năng lượng mặt trời chỉ là nguồn điện của thiết bị.",
+    "translation_vi": "SeaTech sản xuất gì? → Thiết bị cho trang trại nuôi cá."
+   },
+   {
+    "id": "p7-0006-2",
+    "prompt": "What does SeaTech plan to do with the prize money?",
+    "choices": [
+     "Build a factory",
+     "Hire a new founder",
+     "Buy fish farms",
+     "Open an office in Da Nang"
+    ],
+    "answer": 0,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*The prize money will be used to **open a factory** in Quang Nam next year.*",
+    "translation_vi": "SeaTech định dùng tiền thưởng để làm gì? → Xây một nhà máy."
+   },
+   {
+    "id": "p7-0006-3",
+    "prompt": "What is suggested about SeaTech?",
+    "choices": [
+     "It has won many awards.",
+     "It has 1,000 customers.",
+     "It is based in Quang Nam.",
+     "It was founded about three years ago."
+    ],
+    "answer": 3,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "*A **three-year-old** company* = công ty mới ba năm tuổi. Còn 1.000 trang trại chỉ là **mục tiêu** đến năm 2028, chưa phải con số hiện tại.",
+    "translation_vi": "Bài báo gợi ý điều gì về SeaTech? → Công ty được thành lập khoảng ba năm trước."
+   }
+  ]
+ },
+ {
+  "id": "p7-0007",
+  "part": "part7",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Schedule",
+    "text": "Riverside Fitness Center – Class Schedule (Week of June 10)\n\nYoga – Monday and Wednesday, 6:00 p.m., Room A\nSpinning – Tuesday and Thursday, 7:00 a.m., Room B\nPilates – Friday, 6:30 p.m., Room A\n\nNote: The Thursday spinning class is cancelled this week because the instructor is attending a training course. Members who signed up for it may join the Tuesday class instead, or receive a free personal training session."
+   }
+  ],
+  "translation_vi": [
+   "Trung tâm thể hình Riverside – Lịch lớp (tuần bắt đầu 10/6)\n\nYoga – thứ Hai và thứ Tư, 6 giờ tối, phòng A\nĐạp xe trong nhà – thứ Ba và thứ Năm, 7 giờ sáng, phòng B\nPilates – thứ Sáu, 6 giờ 30 tối, phòng A\n\nLưu ý: Lớp đạp xe thứ Năm tuần này bị hủy vì huấn luyện viên đi dự khóa đào tạo. Hội viên đã đăng ký lớp này có thể chuyển sang lớp thứ Ba, hoặc nhận một buổi tập riêng với huấn luyện viên miễn phí."
+  ],
+  "questions": [
+   {
+    "id": "p7-0007-1",
+    "prompt": "When is the Pilates class held?",
+    "choices": [
+     "On Friday evening",
+     "On Tuesday morning",
+     "On Thursday morning",
+     "On Monday evening"
+    ],
+    "answer": 0,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*Pilates – Friday, **6:30 p.m.***: p.m. là buổi chiều tối.",
+    "translation_vi": "Lớp Pilates diễn ra khi nào? → Tối thứ Sáu."
+   },
+   {
+    "id": "p7-0007-2",
+    "prompt": "Why is a class cancelled?",
+    "choices": [
+     "Room B is being repaired.",
+     "The instructor is attending training.",
+     "The center is closed for a holiday.",
+     "Too few members signed up."
+    ],
+    "answer": 1,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*…cancelled this week because the instructor is **attending a training course***.",
+    "translation_vi": "Vì sao một lớp bị hủy? → Huấn luyện viên đi dự khóa đào tạo."
+   },
+   {
+    "id": "p7-0007-3",
+    "prompt": "What is offered to members affected by the cancellation?",
+    "choices": [
+     "A free personal training session",
+     "A refund of their monthly fee",
+     "A yoga class in Room B",
+     "A discount on equipment"
+    ],
+    "answer": 0,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "Hội viên có hai lựa chọn: chuyển sang lớp thứ Ba, **hoặc** nhận *a free personal training session*. Chỉ lựa chọn thứ hai có trong đáp án.",
+    "translation_vi": "Hội viên bị ảnh hưởng vì lớp bị hủy được đề nghị gì? → Một buổi tập riêng miễn phí."
+   }
+  ]
+ },
+ {
+  "id": "p7-0008",
+  "part": "part7",
+  "level": "B1",
+  "docs": [
+   {
+    "label": "Notice",
+    "text": "Parking Notice – Hoang Gia Office Building\n\nFrom Monday, July 1, the underground parking garage will be available only to vehicles with a valid parking permit. Permits can be requested from the building management office on the ground floor. Visitors must park in the public lot on Le Loi Street, which is a five-minute walk from the building. Vehicles without a permit will be asked to leave the garage."
+   }
+  ],
+  "translation_vi": [
+   "Thông báo đỗ xe – Tòa nhà văn phòng Hoàng Gia\n\nTừ thứ Hai, ngày 1/7, hầm đỗ xe chỉ dành cho xe có giấy phép đỗ xe còn hiệu lực. Có thể xin giấy phép tại văn phòng ban quản lý ở tầng trệt. Khách đến làm việc phải đỗ xe ở bãi công cộng trên đường Lê Lợi, cách tòa nhà năm phút đi bộ. Xe không có giấy phép sẽ được yêu cầu ra khỏi hầm."
+  ],
+  "questions": [
+   {
+    "id": "p7-0008-1",
+    "prompt": "What will change on July 1?",
+    "choices": [
+     "A permit will be needed to use the garage.",
+     "Visitors will receive free parking.",
+     "Parking fees will increase.",
+     "The garage will close."
+    ],
+    "answer": 0,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*The garage will be available **only to vehicles with a valid parking permit***: từ 1/7 phải có **giấy phép** mới được đỗ trong hầm. Hầm không đóng cửa.",
+    "translation_vi": "Điều gì sẽ thay đổi vào ngày 1/7? → Phải có giấy phép mới được dùng hầm đỗ xe."
+   },
+   {
+    "id": "p7-0008-2",
+    "prompt": "Where should visitors park?",
+    "choices": [
+     "On the ground floor",
+     "In front of the building",
+     "In the underground garage",
+     "In a public lot nearby"
+    ],
+    "answer": 3,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*Visitors must park in the **public lot on Le Loi Street**, … a five-minute walk*: bãi công cộng ở gần đó.",
+    "translation_vi": "Khách đến làm việc nên đỗ xe ở đâu? → Ở một bãi đỗ công cộng gần đó."
+   },
+   {
+    "id": "p7-0008-3",
+    "prompt": "The word \"valid\" in the notice is closest in meaning to",
+    "choices": [
+     "expensive",
+     "large",
+     "very strong",
+     "current and accepted"
+    ],
+    "answer": 3,
+    "tags": [
+     "polysemy"
+    ],
+    "explain_vi": "**Valid** = **còn hiệu lực**, hợp lệ (giấy tờ còn hạn, được chấp nhận).",
+    "translation_vi": "Từ \"valid\" trong thông báo gần nghĩa nhất với cụm nào? → current and accepted (còn hạn và được chấp nhận)."
+   }
+  ]
+ },
+ {
+  "id": "p7-0009",
+  "part": "part7",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "Advertisement",
+    "text": "Sky Print Services\n\nBusiness cards – 300,000 dong per box of 200\nBrochures – 2,500 dong per copy (minimum 100 copies)\nPosters – 50,000 dong each\n\nOrders over 2,000,000 dong receive free delivery within Ho Chi Minh City. Standard orders are ready in three business days. Express service (next business day) is available for an extra 20 percent."
+   },
+   {
+    "label": "E-mail",
+    "text": "To: orders@skyprint.vn\nFrom: Mai Anh, Lotus Travel\nSubject: Order request\n\nHello,\n\nWe would like to order 400 brochures for a travel fair next week. We also need two boxes of business cards for our new sales manager. Since the fair starts on Thursday, we will need everything by Wednesday at the latest. Today is Monday, so please let me know if that is possible.\n\nMai Anh"
+   }
+  ],
+  "translation_vi": [
+   "Dịch vụ in Sky Print\n\nDanh thiếp – 300.000 đồng một hộp 200 tấm\nTờ rơi – 2.500 đồng một tờ (tối thiểu 100 tờ)\nÁp phích – 50.000 đồng một tấm\n\nĐơn trên 2.000.000 đồng được giao miễn phí trong TP. Hồ Chí Minh. Đơn thường sẵn sàng sau ba ngày làm việc. Có dịch vụ in nhanh (xong vào ngày làm việc kế tiếp) với phụ phí 20%.",
+   "Gửi: orders@skyprint.vn\nTừ: Mai Anh, Lotus Travel\nTiêu đề: Yêu cầu đặt hàng\n\nXin chào,\n\nChúng tôi muốn đặt 400 tờ rơi cho một hội chợ du lịch vào tuần sau. Chúng tôi cũng cần hai hộp danh thiếp cho trưởng phòng kinh doanh mới. Vì hội chợ bắt đầu vào thứ Năm nên chậm nhất thứ Tư chúng tôi phải nhận đủ hàng. Hôm nay là thứ Hai, xin cho tôi biết liệu có kịp không.\n\nMai Anh"
+  ],
+  "questions": [
+   {
+    "id": "p7-0009-1",
+    "prompt": "What is the purpose of the e-mail?",
+    "choices": [
+     "To place an order",
+     "To ask for a job",
+     "To complain about a delivery",
+     "To cancel a fair"
+    ],
+    "answer": 0,
+    "tags": [
+     "purpose"
+    ],
+    "explain_vi": "*We would like to **order** 400 brochures…*: e-mail dùng để **đặt hàng**.",
+    "translation_vi": "Mục đích của e-mail là gì? → Để đặt hàng."
+   },
+   {
+    "id": "p7-0009-2",
+    "prompt": "How much will the brochures cost before any extra charges?",
+    "choices": [
+     "250,000 dong",
+     "1,000,000 dong",
+     "2,500,000 dong",
+     "600,000 dong"
+    ],
+    "answer": 1,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "Ghép hai văn bản: **400 tờ** (e-mail) × **2.500 đồng** (quảng cáo) = **1.000.000 đồng**.",
+    "translation_vi": "Tờ rơi giá bao nhiêu khi chưa tính phụ phí? → 1.000.000 đồng."
+   },
+   {
+    "id": "p7-0009-3",
+    "prompt": "What is suggested about Ms. Anh's order?",
+    "choices": [
+     "It will be ready the same day.",
+     "It is for 200 business cards.",
+     "It does not qualify for free delivery.",
+     "It includes posters."
+    ],
+    "answer": 2,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "Tổng đơn: tờ rơi 1.000.000 + hai hộp danh thiếp 600.000 = **1.600.000 đồng**, chưa tới mức **2.000.000** để được giao miễn phí. Hai hộp danh thiếp là 400 tấm, không phải 200.",
+    "translation_vi": "Có thể suy ra gì về đơn hàng của chị Anh? → Đơn hàng không đủ điều kiện được giao miễn phí."
+   },
+   {
+    "id": "p7-0009-4",
+    "prompt": "What will Ms. Anh most likely have to do to receive the order on time?",
+    "choices": [
+     "Order fewer brochures",
+     "Change the fair date",
+     "Pick up the order on Thursday",
+     "Pay an extra 20 percent"
+    ],
+    "answer": 3,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "Đặt hàng thứ Hai, đơn thường mất **ba ngày làm việc** nên thứ Năm mới xong, trễ so với hạn thứ Tư. Vì vậy chị ấy cần dịch vụ in nhanh, tức trả thêm **20%**.",
+    "translation_vi": "Nhiều khả năng chị Anh phải làm gì để nhận hàng kịp lúc? → Trả thêm 20%."
+   }
+  ]
+ },
+ {
+  "id": "p7-0010",
+  "part": "part7",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "Job advertisement",
+    "text": "Hai Au Hotel – Front Desk Supervisor\n\nWe are looking for a front desk supervisor to join our team in Nha Trang. Responsibilities include training new receptionists, handling guest complaints, and preparing weekly reports. Requirements: at least two years of hotel experience, good English, and the ability to work night shifts. Experience with the RoomMaster booking system is a plus. Send applications to hr@haiauhotel.vn by May 20."
+   },
+   {
+    "label": "E-mail",
+    "text": "To: hr@haiauhotel.vn\nFrom: Tran Quoc Bao\nDate: May 18\nSubject: Front Desk Supervisor position\n\nDear Hiring Manager,\n\nI am writing to apply for the front desk supervisor position. I have worked as a receptionist at the Blue Sea Resort for three years, where I also trained new staff. I use English every day with international guests. Although I have not used RoomMaster, I learn new software quickly. I am available to work any shift, including nights. My résumé is attached.\n\nSincerely,\nTran Quoc Bao"
+   }
+  ],
+  "translation_vi": [
+   "Khách sạn Hải Âu – Giám sát lễ tân\n\nChúng tôi đang tìm một giám sát lễ tân cho đội ngũ ở Nha Trang. Công việc gồm đào tạo lễ tân mới, xử lý phàn nàn của khách và làm báo cáo hằng tuần. Yêu cầu: ít nhất hai năm kinh nghiệm khách sạn, tiếng Anh tốt và làm được ca đêm. Có kinh nghiệm dùng hệ thống đặt phòng RoomMaster là một lợi thế. Gửi hồ sơ đến hr@haiauhotel.vn trước ngày 20/5.",
+   "Gửi: hr@haiauhotel.vn\nTừ: Trần Quốc Bảo\nNgày: 18/5\nTiêu đề: Vị trí Giám sát lễ tân\n\nKính gửi Quản lý tuyển dụng,\n\nTôi viết thư này để ứng tuyển vị trí giám sát lễ tân. Tôi đã làm lễ tân ở Blue Sea Resort ba năm, ở đó tôi cũng đào tạo nhân viên mới. Tôi dùng tiếng Anh hằng ngày với khách quốc tế. Dù chưa dùng RoomMaster, tôi học phần mềm mới rất nhanh. Tôi có thể làm mọi ca, kể cả ca đêm. Sơ yếu lý lịch của tôi được đính kèm.\n\nTrân trọng,\nTrần Quốc Bảo"
+  ],
+  "questions": [
+   {
+    "id": "p7-0010-1",
+    "prompt": "What is NOT mentioned as a responsibility of the position?",
+    "choices": [
+     "Setting room prices",
+     "Handling complaints",
+     "Preparing reports",
+     "Training receptionists"
+    ],
+    "answer": 0,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "Câu hỏi có chữ **NOT**: tìm việc **không** được nhắc tới. Ba việc *training, handling complaints, preparing reports* đều có trong tin tuyển dụng. *Setting room prices* (định giá phòng) thì không.",
+    "translation_vi": "Việc nào KHÔNG được nhắc tới trong nhiệm vụ của vị trí này? → Định giá phòng."
+   },
+   {
+    "id": "p7-0010-2",
+    "prompt": "What is indicated about Mr. Tran?",
+    "choices": [
+     "He lives in Nha Trang.",
+     "He has used RoomMaster.",
+     "He has more hotel experience than required.",
+     "He prefers day shifts."
+    ],
+    "answer": 2,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "Ghép hai văn bản: tin tuyển dụng yêu cầu **ít nhất 2 năm**, còn anh Trần có **3 năm**, tức nhiều hơn yêu cầu. Anh ấy chưa dùng RoomMaster và làm được cả ca đêm.",
+    "translation_vi": "Có thể suy ra gì về anh Trần? → Anh ấy có kinh nghiệm khách sạn nhiều hơn yêu cầu."
+   },
+   {
+    "id": "p7-0010-3",
+    "prompt": "When did Mr. Tran send his application?",
+    "choices": [
+     "The same day the job was posted",
+     "One week late",
+     "Two days before the deadline",
+     "On the deadline"
+    ],
+    "answer": 2,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "E-mail gửi ngày **18/5**, hạn chót là **20/5**, vậy là sớm **hai ngày**.",
+    "translation_vi": "Anh Trần gửi hồ sơ khi nào? → Hai ngày trước hạn chót."
+   },
+   {
+    "id": "p7-0010-4",
+    "prompt": "In the advertisement, the word \"plus\" is closest in meaning to",
+    "choices": [
+     "addition sign",
+     "advantage",
+     "bonus payment",
+     "total"
+    ],
+    "answer": 1,
+    "tags": [
+     "polysemy"
+    ],
+    "explain_vi": "*Experience with RoomMaster is **a plus*** = là một **lợi thế**, không phải *dấu cộng* hay *tiền thưởng*.",
+    "translation_vi": "Trong tin tuyển dụng, từ \"plus\" gần nghĩa nhất với từ nào? → advantage (lợi thế)."
+   }
+  ]
+ },
+ {
+  "id": "p7-0011",
+  "part": "part7",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "Schedule",
+    "text": "Vietnam Digital Marketing Forum – Saturday, November 9\n\n9:00 – 9:45  Opening speech: Ms. Dao Lan Anh, CEO of AdViet\n10:00 – 11:00  Social media for small businesses: Mr. Kevin Ross\n11:15 – 12:15  Writing better e-mail campaigns: Ms. Pham Thu Ha\n12:15 – 13:30  Lunch (Garden Restaurant, ground floor)\n13:30 – 14:30  Using data to understand customers: Mr. Le Van Tung"
+   },
+   {
+    "label": "E-mail",
+    "text": "To: Forum participants\nFrom: Forum organizers\nDate: November 6\nSubject: Schedule change\n\nDear participants,\n\nBecause of a flight delay, Mr. Ross will not arrive in time for his morning session. He will now speak from 13:30 to 14:30, and Mr. Le will move to the 10:00 time slot. All other sessions remain unchanged. We apologize for the inconvenience.\n\nForum organizers"
+   }
+  ],
+  "translation_vi": [
+   "Diễn đàn Tiếp thị số Việt Nam – Thứ Bảy, ngày 9/11\n\n9:00 – 9:45  Phát biểu khai mạc: chị Đào Lan Anh, CEO của AdViet\n10:00 – 11:00  Mạng xã hội cho doanh nghiệp nhỏ: anh Kevin Ross\n11:15 – 12:15  Viết chiến dịch e-mail hiệu quả hơn: chị Phạm Thu Hà\n12:15 – 13:30  Ăn trưa (nhà hàng Garden, tầng trệt)\n13:30 – 14:30  Dùng dữ liệu để hiểu khách hàng: anh Lê Văn Tùng",
+   "Gửi: Người tham dự diễn đàn\nTừ: Ban tổ chức\nNgày: 6/11\nTiêu đề: Thay đổi lịch trình\n\nThân gửi quý vị tham dự,\n\nDo chuyến bay bị trễ, anh Ross sẽ không đến kịp phiên buổi sáng. Anh ấy sẽ chuyển sang nói từ 13:30 đến 14:30, còn anh Lê sẽ chuyển lên khung giờ 10:00. Các phiên khác giữ nguyên. Chúng tôi xin lỗi vì sự bất tiện này.\n\nBan tổ chức"
+  ],
+  "questions": [
+   {
+    "id": "p7-0011-1",
+    "prompt": "Why was the e-mail sent?",
+    "choices": [
+     "To announce a change in the schedule",
+     "To introduce a new speaker",
+     "To cancel the forum",
+     "To change the lunch location"
+    ],
+    "answer": 0,
+    "tags": [
+     "purpose"
+    ],
+    "explain_vi": "Tiêu đề *Schedule change*: e-mail báo **đổi lịch**. Không có diễn giả mới, chỉ là hai người đổi giờ cho nhau.",
+    "translation_vi": "Vì sao e-mail này được gửi? → Để thông báo thay đổi lịch trình."
+   },
+   {
+    "id": "p7-0011-2",
+    "prompt": "What time will the session on using data begin?",
+    "choices": [
+     "13:30",
+     "11:15",
+     "9:00",
+     "10:00"
+    ],
+    "answer": 3,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "Phiên *Using data* là của **anh Lê**. Theo e-mail, anh Lê *will move to the **10:00** time slot*. Bẫy là 13:30: đó là giờ cũ trong lịch.",
+    "translation_vi": "Phiên về dùng dữ liệu bắt đầu lúc mấy giờ? → 10:00."
+   },
+   {
+    "id": "p7-0011-3",
+    "prompt": "Who will speak right before lunch?",
+    "choices": [
+     "Ms. Pham Thu Ha",
+     "Mr. Le Van Tung",
+     "Mr. Kevin Ross",
+     "Ms. Dao Lan Anh"
+    ],
+    "answer": 0,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "Phiên 11:15 – 12:15 nằm ngay trước giờ ăn trưa, và e-mail nói *All other sessions remain unchanged*, nên vẫn là **chị Phạm Thu Hà**.",
+    "translation_vi": "Ai sẽ nói ngay trước giờ ăn trưa? → Chị Phạm Thu Hà."
+   },
+   {
+    "id": "p7-0011-4",
+    "prompt": "In the e-mail, the word \"remain\" is closest in meaning to",
+    "choices": [
+     "return",
+     "leave",
+     "stay",
+     "remind"
+    ],
+    "answer": 2,
+    "tags": [
+     "vocab"
+    ],
+    "explain_vi": "*Remain unchanged* = **vẫn giữ** nguyên. *Remain* ≈ **stay**. Bẫy: *remind* (nhắc nhở) nhìn rất giống.",
+    "translation_vi": "Trong e-mail, từ \"remain\" gần nghĩa nhất với từ nào? → stay (vẫn giữ)."
+   }
+  ]
+ },
+ {
+  "id": "p7-0012",
+  "part": "part7",
+  "level": "B2",
+  "docs": [
+   {
+    "label": "Invoice",
+    "text": "Thanh Cong Office Supplies – Invoice #7781\nCustomer: Delta Accounting Co.\nDate: March 4\n\nPrinter paper (A4), 10 boxes × 120,000 = 1,200,000 dong\nBlack ink cartridges, 4 × 350,000 = 1,400,000 dong\nDesk lamps, 2 × 450,000 = 900,000 dong\nTotal: 3,500,000 dong\n\nPayment due within 30 days."
+   },
+   {
+    "label": "E-mail",
+    "text": "To: billing@thanhcong.vn\nFrom: Nguyen Bich Ngoc, Delta Accounting\nDate: March 6\nSubject: Invoice #7781\n\nHello,\n\nWe received our order yesterday, but there seems to be a mistake on the invoice. We ordered only one desk lamp, and only one lamp was delivered. Please send us a corrected invoice. We will make the payment as soon as we receive it.\n\nBest regards,\nNguyen Bich Ngoc"
+   }
+  ],
+  "translation_vi": [
+   "Văn phòng phẩm Thành Công – Hóa đơn số 7781\nKhách hàng: Công ty Kế toán Delta\nNgày: 4/3\n\nGiấy in A4, 10 thùng × 120.000 = 1.200.000 đồng\nHộp mực đen, 4 × 350.000 = 1.400.000 đồng\nĐèn bàn, 2 × 450.000 = 900.000 đồng\nTổng cộng: 3.500.000 đồng\n\nThanh toán trong vòng 30 ngày.",
+   "Gửi: billing@thanhcong.vn\nTừ: Nguyễn Bích Ngọc, Kế toán Delta\nNgày: 6/3\nTiêu đề: Hóa đơn số 7781\n\nXin chào,\n\nHôm qua chúng tôi đã nhận được hàng, nhưng hình như hóa đơn bị nhầm. Chúng tôi chỉ đặt một đèn bàn, và cũng chỉ nhận được một đèn. Vui lòng gửi lại cho chúng tôi hóa đơn đã sửa. Chúng tôi sẽ thanh toán ngay khi nhận được.\n\nTrân trọng,\nNguyễn Bích Ngọc"
+  ],
+  "questions": [
+   {
+    "id": "p7-0012-1",
+    "prompt": "What is the problem with the invoice?",
+    "choices": [
+     "It has the wrong customer name.",
+     "It does not include the paper.",
+     "It charges for an extra lamp.",
+     "It lists the wrong date."
+    ],
+    "answer": 2,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "Hóa đơn ghi **2** đèn, nhưng chị Ngọc nói *We ordered **only one** desk lamp*. Vậy là bị tính thừa một đèn.",
+    "translation_vi": "Hóa đơn có vấn đề gì? → Tính tiền thừa một chiếc đèn."
+   },
+   {
+    "id": "p7-0012-2",
+    "prompt": "What should the corrected total be?",
+    "choices": [
+     "2,600,000 dong",
+     "3,500,000 dong",
+     "3,950,000 dong",
+     "3,050,000 dong"
+    ],
+    "answer": 3,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "Bớt một đèn giá 450.000: 3.500.000 − 450.000 = **3.050.000 đồng**.",
+    "translation_vi": "Tổng tiền sau khi sửa phải là bao nhiêu? → 3.050.000 đồng."
+   },
+   {
+    "id": "p7-0012-3",
+    "prompt": "When was the order delivered?",
+    "choices": [
+     "On March 30",
+     "On March 6",
+     "On March 5",
+     "On March 4"
+    ],
+    "answer": 2,
+    "tags": [
+     "inference"
+    ],
+    "explain_vi": "E-mail gửi ngày **6/3** và nói *We received our order **yesterday***, vậy hàng đến ngày **5/3**. Ngày 4/3 là ngày lập hóa đơn.",
+    "translation_vi": "Hàng được giao vào ngày nào? → Ngày 5/3."
+   },
+   {
+    "id": "p7-0012-4",
+    "prompt": "What will Ms. Nguyen do after receiving a new invoice?",
+    "choices": [
+     "Return the lamp",
+     "Cancel the order",
+     "Pay the bill",
+     "Order more paper"
+    ],
+    "answer": 2,
+    "tags": [
+     "detail"
+    ],
+    "explain_vi": "*We will **make the payment** as soon as we receive it*: nhận được hóa đơn mới là chị ấy sẽ **thanh toán**.",
+    "translation_vi": "Chị Nguyễn sẽ làm gì sau khi nhận hóa đơn mới? → Thanh toán."
+   }
+  ]
+ }
+]

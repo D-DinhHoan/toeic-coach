@@ -244,8 +244,42 @@ main, main:focus-visible { outline: none; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
-.reading-hub .readout { padding: 0; margin-top: 4px; font-size: 11.5px; }
-.reading-hub .primary { max-width: 560px; margin: 0 0 32px; }
+.parts { list-style: none; border-top: 1px solid var(--ink); margin-bottom: 32px; max-width: 720px; background: var(--paper); }
+.reading-hub .parts > li { display: block; padding: 0; border-bottom: 1px solid var(--ink); }
+.part-row { display: grid; gap: 6px; padding: 18px 0 20px; transition: background .2s; }
+.part-row:hover { background: var(--surface); }
+.part-row .word { grid-area: auto; font-size: clamp(60px, 16vw, 104px); padding: 0 0 6px; }
+.reading-hub .readout { padding: 0; margin: 0; font-size: 11.5px; }
+.reading-hub .part-desc { padding: 0; font-size: 16px; max-width: 46ch; }
+.parts .part-cta.mono { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; color: var(--blue); font-size: 12.5px; font-weight: 600; }
+.part-cta svg { width: 18px; height: 18px; }
+.passage-stage { display: grid; }
+.passage {
+  position: relative; max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px var(--pad) 22px; border-bottom: 1px solid var(--ink); background: var(--paper);
+  font-size: 17px; line-height: 1.62; font-variation-settings: "wght" 420, "opsz" 17;
+}
+.passage:focus-visible { outline-offset: -2px; }
+.doc + .doc { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--ink); }
+.doc-label { color: var(--ink-2); margin-bottom: 10px; }
+.doc p + p { margin-top: 12px; }
+.passage .gap { height: auto; min-width: 0; margin: 0 .1em; vertical-align: baseline; }
+.passage .gap.blank { display: inline-block; min-width: 4.4em; text-align: center; border-bottom: 2px solid var(--ink); line-height: 1.2; }
+.passage .gap.blank .mono { font-size: 10.5px; color: var(--ink-2); }
+.passage .gap.is-current { border-bottom-color: var(--blue); background: var(--surface); }
+.passage .gap.is-current .mono { color: var(--blue); font-weight: 700; }
+.passage .gap b { font-variation-settings: "wght" 700, "opsz" 17; }
+.passage .gap s { font-variation-settings: "wght" 400, "opsz" 17; }
+.passage-tr { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ink); color: var(--ink-2); }
+.passage-tr summary { cursor: pointer; color: var(--blue); min-height: 44px; display: flex; align-items: center; }
+.passage-tr p { margin-top: 10px; }
+.passage-tr hr { border: 0; border-top: 1px solid var(--divider); margin: 16px 0 4px; }
+.quiz-panel { display: grid; gap: 14px; align-content: start; padding: 18px var(--pad) 32px; }
+.quiz-panel .readout { margin: 0; }
+.question { font-size: 20px; line-height: 1.35; font-weight: normal; font-variation-settings: "wght" 680, "opsz" 20; width: fit-content; background: var(--paper); }
+.quiz-panel .primary { margin-top: 4px; scroll-margin-bottom: calc(var(--nav-h) + 24px); }
+.quiz-panel button.primary { width: 100%; }
+.quiz-panel .translation { margin-top: 0; font-size: 17px; max-width: none; }
 .sentence {
   width: fit-content; max-width: 26ch; background: var(--paper);
   font-size: 26px; line-height: 1.42; letter-spacing: -.01em;
@@ -336,6 +370,10 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
   .translation { font-size: 24px; max-width: 720px; font-variation-settings: "wght" 440, "opsz" 24; }
   .quiz .review-stage { min-height: 0; border-right: 0; padding: 48px var(--pad) 0; }
   .quiz .review-answer { width: 100%; max-width: calc(720px + 2 * var(--pad)); padding: 28px var(--pad) 56px; }
+  .passage-stage { grid-template-columns: minmax(0, 640px) minmax(340px, 420px); align-items: start; }
+  .passage { max-height: none; overflow: visible; padding: 40px var(--pad) 56px; border-bottom: 0; border-right: 1px solid var(--ink); font-size: 18px; min-height: calc(100dvh - 62px); }
+  .passage .gap b { font-variation-settings: "wght" 700, "opsz" 18; }
+  .quiz-panel { position: sticky; top: 0; padding: 40px 32px 56px; }
   .gap b { font-variation-settings: "wght" 780, "opsz" 48; }
   .gap s { font-variation-settings: "wght" 400, "opsz" 48; }
   .soon { padding: 56px var(--pad); }

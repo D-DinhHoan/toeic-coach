@@ -1,12 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkVocab, checkGrammar, checkQuestions, toDeck } from "../js/content.js";
+import { checkVocab, checkGrammar, checkQuestions, checkPassages, toDeck } from "../js/content.js";
 
 const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const vocab = load("content/vocab.json");
 const grammar = load("content/grammar.json");
 const part5 = load("content/part5.json");
+const part6 = load("content/part6.json");
+const part7 = load("content/part7.json");
 
 const PLACEMENT_MISSES = ["invoice", "front desk", "unload", "board", "headquarters", "suspend", "customs", "shipment", "brand", "proposal", "committee", "contractor", "bid", "faulty", "equipment", "merger", "workshop", "deadline", "audit", "sponsorship", "terms", "extend", "fluctuation", "exchange rate", "management", "postpone", "facility", "qualifications", "outline", "shareholder", "decline", "quarterly", "around the clock", "renovation", "disruption", "operations", "flaw", "recall", "thorough", "firm", "fraudulent", "meet", "cover", "launch", "promote"];
 
@@ -62,4 +64,26 @@ test("question checker catches bad answers, blanks and duplicate choices", () =>
   assert.ok(problems.some((p) => p.includes("___")));
   assert.ok(problems.some((p) => p.includes("choices")));
   assert.ok(problems.some((p) => p.includes("thiếu translation_vi")));
+});
+
+test("part 6 has 8+ passages with four blanks each", () => {
+  assert.deepEqual(checkPassages(part6, "part6"), []);
+  assert.ok(part6.length >= 8, `part6 ${part6.length}`);
+  assert.ok(part6.every((p) => p.questions.some((q) => q.tags.includes("insert"))), "each passage has a sentence-insertion blank");
+});
+
+test("part 7 has 12+ sets with single and double passages", () => {
+  assert.deepEqual(checkPassages(part7, "part7"), []);
+  assert.ok(part7.length >= 12, `part7 ${part7.length}`);
+  assert.ok(part7.some((p) => p.docs.length === 1) && part7.some((p) => p.docs.length === 2));
+});
+
+test("passage checker catches missing blanks, prompts and translations", () => {
+  const bad = [{ id: "p6-x", part: "part6", level: "B1", docs: [{ label: "E-mail", text: "Only [1] and [2]." }], translation_vi: [],
+    questions: [{ id: "p6-x-1", choices: ["a", "b", "c", "d"], answer: 0, tags: ["vocab"], explain_vi: "x", translation_vi: "y" }] }];
+  const problems = checkPassages(bad, "part6");
+  assert.ok(problems.some((p) => p.includes("4 câu")));
+  assert.ok(problems.some((p) => p.includes("translation_vi")));
+  const noPrompt = [{ ...bad[0], id: "p7-x", part: "part7", translation_vi: ["t"], questions: [{ ...bad[0].questions[0], id: "p7-x-1" }, { ...bad[0].questions[0], id: "p7-x-2", prompt: "Why?" }] }];
+  assert.ok(checkPassages(noPrompt, "part7").some((p) => p.includes("prompt")));
 });

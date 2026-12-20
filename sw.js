@@ -20,7 +20,7 @@ const SHELL = [
   "js/review.js",
   "js/content.js",
   "content/vocab.json",
-  "content/grammar.json", "content/part5.json",
+  "content/grammar.json", "content/part5.json", "content/part6.json", "content/part7.json",
   "assets/fonts/roboto-flex-latin.woff2",
   "assets/fonts/roboto-flex-latin-ext.woff2",
   "assets/fonts/roboto-flex-vietnamese.woff2",

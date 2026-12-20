@@ -13,7 +13,7 @@ const today = todayIso();
 const isDemo = new URLSearchParams(location.search).has("demo");
 const device = matchMedia("(min-width: 1024px)").matches ? "laptop" : "phone";
 let state = loadState(isDemo, today);
-let content = { deck: [], part5: [] };
+let content = { deck: [], part5: [], part6: [], part7: [] };
 let account = { status: isDemo || !config.FIREBASE ? "local" : "loading", online: navigator.onLine };
 let unmount = null;
 
@@ -43,7 +43,7 @@ function render() {
   } else if (route === "review") {
     unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
   } else if (route === "reading") {
-    unmount = mountReading(view, { part: param, items: content.part5, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
+    unmount = mountReading(view, { part: param, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else {
     view.innerHTML = renderSoon(route);
   }
