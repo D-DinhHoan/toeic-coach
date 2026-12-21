@@ -1,0 +1,68 @@
+{
+  "missedMany": [
+    "Nghỉ {missed} ngày liền rồi đấy. Định để đến hôm thi mới học một thể à?",
+    "{missed} ngày không động vào sách. Gớm, nghỉ còn chăm hơn học.",
+    "Ối giời, {missed} ngày liền vắng mặt. Mấy cái thẻ tưởng bạn bỏ nhà đi rồi.",
+    "{missed} ngày rồi đấy. Từ vựng nó không tự chui vào đầu đâu mà ngồi chờ.",
+    "Nghỉ {missed} ngày mà vẫn mở app ra được à? Mặt cũng dày ra phết.",
+    "{missed} ngày không học, 600 điểm chắc đang tự đi bộ tới nhỉ?",
+    "Thôi xong, {missed} ngày nghỉ liền tù tì. Hè 2027 nó không lùi lại chờ ai đâu.",
+    "Nghỉ {missed} ngày thế này thì đăng ký thi làm gì cho tốn tiền."
+  ],
+  "missed1": [
+    "Hôm qua trốn học rồi nhé. Hôm nay mà trốn nữa là thành thói đấy.",
+    "Hôm qua bỏ một hôm. Một hôm thôi, nhưng cứ một hôm một hôm là hết năm.",
+    "Hôm qua đi đâu mà không học? Bận đến mức không có nổi 5 phút à?",
+    "Hôm qua nghỉ rồi, hôm nay giỏi thì trốn tiếp xem nào.",
+    "Nghỉ một hôm tưởng không sao, đến lúc ngồi phòng thi mới biết sao đấy.",
+    "Hôm qua lười rồi thì hôm nay học bù đi chứ, còn đứng đấy nhìn à?",
+    "Ô hay, ô lịch hôm qua trống trơn. Nhìn có ngứa mắt không?",
+    "Hôm qua không học mà tối vẫn ngủ ngon được à? Tài thật đấy."
+  ],
+  "backlog": [
+    "{due} thẻ dồn lại rồi đấy. Để thêm vài hôm nữa là thành núi, lúc ấy đừng có kêu.",
+    "{due} thẻ đến hạn. Nợ thẻ cũng như nợ tiền, càng để lâu càng lãi.",
+    "Gớm, {due} thẻ chưa ôn. Định để dành làm của hồi môn à?",
+    "{due} thẻ nằm chờ từ đời nào. Thẻ nó mọc rêu ra rồi kia kìa.",
+    "Cứ đà này thì {due} thẻ hôm nay, mai thành gấp đôi. Ôn luôn đi cho nhẹ người.",
+    "{due} thẻ. Không ôn thì xóa app đi cho đỡ chật máy."
+  ],
+  "halfCards": [
+    "Học được tí đã nghỉ à? Còn {due} thẻ nữa kia, làm nốt đi rồi hẵng đi chơi.",
+    "Làm được nửa chừng rồi bỏ đấy à? Còn {due} thẻ, có chạy đằng giời.",
+    "Còn có {due} thẻ thôi mà cũng không làm nốt được. Đến khổ.",
+    "Đã mở ra học thì học cho trót, còn {due} thẻ nằm đấy nhìn mình kìa.",
+    "Ăn cơm còn biết ăn cho hết bát, ôn thẻ thì để thừa {due} cái.",
+    "Học kiểu đánh trống bỏ dùi thế này thì 600 nó cũng bỏ mình thôi. Còn {due} thẻ.",
+    "Ôn được một ít rồi tự thưởng nghỉ luôn à? Còn {due} thẻ, chưa đến lượt thưởng đâu."
+  ],
+  "halfPractice": [
+    "Ôn thẻ xong thì giỏi lắm, nhưng chưa làm bài nào thì vẫn chưa xong đâu.",
+    "Thuộc từ mà không làm bài thì cũng như học bơi trên cạn. Làm một bài đi.",
+    "Còn đúng một bài nữa là đạt mà cũng lười. Có 5 phút thôi chứ mấy.",
+    "Hết thẻ rồi, giờ làm một bài cho ra ngô ra khoai đi, đừng dừng ở đấy.",
+    "Ô lịch hôm nay sắp đậm rồi, thiếu đúng một bài. Để nó nhạt thế mà chịu được à?",
+    "Thẻ ôn rồi, bài chưa làm. Đi thi người ta không hỏi thẻ đâu, người ta hỏi đề."
+  ],
+  "behind": [
+    "Đang chậm {behind} từ so với lộ trình. Cứ thong thả thế này thì hè 2027 thành hè 2028.",
+    "Chậm {behind} từ rồi đấy. Mỗi ngày phải {need} từ mới mới kịp, liệu mà học.",
+    "Lộ trình chạy trước bạn {behind} từ. Đuổi theo đi chứ, còn đứng ngắm à?",
+    "Thiếu {behind} từ so với nhịp. Từ giờ {need} từ một ngày, không thì đừng mơ 600.",
+    "{behind} từ đang nợ. Nợ chồng nợ thì đến lúc thi chỉ có nước ngồi khóc.",
+    "Chậm {behind} từ. Rùa nó bò còn đều hơn thế."
+  ],
+  "openedIdle": [
+    "Mở app ra ngắm à? Ngắm xong thì học đi chứ.",
+    "Vào đến đây rồi thì bấm Học ngay đi, đứng ngoài cửa làm gì.",
+    "Hôm nay chưa học chữ nào đâu đấy. Định để tối muộn rồi lại kêu buồn ngủ à?",
+    "Mở app là bước dễ nhất rồi, còn bước học thì sao?",
+    "Ô lịch hôm nay trống trơn kìa. Học một tí cho nó có nét.",
+    "Lướt mạng thì cả tiếng, học thì chưa được phút nào."
+  ],
+  "done": [
+    "Thế là được. Mai đừng có giở chứng.",
+    "Hôm nay đạt. Đừng tưởng thế là xong, mai lại thế nữa.",
+    "Ừ, hôm nay thì không ai nói được gì. Giữ thế mà làm."
+  ]
+}

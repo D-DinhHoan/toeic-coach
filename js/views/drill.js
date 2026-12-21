@@ -10,7 +10,7 @@ const MODE_VI = { listen: "Nghe → chọn nghĩa", type: "Nghĩa → gõ từ",
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const hintFor = (word) => word.split(" ").map((w) => `${w[0]}${" _".repeat(w.length - 1)}`).join("   ");
 
-export function mountDrill(root, { deck, cards, today, onSave }) {
+export function mountDrill(root, { deck, cards, today, onSave, onAnswer }) {
   const seen = new Set();
   let round = [];
   let results = [];
@@ -153,6 +153,7 @@ export function mountDrill(root, { deck, cards, today, onSave }) {
   function record(ok, extra = {}) {
     results[index] = { ok, ...extra };
     if (!ok) onSave(task.entry.id, missedCard(cards[task.entry.id], today));
+    onAnswer?.(ok);
     draw();
     root.querySelector('[data-action="next"]')?.focus({ preventScroll: true });
   }

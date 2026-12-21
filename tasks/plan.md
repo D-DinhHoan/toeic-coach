@@ -57,6 +57,12 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 
 ### Checkpoint cuối: đạt đủ 11 Success Criteria, bạn dùng thử 2–3 ngày
 
+### Phase 5: Tiến độ và kỷ luật (spec/SPEC-tiendo.md, spec/SPEC-push.md)
+- [x] T17: daylog: ghi lại mỗi ngày học gì, dùng `increment` trên `days/{ngày}`
+- [x] T18: Lịch tháng trên Học nhanh, bấm vào ngày để xem chi tiết
+- [x] T19: Giám sát ở màn Tiến độ, thêm 50 câu kháy
+- [ ] T20: Thông báo đẩy 20:00 (GitHub Actions + FCM), cần khóa từ bạn
+
 ## Risks and Mitigations
 
 | Rủi ro | Mức | Cách xử lý |

@@ -1,6 +1,8 @@
 import { daysUntil } from "./mastery.js";
 import { loadState, todayIso, saveLocal, loadLocal, clearLocal } from "./state.js";
-import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc, ensureBaseline } from "./store.js";
+import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc, ensureBaseline, logDay } from "./store.js";
+import { addToDay, COUNTERS } from "./daylog.js";
+import { buildSession } from "./srs.js";
 import { loadContent } from "./content.js";
 import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
@@ -11,6 +13,7 @@ import { mountListening } from "./views/listening.js";
 import { warmUp } from "./grader.js";
 import { translateStats, GRADED_PARTS } from "./practice.js";
 import { mountProgress } from "./views/progress.js";
+import { wireCalendar } from "./views/calendar.js";
 
 const config = self.APP_CONFIG;
 const view = document.getElementById("view");
@@ -34,6 +37,17 @@ function persist(kind, id, data) {
   else saveLocal(kind, state[kind]);
 }
 
+function noteDay(delta) {
+  state.days[today] = addToDay(state.days[today], delta);
+  if (state.demo) return;
+  if (account.status === "signed-in") logDay(account.uid, today, delta);
+  else saveLocal("days", state.days);
+}
+
+function checkCleared() {
+  if (account.status !== "loading" && content.deck.length && !state.days[today]?.cleared && !buildSession(content.deck, state.cards, today, config.NEW_PER_DAY).length) noteDay({ cleared: true });
+}
+
 function render() {
   const { route, param, focus } = parseRoute();
   unmount?.();
@@ -45,10 +59,11 @@ function render() {
   if (route === "quick") {
     view.innerHTML = renderQuick({ deck: content.deck, content, state, today, config, account });
     settleQuick(view);
+    wireCalendar(view, { state, today });
   } else if (route === "review" && param === "drill") {
-    unmount = mountDrill(view, { deck: content.deck, cards: state.cards, today, onSave: (id, card) => persist("cards", id, card) });
+    unmount = mountDrill(view, { deck: content.deck, cards: state.cards, today, onSave: (id, card) => persist("cards", id, card), onAnswer: (ok) => noteDay({ drilled: 1, drillMissed: ok ? 0 : 1 }) });
   } else if (route === "review") {
-    unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
+    unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => { persist("cards", id, card); noteDay({ reviewed: 1 }); checkCleared(); } });
   } else if (route === "reading" && param === "queue") {
     unmount = mountQueue(view, { items: [...content.translate, ...content.writing], attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading" && param === "writing") {
@@ -87,7 +102,7 @@ async function connectStore() {
       return render();
     }
     markDay(user.uid, today, device);
-    const progress = await loadProgress(user.uid).catch(() => ({ cards: {}, attempts: {}, days: 1 }));
+    const progress = await loadProgress(user.uid).catch(() => ({ cards: {}, attempts: {}, days: {} }));
     for (const kind of ["cards", "attempts"]) {
       for (const [id, data] of Object.entries(loadLocal(kind))) {
         if (!progress[kind][id]) {
@@ -97,10 +112,17 @@ async function connectStore() {
       }
       clearLocal(kind);
     }
+    for (const [day, rec] of Object.entries(loadLocal("days"))) {
+      const delta = Object.fromEntries([...COUNTERS, "cleared"].filter((k) => rec[k]).map((k) => [k, rec[k]]));
+      progress.days[day] = addToDay(progress.days[day], delta);
+      logDay(user.uid, day, delta);
+    }
+    clearLocal("days");
     const baseline = await ensureBaseline(user.uid, config.BASELINE).catch(() => config.BASELINE);
-    state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts, baseline, scores: { ...baseline } };
+    state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts, days: progress.days, baseline, scores: { ...baseline } };
+    checkCleared();
     warmIfPending();
-    account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, progress.days), online: navigator.onLine };
+    account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, Object.keys(progress.days).length), online: navigator.onLine };
     if (!["review", "reading", "listening"].includes(parseRoute().route) || !parseRoute().param) render();
   });
 }
@@ -131,6 +153,7 @@ async function start() {
     view.innerHTML = `<section class="soon"><p>Chưa tải được bài học. Kiểm tra mạng rồi mở lại app nha.</p></section>`;
     return;
   }
+  checkCleared();
   render();
   warmIfPending();
   if (account.status === "loading") connectStore();

@@ -217,6 +217,40 @@ Spec: `spec/SPEC-drill.md`.
 - **Cỡ:** S
 
 ### Checkpoint cuối
-- [ ] Đạt đủ 11 Success Criteria. (Còn chờ bạn thử Listening và Ôn lẻ trên điện thoại khi offline.)
+- [x] Đạt đủ 11 Success Criteria. (Bạn đã thử Listening và Ôn lẻ offline trên điện thoại ngày 2026-12-21.)
 - [x] `node --test` xanh.
 - [ ] Bạn dùng thử 2–3 ngày trước khi chốt V1.
+
+## Phase 4: Tiến độ (spec/SPEC-tiendo.md, spec/SPEC-push.md)
+
+### T17: daylog: ghi lại mỗi ngày học gì ✅
+- **Tiêu chí đạt:**
+  - [x] Ôn thẻ, từ mới, Ôn lẻ và "Hết thẻ" được cộng vào `days/{ngày}` bằng `increment` + `merge`. Khi chưa đăng nhập thì lưu ở localStorage, đăng nhập thì gộp lên.
+  - [x] `js/daylog.js` có hàm trạng thái ngày (đạt / có học / bỏ / trống / đang mở), tổng hợp chi tiết ngày, nhịp lộ trình. Có test.
+- **File:** `js/daylog.js`, `js/store.js`, `js/app.js`, `js/views/review.js`, `js/views/drill.js`, `tests/daylog.test.js`
+- **Cỡ:** M
+
+### T18: Lịch tháng trên Học nhanh ✅
+- **Tiêu chí đạt:**
+  - [x] Lưới tháng 7 cột, độ đậm chữ theo lượng học, ngày đạt gạch chân xanh, ngày bỏ viền nét đứt, có khung hôm nay, nút ‹ › chuyển tháng.
+  - [x] Bấm hoặc Enter vào một ngày thì mở chi tiết ngay bên dưới. Chuyển ngày được bằng phím mũi tên, mỗi ô có `aria-label`.
+  - [x] Ở 390px không cuộn ngang, ô cao ≥ 44px. Màn Học nhanh dưới 1 giây khi giả lập CPU chậm 6 lần.
+- **File:** `js/views/calendar.js`, `js/views/quick.js`, `css/style.css`
+- **Cỡ:** M
+
+### T19: Giám sát và câu kháy ✅
+- **Tiêu chí đạt:**
+  - [x] Đầu màn Tiến độ có khối Giám sát: số ngày đạt / có học / bỏ trong tháng, đợt bỏ gần nhất, nhịp lộ trình, hàng ô 28 ngày.
+  - [x] `content/jabs.json` có 50 câu, chia 7 tình huống (thêm `halfDone`). `js/jabs.js` chọn câu theo thứ tự ưu tiên, giữ cùng một câu trong ngày. Có test.
+  - [x] Câu kháy hiện ở đầu màn Học nhanh.
+- **File:** `js/jabs.js`, `content/jabs.json`, `js/views/progress.js`, `js/views/quick.js`, `tests/daylog.test.js`
+- **Cỡ:** M
+
+### Checkpoint: Tiến độ
+- [x] `node --test` xanh. Đã kiểm tra trên Chrome ở 390px và 1440px.
+- [ ] Thử ghi dữ liệu thật từ 2 máy (chờ bạn).
+
+### T20: Thông báo đẩy 20:00 (spec/SPEC-push.md)
+- **Tiêu chí đạt:** xem phần Success Criteria trong spec.
+- **Phụ thuộc:** T17, T19, cùng VAPID key và service account từ bạn.
+- **Cỡ:** M

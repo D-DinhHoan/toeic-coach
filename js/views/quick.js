@@ -4,6 +4,9 @@ import { translateStats } from "../practice.js";
 import { pickNext, LESSONS } from "../quick.js";
 import { currentScores } from "../report.js";
 import { TAG_VI } from "./reading.js";
+import { buildLog, pace } from "../daylog.js";
+import { jabSituation, pickJab } from "../jabs.js";
+import { calendarHtml } from "./calendar.js";
 
 const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
 
@@ -86,6 +89,9 @@ export function renderQuick({ deck, content, state, today, config, account }) {
   const dueCount = remaining.filter((v) => state.cards[v.id]).length;
   const newCount = remaining.length - dueCount;
   const boxText = heroBox == null ? "Từ mới" : `Hộp ${heroBox}/5`;
+  const log = buildLog(state);
+  const rate = pace({ cards: state.cards, first: log.first, today, examDate: config.EXAM_DATE, goal: config.VOCAB_GOAL });
+  const jab = pickJab(content.jabs || {}, jabSituation({ log, today, left: remaining.length, pace: rate }), today);
 
   const cells = words.map((v) => {
     const box = state.cards[v.id]?.box ?? null;
@@ -106,6 +112,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
   return `
     <div class="quick">
       <section class="account" aria-label="Tài khoản">${accountBlock(account)}</section>
+      ${jab ? `<section class="jab jab-${jab.kind}" aria-label="Nhắc nhở hôm nay"><p>${escapeHtml(jab.text)}</p></section>` : ""}
       <section class="stage" aria-labelledby="hero-word">
         <div class="stage-body">
           <h1 id="hero-word" class="word" lang="en" data-weight="${weightForBox(heroBox)}" data-progress="${progressForBox(heroBox)}" style="--w:100;--len:${hero.front.length};--wd:${widthForWord(hero.front)}">${escapeHtml(hero.front)}</h1>
@@ -119,6 +126,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
         <p class="meaning">${heroLine(hero)}</p>
         ${nextBlock(pickNext({ deck, cards: state.cards, attempts: state.attempts, content, today, newPerDay: config.NEW_PER_DAY }))}
       </section>
+      <section class="cal" aria-labelledby="cal-title">${calendarHtml(log, today, today.slice(0, 7), today)}</section>
       <section class="words" aria-labelledby="words-title">
         <div class="section-head"><h2 id="words-title">Từ hôm nay</h2><span class="mono">Nét càng đậm, càng thuộc</span></div>
         <ul class="cells">${cells}${pads}</ul>

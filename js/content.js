@@ -183,6 +183,6 @@ export function toDeck(vocab, grammar) {
 }
 
 export async function loadContent(fetchImpl = fetch) {
-  const [vocab, grammar, part5, part6, part7, translate, listening, writing] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7", "translate", "listening", "writing"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
-  return { vocab, grammar, part5, part6, part7, translate, writing, ...listening, deck: toDeck(vocab, grammar) };
+  const [vocab, grammar, part5, part6, part7, translate, listening, writing, jabs] = await Promise.all(["vocab", "grammar", "part5", "part6", "part7", "translate", "listening", "writing", "jabs"].map((name) => fetchImpl(`content/${name}.json`).then((r) => r.json())));
+  return { vocab, grammar, part5, part6, part7, translate, writing, jabs, ...listening, deck: toDeck(vocab, grammar) };
 }

@@ -42,6 +42,12 @@ export function markDay(uid, day, device) {
   setDoc(doc(api.db, "users", uid, "days", day), { device, openedAt: serverTimestamp() }, { merge: true }).catch(() => {});
 }
 
+export function logDay(uid, day, delta) {
+  const { doc, setDoc, increment } = api.fs;
+  const data = Object.fromEntries(Object.entries(delta).filter(([, v]) => v).map(([k, v]) => [k, v === true ? true : increment(v)]));
+  setDoc(doc(api.db, "users", uid, "days", day), data, { merge: true }).catch(() => {});
+}
+
 export async function ensureBaseline(uid, placement) {
   const { doc, getDoc, setDoc } = api.fs;
   const ref = doc(api.db, "users", uid, "meta", "baseline");
@@ -60,5 +66,5 @@ export async function loadProgress(uid) {
   const { collection, getDocs } = api.fs;
   const [cards, attempts, days] = await Promise.all(["cards", "attempts", "days"].map((kind) => getDocs(collection(api.db, "users", uid, kind))));
   const toMap = (snap) => Object.fromEntries(snap.docs.map((d) => [d.id, d.data()]));
-  return { cards: toMap(cards), attempts: toMap(attempts), days: days.size };
+  return { cards: toMap(cards), attempts: toMap(attempts), days: toMap(days) };
 }

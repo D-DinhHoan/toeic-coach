@@ -247,6 +247,7 @@ export function nextReview(box, correct, today) {
 
 - **Ôn lẻ** (luyện từ trộn 3 kiểu: nghe → nghĩa, nghĩa → gõ từ, câu khuyết có nghe), vào từ màn "Hết thẻ"/"Xong" của Ôn thẻ. Chi tiết: [SPEC-drill.md](SPEC-drill.md).
 - `baseline` lưu ở `users/{uid}/meta/baseline`, ghi một lần khi đăng nhập lần đầu, không bao giờ ghi đè.
+- **Tiến độ** (lịch tháng trên Học nhanh, khối Giám sát ở màn Tiến độ, 50 câu kháy). Doc `days/{ngày}` có thêm các trường cộng dồn `reviewed`, `drilled`, `drillMissed` và `cleared`. Chi tiết: [SPEC-tiendo.md](SPEC-tiendo.md).
 
 ## Out of Scope (Deferred)
 

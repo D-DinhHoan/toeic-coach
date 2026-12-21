@@ -1,6 +1,35 @@
 import { weightForBox, weightForRate } from "../mastery.js";
 import { SCORES, weeklyScores, currentScores, partRates, topTags, boxCounts, studyDays, buildReport } from "../report.js";
 import { TAG_VI } from "./reading.js";
+import { addDays } from "../srs.js";
+import { buildLog, dayStatus, monthSummary, lastMissRun, pace } from "../daylog.js";
+
+const dm = (iso) => `${Number(iso.slice(8))}/${Number(iso.slice(5, 7))}`;
+
+function watchBlock(state, today, config) {
+  const log = buildLog(state);
+  if (!log.first) {
+    return `<section class="watch" aria-labelledby="watch-title">
+      <div class="section-head"><h2 id="watch-title">Giám sát</h2><span class="mono">Tháng ${Number(today.slice(5, 7))}</span></div>
+      <p class="answer-hint">Chưa có ngày học nào. Bắt đầu ở <a href="#/review">Ôn thẻ</a>.</p></section>`;
+  }
+  const sum = monthSummary(log, today);
+  const run = lastMissRun(log, today);
+  const rate = pace({ cards: state.cards, first: log.first, today, examDate: config.EXAM_DATE, goal: config.VOCAB_GOAL });
+  const strip = Array.from({ length: 28 }, (_, i) => addDays(today, i - 27));
+  const counts = { met: 0, partial: 0, missed: 0 };
+  const statuses = strip.map((iso) => { const st = dayStatus(log, iso, today); if (st in counts) counts[st] += 1; return st; });
+  const paceText = rate.behind > 0 ? `<b>Chậm ${rate.behind} từ</b> so với nhịp` : rate.behind < 0 ? `<b>Nhanh hơn nhịp ${-rate.behind} từ</b>` : "<b>Đúng nhịp</b>";
+  const cell = (n, label, cls) => `<li class="${cls}"><span class="watch-n">${n}</span><span class="mono">${label}</span></li>`;
+  return `<section class="watch" aria-labelledby="watch-title">
+    <div class="section-head"><h2 id="watch-title">Giám sát</h2><span class="mono">Tháng ${Number(today.slice(5, 7))} · ${sum.counted + 1} ngày</span></div>
+    <ul class="watch-cells">${cell(sum.met, "Đạt", "w-met")}${cell(sum.partial, "Có học", "w-partial")}${cell(sum.missed, "Bỏ", "w-missed")}</ul>
+    <p class="watch-line">${paceText} · đã học ${rate.learned}/${rate.target} từ theo lộ trình. Cần <b>${rate.need} từ mới/ngày</b> để có ${config.VOCAB_GOAL.toLocaleString("vi-VN")} từ trước ${dm(config.EXAM_DATE)}/${config.EXAM_DATE.slice(0, 4)}.</p>
+    ${run ? `<p class="watch-line">Đợt bỏ gần nhất: <b>${run.length} ngày</b>${run.length > 1 ? `, ${dm(run.start)}–${dm(run.end)}` : `, ${dm(run.end)}`}${run.endsYesterday ? " (vừa hôm qua)" : ""}.</p>` : ""}
+    <ol class="watch-strip" role="img" aria-label="28 ngày gần nhất: đạt ${counts.met}, có học ${counts.partial}, bỏ ${counts.missed}">${statuses.map((st) => `<li class="cal-${st}"></li>`).join("")}</ol>
+    <p class="watch-ends mono"><span>${dm(strip[0])}</span><span>28 ngày</span><span>Hôm nay</span></p>
+  </section>`;
+}
 
 const W = 240;
 const H = 124;
@@ -64,6 +93,7 @@ export function mountProgress(root, { content, state, today, config, account }) 
   root.innerHTML = `
     <div class="progress">
       <div class="progress-main">
+      ${watchBlock(state, today, config)}
       <section class="progress-hero" aria-labelledby="mastered">
         <h1 id="mastered" class="word" style="--w:${masteredWeight};--len:${Math.max(count.length, 2)};--wd:100"><span class="sr-only">Đã thuộc </span>${count}</h1>
         <p class="readout mono">/ ${config.VOCAB_GOAL.toLocaleString("vi-VN")} từ đã thuộc (hộp ≥ 3) · ${days} ngày học · wght <b>${masteredWeight}</b></p>
