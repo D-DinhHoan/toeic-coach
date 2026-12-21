@@ -51,6 +51,7 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 
 ### Phase 4: Học nhanh và tiến độ
 - [x] T14: Màn "Học nhanh" tự chọn bài tiếp theo
+- [x] T14b: Ôn lẻ, luyện từ trộn 3 kiểu (spec/SPEC-drill.md)
 - [ ] T15: Dashboard và nút xuất báo cáo
 - [ ] T16: Baseline, README cho GitHub, kiểm tra màn 390px, kiểm tra cuối
 

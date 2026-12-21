@@ -4,6 +4,7 @@ import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc } fr
 import { loadContent } from "./content.js";
 import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
+import { mountDrill } from "./views/drill.js";
 import { mountReading } from "./views/reading.js";
 import { mountTranslate, mountWriting, mountQueue } from "./views/translate.js";
 import { mountListening } from "./views/listening.js";
@@ -44,6 +45,8 @@ function render() {
   if (route === "quick") {
     view.innerHTML = renderQuick({ deck: content.deck, content, state, today, config, account });
     settleQuick(view);
+  } else if (route === "review" && param === "drill") {
+    unmount = mountDrill(view, { deck: content.deck, cards: state.cards, today, onSave: (id, card) => persist("cards", id, card) });
   } else if (route === "review") {
     unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
   } else if (route === "reading" && param === "queue") {

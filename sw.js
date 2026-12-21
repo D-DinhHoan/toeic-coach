@@ -15,7 +15,7 @@ const SHELL = [
   "js/grader.js",
   "js/views/quick.js",
   "js/views/soon.js",
-  "js/views/review.js", "js/views/reading.js", "js/views/translate.js", "js/views/listening.js", "js/views/writing.js", "js/speech.js", "js/practice.js", "js/quick.js",
+  "js/views/review.js", "js/views/reading.js", "js/views/translate.js", "js/views/listening.js", "js/views/writing.js", "js/speech.js", "js/practice.js", "js/quick.js", "js/drill.js", "js/views/drill.js",
   "js/srs.js",
   "js/review.js",
   "js/content.js",

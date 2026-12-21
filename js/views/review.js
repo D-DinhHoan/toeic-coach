@@ -101,7 +101,8 @@ export function mountReview(root, { deck, cards, today, config, startId, onSave 
           <li><span>Quên</span><span class="mono">${sum.forgotten} thẻ · về hộp 0</span></li>
           <li><span>Đến hạn ngày mai</span><span class="mono">${sum.tomorrow} thẻ</span></li>
         </ul>
-        <a class="primary" href="#/quick">Về Học nhanh${arrow}</a>
+        <a class="primary" href="#/review/drill">Ôn lẻ · 2 phút <span class="mono">Nghe, gõ từ</span>${arrow}</a>
+        <a class="mono link" href="#/quick">Về Học nhanh</a>
       </section>`;
   }
 
@@ -110,8 +111,9 @@ export function mountReview(root, { deck, cards, today, config, startId, onSave 
     return `
       <section class="soon review-done" aria-labelledby="done-title">
         <h1 id="done-title" class="word" style="--w:900;--len:6;--wd:110">Hết thẻ</h1>
-        <p>Hôm nay không còn thẻ nào đến hạn.${next ? ` Lượt ôn tiếp theo vào ngày ${next.split("-").reverse().join("/")}.` : ""} Nghỉ chút, hoặc sang Reading làm vài câu nha.</p>
-        <a class="primary" href="#/quick">Về Học nhanh${arrow}</a>
+        <p>Hôm nay không còn thẻ nào đến hạn.${next ? ` Lượt ôn tiếp theo vào ngày ${next.split("-").reverse().join("/")}.` : ""} Muốn nhớ chắc hơn thì làm một lượt Ôn lẻ: nghe từ, gõ từ, điền vào câu.</p>
+        <a class="primary" href="#/review/drill">Ôn lẻ · 2 phút <span class="mono">Nghe, gõ từ</span>${arrow}</a>
+        <a class="mono link" href="#/quick">Về Học nhanh</a>
       </section>`;
   }
 

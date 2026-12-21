@@ -136,6 +136,21 @@ main, main:focus-visible { outline: none; }
 .readout { margin-top: 12px; color: var(--ink-2); width: fit-content; background: var(--paper); }
 .readout b { color: var(--blue); font-weight: 600; }
 .meaning { width: fit-content; background: var(--paper); margin-top: 14px; font-size: 20px; line-height: 1.35; font-variation-settings: "wght" 440, "opsz" 20; max-width: 34ch; }
+.drill-meaning { width: fit-content; max-width: 22ch; background: var(--paper); font-size: 34px; line-height: 1.2; font-weight: normal; font-variation-settings: "wght" 680, "opsz" 34; letter-spacing: -.01em; }
+.drill-stage .translation { font-size: 18px; }
+.drill-blank { padding: 18px 0 8px; }
+.drill-blank .gap { display: block; width: min(100%, 420px); height: 48px; margin: 0; border-bottom: 3px solid var(--ink); }
+.drill-play { width: fit-content; margin-top: 18px; gap: 10px; }
+.drill-play svg { width: 18px; height: 18px; }
+.feedback s { color: var(--red); text-decoration-thickness: 2px; font-variation-settings: "wght" 440, "opsz" 17; }
+.drill-hint { color: var(--ink-2); font-size: 16px; letter-spacing: .12em; text-transform: none; }
+.drill-input {
+  width: 100%; min-height: 56px; padding: 0 14px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
+  font: inherit; font-size: 22px; font-variation-settings: "wght" 520, "opsz" 22;
+}
+.drill-input:focus { outline: none; border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.review-done .link { display: flex; width: fit-content; margin-top: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
 .next-why { width: fit-content; max-width: 40ch; margin-top: 22px; background: var(--paper); color: var(--ink-2); font-size: 16px; line-height: 1.45; }
 .next-why b { color: var(--ink); font-weight: normal; font-variation-settings: "wght" 700, "opsz" 16; }
 .next-why + .primary { margin-top: 10px; }
@@ -504,6 +519,8 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
   .player { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "play meta speed"; gap: 20px; max-width: 720px; }
   .listen-script { min-height: calc(100dvh - 62px); }
   .listen-questions { display: block; }
+  .drill-meaning { font-size: clamp(40px, 3.6vw, 60px); font-variation-settings: "wght" 680, "opsz" 60; }
+  .drill-blank .gap { height: 160px; }
   .write-words { font-size: clamp(56px, 5vw, 88px); }
   .write-words b, .write-words span { font-variation-settings: "wght" 760, "opsz" 88; }
   .write-words span { font-variation-settings: "wght" 200, "opsz" 88; }

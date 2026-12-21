@@ -185,6 +185,17 @@ Hàm thuần `pickNext(state)` quyết định bài tiếp theo theo thứ tự:
 - **File:** `js/quick.js`, `js/views/quick.js`, `tests/quick.test.js`
 - **Cỡ:** M
 
+### T14b: Ôn lẻ (luyện từ trộn 3 kiểu) ✅
+Spec: `spec/SPEC-drill.md`.
+- **Tiêu chí đạt:**
+  - [x] `drill.test.js`: chọn thẻ yếu trước, không lặp trong phiên; đục lỗ được ≥ 200/223 từ; chấm gõ (đúng, sai 1 chữ, sai dạng, sai hẳn); sai thì due ngày mai và tụt 1 hộp, đúng thì giữ nguyên.
+  - [x] Một lượt 8 thẻ có đủ 3 kiểu (nghe → nghĩa, nghĩa → gõ từ, câu khuyết có nghe), chạy ở 390px và 1440px.
+  - [x] Vào được từ màn "Hết thẻ" và "Xong" của Ôn thẻ.
+- **Kiểm tra:** `node --test` và thủ công trên Chrome, điện thoại offline.
+- **Phụ thuộc:** T7, T12
+- **File:** `js/drill.js`, `js/views/drill.js`, `js/views/review.js`, `js/app.js`, `tests/drill.test.js`, `css/style.css`
+- **Cỡ:** M
+
 ### T15: Dashboard và xuất báo cáo
 - **Tiêu chí đạt:**
   - [ ] `report.js` tính từ dữ liệu attempts và cards: 3 cột điểm theo tuần, tỉ lệ đúng theo Part, top tag lỗi, số từ đã thuộc (hộp ≥ 3) so với mục tiêu 1.500, và tạo file Markdown báo cáo.
