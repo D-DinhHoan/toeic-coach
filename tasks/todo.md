@@ -175,11 +175,11 @@ Mặt trước thẻ là từ và câu ví dụ. Lật thẻ thấy nghĩa công
 
 ## Phase 4: Học nhanh và tiến độ
 
-### T14: Màn "Học nhanh"
+### T14: Màn "Học nhanh" ✅
 Hàm thuần `pickNext(state)` quyết định bài tiếp theo theo thứ tự: thẻ đến hạn → từ mới → điểm yếu (tag sai nhiều nhất) → Part ít làm nhất, xen kẽ Reading và Listening.
 - **Tiêu chí đạt:**
-  - [ ] `quick.test.js` kiểm tra thứ tự ưu tiên ở trên.
-  - [ ] Màn mở trong ≤ 2 giây; 1 chạm là vào bài; mỗi bài khoảng 5 phút.
+  - [x] `quick.test.js` kiểm tra thứ tự ưu tiên ở trên.
+  - [x] Màn mở trong ≤ 2 giây; 1 chạm là vào bài; mỗi bài khoảng 5 phút.
 - **Kiểm tra:** `node --test` và thủ công.
 - **Phụ thuộc:** T7, T9, T10, T12
 - **File:** `js/quick.js`, `js/views/quick.js`, `tests/quick.test.js`

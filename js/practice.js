@@ -1,6 +1,6 @@
 import { shuffle } from "./review.js";
 
-function latestByItem(attempts) {
+export function latestByItem(attempts) {
   const latest = {};
   for (const a of Object.values(attempts)) {
     if (!latest[a.itemId] || a.ts > latest[a.itemId].ts) latest[a.itemId] = a;

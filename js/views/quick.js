@@ -1,6 +1,8 @@
 import { weightForBox, progressForBox, widthForWord } from "../mastery.js";
 import { buildSession } from "../srs.js";
 import { translateStats } from "../practice.js";
+import { pickNext, LESSONS } from "../quick.js";
+import { TAG_VI } from "./reading.js";
 
 const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
 
@@ -56,7 +58,25 @@ function accountBlock(account) {
       <button class="link" type="button" data-action="sign-out">Đăng xuất</button></p>`;
 }
 
-export function renderQuick({ deck, state, today, config, account }) {
+const SECTION_VI = { reading: "Reading", listening: "Listening" };
+const arrowIcon = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
+
+function nextBlock(next) {
+  if (next.kind === "due" || next.kind === "new") {
+    const why = next.kind === "due" ? `${next.due} thẻ đến hạn ôn${next.cards > next.due ? `, kèm ${next.cards - next.due} từ mới` : ""}.` : `${next.cards} từ mới hôm nay.`;
+    return `<p class="next-why">${why}</p>
+      <a class="primary" href="${next.href}">Học ngay · ${next.minutes} phút <span class="mono">${next.cards} thẻ</span>${arrowIcon}</a>`;
+  }
+  const lesson = LESSONS[next.part];
+  if (next.kind === "weak") {
+    return `<p class="next-why">Ôn thẻ xong rồi. Bạn đang sai <b>${next.wrong}/${next.total}</b> câu dạng ${TAG_VI[next.tag] || next.tag}, làm một bài chỉ dạng này nha.</p>
+      <a class="primary" href="${next.href}">Luyện ${TAG_VI[next.tag] || next.tag} · ${next.minutes} phút <span class="mono">${lesson.title}</span>${arrowIcon}</a>`;
+  }
+  return `<p class="next-why">Ôn thẻ xong rồi. Tiếp theo là phần bạn làm ít nhất, xen kẽ Reading và Listening.</p>
+    <a class="primary" href="${next.href}">${lesson.title} · ${lesson.size} · ${next.minutes} phút <span class="mono">${SECTION_VI[lesson.section]}</span>${arrowIcon}</a>`;
+}
+
+export function renderQuick({ deck, content, state, today, config, account }) {
   const remaining = buildSession(deck, state.cards, today, config.NEW_PER_DAY);
   const done = deck.filter((v) => state.cards[v.id]?.lastReview === today && !remaining.includes(v));
   const words = [...remaining, ...done].slice(0, 12);
@@ -64,7 +84,6 @@ export function renderQuick({ deck, state, today, config, account }) {
   const heroBox = state.cards[hero.id]?.box ?? null;
   const dueCount = remaining.filter((v) => state.cards[v.id]).length;
   const newCount = remaining.length - dueCount;
-  const minutes = Math.max(2, Math.round(remaining.length * 0.4));
   const boxText = heroBox == null ? "Từ mới" : `Hộp ${heroBox}/5`;
 
   const cells = words.map((v) => {
@@ -97,9 +116,7 @@ export function renderQuick({ deck, state, today, config, account }) {
         </div>
         <p class="readout mono">${escapeHtml(hero.id)} · ${boxText} · wght ${weightForBox(heroBox)} · <b>${dueCount} đến hạn, ${newCount} mới</b></p>
         <p class="meaning">${heroLine(hero)}</p>
-        ${remaining.length
-          ? `<a class="primary" href="#/review">Học ngay · ${minutes} phút <span class="mono">${remaining.length} thẻ</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
-          : `<a class="primary" href="#/review">Hôm nay ôn xong rồi <span class="mono">Lịch ôn</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`}
+        ${nextBlock(pickNext({ deck, cards: state.cards, attempts: state.attempts, content, today, newPerDay: config.NEW_PER_DAY }))}
       </section>
       <section class="words" aria-labelledby="words-title">
         <div class="section-head"><h2 id="words-title">Từ hôm nay</h2><span class="mono">Nét càng đậm, càng thuộc</span></div>

@@ -19,6 +19,12 @@ const PARTS = {
   part7: { title: "Part 7", size: 2, cta: "Làm 2 bài", time: "~8 phút", passages: true, desc: "Đọc e-mail, thông báo, quảng cáo rồi trả lời câu hỏi. Có bài kép phải ghép thông tin từ hai văn bản." }
 };
 
+export function focusPool(all, focus) {
+  const has = (item) => (item.questions || [item]).some((q) => q.tags?.includes(focus));
+  return TAG_VI[focus] && all.some(has) ? all.filter(has) : all;
+}
+export const focusLabel = (focus) => (TAG_VI[focus] ? ` · ${TAG_VI[focus]}` : "");
+
 const questionCount = (part, pool) => (PARTS[part].passages ? pool.reduce((n, p) => n + p.questions.length, 0) : pool.length);
 
 function hubView(content, attempts) {
@@ -106,13 +112,13 @@ function recapLine(q, picked) {
   return `${label} ${filledGap(q, picked)}`;
 }
 
-export function mountReading(root, { part, content, attempts, device, onSave }) {
+export function mountReading(root, { part, focus, content, attempts, device, onSave }) {
   const cfg = PARTS[part];
   if (!cfg) {
     root.innerHTML = hubView(content, attempts);
     return null;
   }
-  const pool = content[part] || [];
+  const pool = focusPool(content[part] || [], focus);
   const pick = () => (cfg.passages ? flatten(buildSet(pool, passageAttempts(pool, attempts), cfg.size)) : buildSet(pool, attempts, cfg.size));
   const queue = pick();
   const results = [];
@@ -123,7 +129,7 @@ export function mountReading(root, { part, content, attempts, device, onSave }) 
   function progress() {
     return `
       <div class="review-progress">
-        <span class="mono">Câu ${index + 1}/${queue.length}</span>
+        <span class="mono">Câu ${index + 1}/${queue.length}${focusLabel(focus)}</span>
         <div class="track" style="--p:${index / queue.length}"><span class="fill"></span></div>
         <a class="mono link" href="#/reading">Dừng</a>
       </div>`;

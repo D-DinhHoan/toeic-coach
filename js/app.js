@@ -22,8 +22,8 @@ let account = { status: isDemo || !config.FIREBASE ? "local" : "loading", online
 let unmount = null;
 
 function parseRoute() {
-  const [route, param] = location.hash.replace(/^#\/?/, "").split("/");
-  return { route: ["quick", "review", "reading", "listening"].includes(route) || SOON_ROUTES.includes(route) ? route : "quick", param };
+  const [route, param, focus] = location.hash.replace(/^#\/?/, "").split("/");
+  return { route: ["quick", "review", "reading", "listening"].includes(route) || SOON_ROUTES.includes(route) ? route : "quick", param, focus };
 }
 
 function persist(kind, id, data) {
@@ -34,7 +34,7 @@ function persist(kind, id, data) {
 }
 
 function render() {
-  const { route, param } = parseRoute();
+  const { route, param, focus } = parseRoute();
   unmount?.();
   unmount = null;
   document.querySelectorAll(".nav a").forEach((link) => {
@@ -42,7 +42,7 @@ function render() {
     else link.removeAttribute("aria-current");
   });
   if (route === "quick") {
-    view.innerHTML = renderQuick({ deck: content.deck, state, today, config, account });
+    view.innerHTML = renderQuick({ deck: content.deck, content, state, today, config, account });
     settleQuick(view);
   } else if (route === "review") {
     unmount = mountReview(view, { deck: content.deck, cards: state.cards, today, config, startId: param, onSave: (id, card) => persist("cards", id, card) });
@@ -53,9 +53,9 @@ function render() {
   } else if (route === "reading" && param === "translate") {
     unmount = mountTranslate(view, { items: content.translate, attempts: state.attempts, device, config, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "reading") {
-    unmount = mountReading(view, { part: param, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
+    unmount = mountReading(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "listening") {
-    unmount = mountListening(view, { part: param, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
+    unmount = mountListening(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else {
     view.innerHTML = renderSoon(route);
   }

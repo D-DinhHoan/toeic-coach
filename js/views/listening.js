@@ -2,7 +2,7 @@ import { weightForRate, widthForWord } from "../mastery.js";
 import { buildSet, partStats, makeAttempt, passageAttempts, flatten } from "../practice.js";
 import { loadLocal, saveLocal } from "../state.js";
 import { RATES, englishVoices, castVoices, scriptFor, play } from "../speech.js";
-import { TAG_VI, escapeHtml, rich, arrow, choiceList, filledGap } from "./reading.js";
+import { TAG_VI, escapeHtml, rich, arrow, choiceList, filledGap, focusPool, focusLabel } from "./reading.js";
 
 const PARTS = {
   part2: { title: "Part 2", size: 10, cta: "Nghe 10 câu", time: "~5 phút", desc: "Nghe một câu hỏi và ba câu đáp, chọn câu đáp hợp lý. Giống đề thật: không in chữ, chỉ có A, B, C." },
@@ -142,11 +142,11 @@ function transcript(item) {
     </div>`;
 }
 
-export function mountListening(root, { part, content, attempts, device, onSave }) {
+export function mountListening(root, { part, focus, content, attempts, device, onSave }) {
   const cfg = PARTS[part];
   if (!cfg) return mountHub(root, { content, attempts });
   const settings = loadSettings();
-  const pool = content[part] || [];
+  const pool = focusPool(content[part] || [], focus);
   const pick = () => (cfg.sets ? flatten(buildSet(pool, passageAttempts(pool, attempts), cfg.size)) : buildSet(pool, attempts, cfg.size));
   const queue = pick();
   const results = [];
@@ -212,7 +212,7 @@ export function mountListening(root, { part, content, attempts, device, onSave }
   function progress() {
     return `
       <div class="review-progress">
-        <span class="mono">Câu ${index + 1}/${queue.length}</span>
+        <span class="mono">Câu ${index + 1}/${queue.length}${focusLabel(focus)}</span>
         <div class="track" style="--p:${index / queue.length}"><span class="fill"></span></div>
         <a class="mono link" href="#/listening">Dừng</a>
       </div>`;

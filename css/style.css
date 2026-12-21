@@ -136,6 +136,9 @@ main, main:focus-visible { outline: none; }
 .readout { margin-top: 12px; color: var(--ink-2); width: fit-content; background: var(--paper); }
 .readout b { color: var(--blue); font-weight: 600; }
 .meaning { width: fit-content; background: var(--paper); margin-top: 14px; font-size: 20px; line-height: 1.35; font-variation-settings: "wght" 440, "opsz" 20; max-width: 34ch; }
+.next-why { width: fit-content; max-width: 40ch; margin-top: 22px; background: var(--paper); color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+.next-why b { color: var(--ink); font-weight: normal; font-variation-settings: "wght" 700, "opsz" 16; }
+.next-why + .primary { margin-top: 10px; }
 .meaning b { font-variation-settings: "wght" 760, "opsz" 20; font-weight: normal; }
 .meaning s { color: var(--red); text-decoration-thickness: 2px; }
 
