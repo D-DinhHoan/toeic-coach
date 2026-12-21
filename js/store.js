@@ -42,6 +42,15 @@ export function markDay(uid, day, device) {
   setDoc(doc(api.db, "users", uid, "days", day), { device, openedAt: serverTimestamp() }, { merge: true }).catch(() => {});
 }
 
+export async function ensureBaseline(uid, placement) {
+  const { doc, getDoc, setDoc } = api.fs;
+  const ref = doc(api.db, "users", uid, "meta", "baseline");
+  const snap = await getDoc(ref);
+  if (snap.exists()) return snap.data();
+  setDoc(ref, { ...placement, source: "placement" }).catch(() => {});
+  return placement;
+}
+
 export function saveDoc(uid, kind, id, data) {
   const { doc, setDoc } = api.fs;
   setDoc(doc(api.db, "users", uid, kind, id), data).catch(() => {});

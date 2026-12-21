@@ -243,6 +243,11 @@ export function nextReview(box, correct, today) {
 10. Content đạt số lượng ở bảng Content V1, và `node --test` xanh toàn bộ.
 11. Giao diện ở bề rộng 390px: không cuộn ngang, nút bấm ≥ 44px.
 
+## Đã thêm sau V1
+
+- **Ôn lẻ** (luyện từ trộn 3 kiểu: nghe → nghĩa, nghĩa → gõ từ, câu khuyết có nghe), vào từ màn "Hết thẻ"/"Xong" của Ôn thẻ. Chi tiết: [SPEC-drill.md](SPEC-drill.md).
+- `baseline` lưu ở `users/{uid}/meta/baseline`, ghi một lần khi đăng nhập lần đầu, không bao giờ ghi đè.
+
 ## Out of Scope (Deferred)
 
 - Audio đề thi thật hoặc giọng người thật: làm sau khi giọng máy đã ổn.

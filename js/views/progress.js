@@ -51,7 +51,7 @@ function scoreTable(weeks) {
 }
 
 export function mountProgress(root, { content, state, today, config, account }) {
-  const baseline = config.BASELINE;
+  const baseline = state.baseline || config.BASELINE;
   const weeks = weeklyScores(state.attempts, baseline);
   const boxes = boxCounts(state.cards);
   const days = Math.max(account.days || 0, studyDays(state.attempts, state.cards));

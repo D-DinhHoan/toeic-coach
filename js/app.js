@@ -1,6 +1,6 @@
 import { daysUntil } from "./mastery.js";
 import { loadState, todayIso, saveLocal, loadLocal, clearLocal } from "./state.js";
-import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc } from "./store.js";
+import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc, ensureBaseline } from "./store.js";
 import { loadContent } from "./content.js";
 import { renderQuick, settleQuick, fitCells } from "./views/quick.js";
 import { mountReview } from "./views/review.js";
@@ -97,7 +97,8 @@ async function connectStore() {
       }
       clearLocal(kind);
     }
-    state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts };
+    const baseline = await ensureBaseline(user.uid, config.BASELINE).catch(() => config.BASELINE);
+    state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts, baseline, scores: { ...baseline } };
     warmIfPending();
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, progress.days), online: navigator.onLine };
     if (!["review", "reading", "listening"].includes(parseRoute().route) || !parseRoute().param) render();

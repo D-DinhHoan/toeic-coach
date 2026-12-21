@@ -206,17 +206,17 @@ Spec: `spec/SPEC-drill.md`.
 - **File:** `js/report.js`, `js/views/progress.js`, `tests/report.test.js`
 - **Cỡ:** M
 
-### T16: Baseline, README, kiểm tra cuối
+### T16: Baseline, README, kiểm tra cuối ✅
 - **Tiêu chí đạt:**
-  - [ ] Lần đăng nhập đầu tiên thì ghi `baseline` 5 / 6.5 / 5.
-  - [ ] `README.md` (tiếng Anh, để làm portfolio GitHub) có mô tả, ảnh chụp màn hình, kiến trúc, cách chạy.
-  - [ ] Đã kiểm tra màn 390px cho mọi view; đã tăng `CACHE_VERSION`.
+  - [x] Lần đăng nhập đầu tiên thì ghi `baseline` 5 / 6.5 / 5.
+  - [x] `README.md` (tiếng Anh, để làm portfolio GitHub) có mô tả, ảnh chụp màn hình, kiến trúc, cách chạy.
+  - [x] Đã kiểm tra màn 390px cho mọi view; đã tăng `CACHE_VERSION`.
 - **Kiểm tra:** đi lần lượt 11 Success Criteria.
 - **Phụ thuộc:** T15
 - **File:** `js/store.js`, `README.md`, `sw.js`, `style.css`
 - **Cỡ:** S
 
 ### Checkpoint cuối
-- [ ] Đạt đủ 11 Success Criteria.
-- [ ] `node --test` xanh.
+- [ ] Đạt đủ 11 Success Criteria. (Còn chờ bạn thử Listening và Ôn lẻ trên điện thoại khi offline.)
+- [x] `node --test` xanh.
 - [ ] Bạn dùng thử 2–3 ngày trước khi chốt V1.

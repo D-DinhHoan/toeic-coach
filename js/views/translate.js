@@ -53,7 +53,7 @@ const TRANSLATE = {
     gan_dung: ["Gần đúng", "Đúng khung câu nhưng còn thiếu hoặc sai từ quan trọng."],
     sai: ["Sai nghĩa chính", "Câu dịch hiểu sai ý chính của câu gốc."]
   },
-  scores: [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ngữ cảnh"]],
+  scores: [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]],
   errorHead: (e) => `<span class="err-span" lang="en">${escapeHtml(e.span)}</span>`,
   errorLine: (e) => `<p class="err-learner">${e.learner ? `Bạn viết: <s>${escapeHtml(e.learner)}</s>` : "Bạn chưa dịch chỗ này"}</p>`,
   aiNote: "AI chạy trên laptop nên đôi khi vẫn chấm lệch. Luôn đối chiếu với bản dịch chuẩn ở trên."

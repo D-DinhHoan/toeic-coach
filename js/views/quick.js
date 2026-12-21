@@ -125,7 +125,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
       </section>
       <section class="panel" aria-labelledby="scores-title">
         <div class="section-head"><h2 id="scores-title">Điểm của bạn</h2><span class="mono">Thang 10</span></div>
-        ${SCORE_LABELS.map((pair) => scoreRow(pair, currentScores(state.attempts) || state.scores, config.BASELINE)).join("")}
+        ${SCORE_LABELS.map((pair) => scoreRow(pair, currentScores(state.attempts) || state.scores, state.baseline || config.BASELINE)).join("")}
         ${pendingBlock(translateStats(state.attempts).pending)}
       </section>
     </div>`;
