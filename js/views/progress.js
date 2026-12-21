@@ -6,12 +6,25 @@ import { buildLog, dayStatus, monthSummary, lastMissRun, pace } from "../daylog.
 
 const dm = (iso) => `${Number(iso.slice(8))}/${Number(iso.slice(5, 7))}`;
 
-function watchBlock(state, today, config) {
+const PUSH_ERRORS = {
+  denied: "Thông báo đang bị chặn. Vào cài đặt trang web của Chrome, cho phép Thông báo rồi bấm lại.",
+  unsupported: "Trình duyệt này không nhận được thông báo đẩy. Trên điện thoại, mở app đã cài từ màn hình chính."
+};
+
+function pushBlock(push, note) {
+  if (!push?.supported) return "";
+  const text = note || (push.on ? "Đang bật trên máy này. 20:00 mà hôm nay chưa đạt thì máy báo." : "20:00 mà hôm nay chưa đạt, máy này sẽ nhận một câu kháy.");
+  return `<div class="watch-push">
+    <button type="button" class="secondary" data-action="push" aria-pressed="${push.on}">${push.on ? "Tắt nhắc 20:00" : "Bật nhắc 20:00"}</button>
+    <p class="answer-hint" role="status">${text}</p></div>`;
+}
+
+function watchBlock(state, today, config, push) {
   const log = buildLog(state);
   if (!log.first) {
     return `<section class="watch" aria-labelledby="watch-title">
       <div class="section-head"><h2 id="watch-title">Giám sát</h2><span class="mono">Tháng ${Number(today.slice(5, 7))}</span></div>
-      <p class="answer-hint">Chưa có ngày học nào. Bắt đầu ở <a href="#/review">Ôn thẻ</a>.</p></section>`;
+      <p class="answer-hint">Chưa có ngày học nào. Bắt đầu ở <a href="#/review">Ôn thẻ</a>.</p>${pushBlock(push)}</section>`;
   }
   const sum = monthSummary(log, today);
   const run = lastMissRun(log, today);
@@ -28,6 +41,7 @@ function watchBlock(state, today, config) {
     ${run ? `<p class="watch-line">Đợt bỏ gần nhất: <b>${run.length} ngày</b>${run.length > 1 ? `, ${dm(run.start)}–${dm(run.end)}` : `, ${dm(run.end)}`}${run.endsYesterday ? " (vừa hôm qua)" : ""}.</p>` : ""}
     <ol class="watch-strip" role="img" aria-label="28 ngày gần nhất: đạt ${counts.met}, có học ${counts.partial}, bỏ ${counts.missed}">${statuses.map((st) => `<li class="cal-${st}"></li>`).join("")}</ol>
     <p class="watch-ends mono"><span>${dm(strip[0])}</span><span>28 ngày</span><span>Hôm nay</span></p>
+    ${pushBlock(push)}
   </section>`;
 }
 
@@ -79,7 +93,7 @@ function scoreTable(weeks) {
     </details>`;
 }
 
-export function mountProgress(root, { content, state, today, config, account }) {
+export function mountProgress(root, { content, state, today, config, account, push, onPush }) {
   const baseline = state.baseline || config.BASELINE;
   const weeks = weeklyScores(state.attempts, baseline);
   const boxes = boxCounts(state.cards);
@@ -93,7 +107,7 @@ export function mountProgress(root, { content, state, today, config, account }) 
   root.innerHTML = `
     <div class="progress">
       <div class="progress-main">
-      ${watchBlock(state, today, config)}
+      ${watchBlock(state, today, config, push)}
       <section class="progress-hero" aria-labelledby="mastered">
         <h1 id="mastered" class="word" style="--w:${masteredWeight};--len:${Math.max(count.length, 2)};--wd:100"><span class="sr-only">Đã thuộc </span>${count}</h1>
         <p class="readout mono">/ ${config.VOCAB_GOAL.toLocaleString("vi-VN")} từ đã thuộc (hộp ≥ 3) · ${days} ngày học · wght <b>${masteredWeight}</b></p>
@@ -140,7 +154,21 @@ export function mountProgress(root, { content, state, today, config, account }) 
     root.querySelectorAll(".pt.is-active").forEach((p) => p.classList.remove("is-active"));
     pt.classList.add("is-active");
   };
-  const onClick = (event) => {
+  const onClick = async (event) => {
+    const toggle = event.target.closest('[data-action="push"]');
+    if (toggle) {
+      toggle.disabled = true;
+      toggle.nextElementSibling.textContent = push.on ? "Đang tắt…" : "Đang bật…";
+      let note = "";
+      try {
+        push.on = await onPush(!push.on);
+      } catch (error) {
+        note = PUSH_ERRORS[error.message] || "Chưa bật được, có thể do mất mạng. Thử lại khi có mạng nha.";
+      }
+      root.querySelector(".watch-push").outerHTML = pushBlock(push, note);
+      root.querySelector('[data-action="push"]')?.focus({ preventScroll: true });
+      return;
+    }
     if (!event.target.closest('[data-action="export"]')) return;
     const md = buildReport({ attempts: state.attempts, cards: state.cards, content, baseline, goal: config.VOCAB_GOAL, today, days, tagNames: TAG_VI });
     const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));

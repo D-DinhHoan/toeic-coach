@@ -1,4 +1,5 @@
-import { dayInfo, dayStatus, lastMissRun } from "./daylog.js";
+import { buildLog, dayInfo, dayStatus, lastMissRun, pace } from "./daylog.js";
+import { buildSession } from "./srs.js";
 
 export const JAB_VARS = { missedMany: ["missed"], backlog: ["due"], halfCards: ["due"], behind: ["behind", "need"] };
 
@@ -18,4 +19,10 @@ export function pickJab(jabs, situation, today) {
   if (!pool.length) return null;
   const seed = [...`${today}${situation.kind}`].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
   return { kind: situation.kind, text: pool[seed % pool.length].replace(/\{(\w+)\}/g, (_, key) => situation[key] ?? "") };
+}
+
+export function nudgeFor({ cards, attempts, days, deck, today, config, jabs, log = buildLog({ days, attempts, cards }) }) {
+  const left = buildSession(deck, cards, today, config.NEW_PER_DAY).length;
+  const rate = pace({ cards, first: log.first, today, examDate: config.EXAM_DATE, goal: config.VOCAB_GOAL });
+  return pickJab(jabs, jabSituation({ log, today, left, pace: rate }), today);
 }

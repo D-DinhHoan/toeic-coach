@@ -13,7 +13,7 @@ export async function initStore(firebaseConfig) {
   const db = fs.initializeFirestore(firebaseApp, {
     localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() })
   });
-  api = { auth: auth.getAuth(firebaseApp), lib: auth, db, fs };
+  api = { app: firebaseApp, auth: auth.getAuth(firebaseApp), lib: auth, db, fs };
   return true;
 }
 
@@ -46,6 +46,23 @@ export function logDay(uid, day, delta) {
   const { doc, setDoc, increment } = api.fs;
   const data = Object.fromEntries(Object.entries(delta).filter(([, v]) => v).map(([k, v]) => [k, v === true ? true : increment(v)]));
   setDoc(doc(api.db, "users", uid, "days", day), data, { merge: true }).catch(() => {});
+}
+
+export async function setPush(uid, device, on) {
+  const msg = await import(`${SDK}/firebase-messaging.js`);
+  if (!(await msg.isSupported())) throw new Error("unsupported");
+  const messaging = msg.getMessaging(api.app);
+  const { doc, setDoc, deleteField, serverTimestamp } = api.fs;
+  const ref = doc(api.db, "users", uid, "meta", "push");
+  if (!on) {
+    await msg.deleteToken(messaging).catch(() => {});
+    await setDoc(ref, { tokens: { [device]: deleteField() }, updatedAt: serverTimestamp() }, { merge: true });
+    return false;
+  }
+  if ((await Notification.requestPermission()) !== "granted") throw new Error("denied");
+  const token = await msg.getToken(messaging, { vapidKey: self.APP_CONFIG.VAPID_KEY, serviceWorkerRegistration: await navigator.serviceWorker.ready });
+  await setDoc(ref, { tokens: { [device]: token }, updatedAt: serverTimestamp() }, { merge: true });
+  return true;
 }
 
 export async function ensureBaseline(uid, placement) {

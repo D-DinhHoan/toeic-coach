@@ -45,6 +45,27 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("push", (event) => {
+  let msg = {};
+  try { msg = event.data?.json() || {}; } catch {}
+  const data = { ...(msg.notification || {}), ...(msg.data || {}) };
+  event.waitUntil(self.registration.showNotification(data.title || "TOEIC Coach", {
+    body: data.body || "Hôm nay chưa học đủ đâu đấy.",
+    icon: "assets/icons/icon-192.png",
+    tag: "nudge",
+    data: { url: new URL(data.url || "./#/quick", self.registration.scope).href }
+  }));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = event.notification.data?.url || self.registration.scope;
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+    const open = windows.find((w) => w.url.startsWith(self.registration.scope));
+    return open ? open.navigate(url).then((w) => (w || open).focus()) : self.clients.openWindow(url);
+  }));
+});
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || (new URL(request.url).origin !== location.origin && !request.url.startsWith(SDK))) return;

@@ -1,6 +1,6 @@
 import { daysUntil } from "./mastery.js";
 import { loadState, todayIso, saveLocal, loadLocal, clearLocal } from "./state.js";
-import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc, ensureBaseline, logDay } from "./store.js";
+import { initStore, onUser, signIn, signOut, markDay, loadProgress, saveDoc, ensureBaseline, logDay, setPush } from "./store.js";
 import { addToDay, COUNTERS } from "./daylog.js";
 import { buildSession } from "./srs.js";
 import { loadContent } from "./content.js";
@@ -75,7 +75,12 @@ function render() {
   } else if (route === "listening") {
     unmount = mountListening(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "progress") {
-    unmount = mountProgress(view, { content, state, today, config, account });
+    const push = { supported: account.status === "signed-in" && "Notification" in window && "PushManager" in window, on: Boolean(loadLocal("push").on) && globalThis.Notification?.permission === "granted" };
+    unmount = mountProgress(view, { content, state, today, config, account, push, onPush: async (on) => {
+      const result = await setPush(account.uid, device, on);
+      saveLocal("push", { on: result });
+      return result;
+    } });
   }
   const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent;
   document.title = route === "quick" || !label ? config.APP_NAME : `${label} · ${config.APP_NAME}`;

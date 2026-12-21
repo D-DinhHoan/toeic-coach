@@ -1,6 +1,6 @@
 self.APP_CONFIG = {
   APP_NAME: "Juan's TOEIC Coach",
-  CACHE_VERSION: "v35",
+  CACHE_VERSION: "v36",
   EXAM_DATE: "2027-06-01",
   TARGET_SCORE: 600,
   VOCAB_GOAL: 1500,
@@ -8,6 +8,7 @@ self.APP_CONFIG = {
   OLLAMA_URL: "http://localhost:11434",
   MODEL: "qwen3.5:4b",
   BASELINE: { vocab: 5, grammar: 6.5, context: 5 },
+  VAPID_KEY: "BNL3G2IdfbU1G36of6zNEj7wQsVmKbtfikAcQu-565pVyrF6wMF-UwFdQ8wFYO_kOf1AF6ktHIvVzRdPxYrGaHI",
   FIREBASE: {
     apiKey: "AIzaSyASCRcobSaQPDTzvW6OWkZYdSkWZr98whM",
     authDomain: "toeic-coach-f1e6c.firebaseapp.com",

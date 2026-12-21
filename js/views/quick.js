@@ -4,8 +4,8 @@ import { translateStats } from "../practice.js";
 import { pickNext, LESSONS } from "../quick.js";
 import { currentScores } from "../report.js";
 import { TAG_VI } from "./reading.js";
-import { buildLog, pace } from "../daylog.js";
-import { jabSituation, pickJab } from "../jabs.js";
+import { buildLog } from "../daylog.js";
+import { nudgeFor } from "../jabs.js";
 import { calendarHtml } from "./calendar.js";
 
 const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
@@ -90,8 +90,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
   const newCount = remaining.length - dueCount;
   const boxText = heroBox == null ? "Từ mới" : `Hộp ${heroBox}/5`;
   const log = buildLog(state);
-  const rate = pace({ cards: state.cards, first: log.first, today, examDate: config.EXAM_DATE, goal: config.VOCAB_GOAL });
-  const jab = pickJab(content.jabs || {}, jabSituation({ log, today, left: remaining.length, pace: rate }), today);
+  const jab = nudgeFor({ ...state, deck, today, config, jabs: content.jabs || {}, log });
 
   const cells = words.map((v) => {
     const box = state.cards[v.id]?.box ?? null;

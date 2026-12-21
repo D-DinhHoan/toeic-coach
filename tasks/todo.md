@@ -251,6 +251,10 @@ Spec: `spec/SPEC-drill.md`.
 - [ ] Thử ghi dữ liệu thật từ 2 máy (chờ bạn).
 
 ### T20: Thông báo đẩy 20:00 (spec/SPEC-push.md)
-- **Tiêu chí đạt:** xem phần Success Criteria trong spec.
+- **Tiêu chí đạt:**
+  - [x] Nút "Bật nhắc 20:00" ở khối Giám sát: lưu token FCM vào `meta/push`.
+  - [x] `sw.js` hiện thông báo khi nhận push; bấm vào thông báo thì mở màn Học nhanh.
+  - [x] `scripts/nudge.mjs` và `.github/workflows/nudge.yml`: dùng chung `nudgeFor` với app (đã có test).
+  - [ ] Có secret `FIREBASE_SERVICE_ACCOUNT` trên GitHub, chạy tay workflow thì điện thoại nhận thông báo.
 - **Phụ thuộc:** T17, T19, cùng VAPID key và service account từ bạn.
 - **Cỡ:** M

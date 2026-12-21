@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { addToDay, buildLog, dayInfo, dayStatus, monthSummary, lastMissRun, pace } from "../js/daylog.js";
-import { jabSituation, pickJab, JAB_VARS } from "../js/jabs.js";
+import { jabSituation, pickJab, nudgeFor, JAB_VARS } from "../js/jabs.js";
 
 const ts = (iso, hour = 10) => new Date(`${iso}T${String(hour).padStart(2, "0")}:00:00`).getTime();
 const today = "2026-12-21";
@@ -109,4 +109,14 @@ test("câu kháy giữ nguyên trong ngày và điền số thật", () => {
   assert.doesNotMatch(a.text, /\{/);
   const days = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"];
   assert.ok(new Set(days.map((d) => pickJab(jabs, sit, d).text)).size > 1);
+});
+
+test("nudgeFor: đủ dữ liệu như script 20:00 dùng", () => {
+  const config = { NEW_PER_DAY: 10, EXAM_DATE: "2027-06-01", VOCAB_GOAL: 1500 };
+  const deck = [{ id: "v-a" }, { id: "v-b" }];
+  const met = nudgeFor({ cards: { "v-a": { due: "2026-12-30", introduced: "2026-12-01" }, "v-b": { due: "2026-12-30" } }, attempts: { x: { part: "part5", ts: ts(today), correct: true } }, days: { [today]: { reviewed: 2, cleared: true } }, deck, today, config, jabs });
+  assert.equal(met.kind, "done");
+  const idle = nudgeFor({ cards: { "v-a": { due: today, introduced: "2026-12-20" } }, attempts: {}, days: { "2026-12-20": { reviewed: 3 } }, deck, today, config, jabs });
+  assert.equal(idle.kind, "openedIdle");
+  assert.doesNotMatch(idle.text, /\{/);
 });
