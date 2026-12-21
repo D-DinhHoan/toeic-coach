@@ -196,11 +196,11 @@ Spec: `spec/SPEC-drill.md`.
 - **File:** `js/drill.js`, `js/views/drill.js`, `js/views/review.js`, `js/app.js`, `tests/drill.test.js`, `css/style.css`
 - **Cỡ:** M
 
-### T15: Dashboard và xuất báo cáo
+### T15: Dashboard và xuất báo cáo ✅
 - **Tiêu chí đạt:**
-  - [ ] `report.js` tính từ dữ liệu attempts và cards: 3 cột điểm theo tuần, tỉ lệ đúng theo Part, top tag lỗi, số từ đã thuộc (hộp ≥ 3) so với mục tiêu 1.500, và tạo file Markdown báo cáo.
-  - [ ] Dashboard vẽ đường điểm bằng SVG, có baseline.
-  - [ ] Nút "Xuất báo cáo" tải về file `.md`.
+  - [x] `report.js` tính từ dữ liệu attempts và cards: 3 cột điểm theo tuần, tỉ lệ đúng theo Part, top tag lỗi, số từ đã thuộc (hộp ≥ 3) so với mục tiêu 1.500, và tạo file Markdown báo cáo.
+  - [x] Dashboard vẽ đường điểm bằng SVG, có baseline.
+  - [x] Nút "Xuất báo cáo" tải về file `.md`.
 - **Kiểm tra:** `node --test` và thủ công.
 - **Phụ thuộc:** T14
 - **File:** `js/report.js`, `js/views/progress.js`, `tests/report.test.js`

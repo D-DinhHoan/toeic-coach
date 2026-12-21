@@ -2,6 +2,7 @@ import { weightForBox, progressForBox, widthForWord } from "../mastery.js";
 import { buildSession } from "../srs.js";
 import { translateStats } from "../practice.js";
 import { pickNext, LESSONS } from "../quick.js";
+import { currentScores } from "../report.js";
 import { TAG_VI } from "./reading.js";
 
 const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
@@ -124,7 +125,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
       </section>
       <section class="panel" aria-labelledby="scores-title">
         <div class="section-head"><h2 id="scores-title">Điểm của bạn</h2><span class="mono">Thang 10</span></div>
-        ${SCORE_LABELS.map((pair) => scoreRow(pair, state.scores, config.BASELINE)).join("")}
+        ${SCORE_LABELS.map((pair) => scoreRow(pair, currentScores(state.attempts) || state.scores, config.BASELINE)).join("")}
         ${pendingBlock(translateStats(state.attempts).pending)}
       </section>
     </div>`;

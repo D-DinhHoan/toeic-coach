@@ -10,7 +10,7 @@ import { mountTranslate, mountWriting, mountQueue } from "./views/translate.js";
 import { mountListening } from "./views/listening.js";
 import { warmUp } from "./grader.js";
 import { translateStats, GRADED_PARTS } from "./practice.js";
-import { renderSoon, SOON_ROUTES } from "./views/soon.js";
+import { mountProgress } from "./views/progress.js";
 
 const config = self.APP_CONFIG;
 const view = document.getElementById("view");
@@ -24,7 +24,7 @@ let unmount = null;
 
 function parseRoute() {
   const [route, param, focus] = location.hash.replace(/^#\/?/, "").split("/");
-  return { route: ["quick", "review", "reading", "listening"].includes(route) || SOON_ROUTES.includes(route) ? route : "quick", param, focus };
+  return { route: ["quick", "review", "reading", "listening", "progress"].includes(route) ? route : "quick", param, focus };
 }
 
 function persist(kind, id, data) {
@@ -59,8 +59,8 @@ function render() {
     unmount = mountReading(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "listening") {
     unmount = mountListening(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
-  } else {
-    view.innerHTML = renderSoon(route);
+  } else if (route === "progress") {
+    unmount = mountProgress(view, { content, state, today, config, account });
   }
   const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent;
   document.title = route === "quick" || !label ? config.APP_NAME : `${label} · ${config.APP_NAME}`;
