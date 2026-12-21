@@ -255,6 +255,12 @@ Spec: `spec/SPEC-drill.md`.
   - [x] Nút "Bật nhắc 20:00" ở khối Giám sát: lưu token FCM vào `meta/push`.
   - [x] `sw.js` hiện thông báo khi nhận push; bấm vào thông báo thì mở màn Học nhanh.
   - [x] `scripts/nudge.mjs` và `.github/workflows/nudge.yml`: dùng chung `nudgeFor` với app (đã có test).
-  - [ ] Có secret `FIREBASE_SERVICE_ACCOUNT` trên GitHub, chạy tay workflow thì điện thoại nhận thông báo.
+  - [x] Có secret `FIREBASE_SERVICE_ACCOUNT` trên GitHub (2026-12-22).
+  - [x] Chạy tay workflow thì điện thoại nhận được thông báo sau khoảng 30 giây (bạn đã thử ngày 2026-12-22).
 - **Phụ thuộc:** T17, T19, cùng VAPID key và service account từ bạn.
 - **Cỡ:** M
+
+### T21: Câu gây tò mò + 100 câu kháy (spec/SPEC-hooks.md) ✅
+- [x] `js/hooks.js` chọn từ 4 nguồn: sắp thuộc, lỗi của bạn, từ nhiều nghĩa, mẹo TOEIC (`content/tips.json`, 22 mẹo). Có test.
+- [x] `content/jabs.json` có 100 câu. Thêm chủ đề tương lai đen tối và tiền, công sức bố mẹ.
+- [x] Màn Học nhanh: câu tò mò nằm dưới câu kháy. Thông báo: tiêu đề là câu kháy, nội dung là câu tò mò, bấm vào thì mở đúng thẻ hoặc bài.

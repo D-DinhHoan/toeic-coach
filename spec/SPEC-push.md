@@ -1,6 +1,6 @@
 # Spec Delta: Thông báo đẩy 20:00 (GitHub Actions + FCM)
 
-Status: approved 2026-12-21 (làm sau SPEC-tiendo)
+Status: implemented (v36–v37, 2026-12-22)
 
 Spec gốc: [SPEC.md](SPEC.md). Làm sau [SPEC-tiendo.md](SPEC-tiendo.md), vì cần `daylog` và `jabs` của spec đó.
 

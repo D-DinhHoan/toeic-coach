@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { addToDay, buildLog, dayInfo, dayStatus, monthSummary, lastMissRun, pace } from "../js/daylog.js";
 import { jabSituation, pickJab, nudgeFor, JAB_VARS } from "../js/jabs.js";
+import { pickHook } from "../js/hooks.js";
 
 const ts = (iso, hour = 10) => new Date(`${iso}T${String(hour).padStart(2, "0")}:00:00`).getTime();
 const today = "2026-12-21";
@@ -77,8 +78,8 @@ test("nhịp lộ trình", () => {
 const jabs = JSON.parse(readFileSync(new URL("../content/jabs.json", import.meta.url), "utf8"));
 const calm = { behind: 0, need: 5 };
 
-test("jabs.json có đúng 50 câu, chỉ dùng chỗ trống hợp với tình huống", () => {
-  assert.equal(Object.values(jabs).flat().length, 50);
+test("jabs.json có đúng 100 câu, chỉ dùng chỗ trống hợp với tình huống", () => {
+  assert.equal(Object.values(jabs).flat().length, 100);
   for (const [kind, lines] of Object.entries(jabs)) {
     for (const line of lines) {
       const used = [...line.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
@@ -119,4 +120,37 @@ test("nudgeFor: đủ dữ liệu như script 20:00 dùng", () => {
   const idle = nudgeFor({ cards: { "v-a": { due: today, introduced: "2026-12-20" } }, attempts: {}, days: { "2026-12-20": { reviewed: 3 } }, deck, today, config, jabs });
   assert.equal(idle.kind, "openedIdle");
   assert.doesNotMatch(idle.text, /\{/);
+});
+
+const tips = JSON.parse(readFileSync(new URL("../content/tips.json", import.meta.url), "utf8"));
+const hookDeck = [
+  { id: "v-merger", kind: "vocab", front: "merger" },
+  { id: "v-decline", kind: "vocab", front: "decline", common_vi: "giảm" }
+];
+const hookContent = { part5: Array.from({ length: 6 }, (_, i) => ({ id: `p5-${i}`, tags: ["inversion"] })) };
+
+test("tips.json có ít nhất 20 mẹo, mỗi mẹo có câu hỏi và đáp án", () => {
+  assert.ok(tips.length >= 20);
+  for (const tip of tips) assert.ok(tip.q.endsWith("?") && tip.a.length > 10, tip.q);
+});
+
+test("pickHook: chỉ chọn nguồn có dữ liệu, giữ nguyên trong ngày, link đúng dạng", () => {
+  const empty = pickHook({ deck: [], cards: {}, attempts: {}, content: {}, today, tips });
+  assert.equal(empty.kind, "tip");
+  assert.equal(empty.href, "#/quick");
+  assert.ok(empty.answer);
+
+  const cards = { "v-merger": { box: 2, due: today }, "v-decline": { box: 1, due: "2026-12-30" } };
+  const attempts = Object.fromEntries(hookContent.part5.slice(0, 5).map((item, i) => [`a${i}`, { itemId: item.id, part: "part5", ts: ts("2026-12-20"), correct: i === 0 }]));
+  const kinds = new Set();
+  for (let d = 1; d <= 28; d++) {
+    const day = `2026-12-${String(d).padStart(2, "0")}`;
+    const hook = pickHook({ deck: hookDeck, cards, attempts, content: hookContent, today: day, tips, tagNames: { inversion: "đảo ngữ" } });
+    assert.deepEqual(hook, pickHook({ deck: hookDeck, cards, attempts, content: hookContent, today: day, tips, tagNames: { inversion: "đảo ngữ" } }));
+    kinds.add(hook.kind);
+    if (hook.kind === "nearly") assert.equal(hook.href, "#/review/v-merger");
+    if (hook.kind === "polysemy") assert.match(hook.text, /'decline' không phải 'giảm'/);
+    if (hook.kind === "weak") { assert.equal(hook.href, "#/reading/part5/inversion"); assert.match(hook.text, /4\/5 câu dạng đảo ngữ/); }
+  }
+  assert.deepEqual([...kinds].sort(), ["nearly", "polysemy", "tip", "weak"]);
 });

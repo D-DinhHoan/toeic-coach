@@ -6,6 +6,7 @@ import { currentScores } from "../report.js";
 import { TAG_VI } from "./reading.js";
 import { buildLog } from "../daylog.js";
 import { nudgeFor } from "../jabs.js";
+import { pickHook } from "../hooks.js";
 import { calendarHtml } from "./calendar.js";
 
 const SCORE_LABELS = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
@@ -65,6 +66,12 @@ function accountBlock(account) {
 const SECTION_VI = { reading: "Reading", listening: "Listening" };
 const arrowIcon = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
 
+function hookHtml(hook) {
+  if (!hook) return "";
+  if (hook.answer) return `<details class="hook"><summary>${escapeHtml(hook.text)}${arrowIcon}</summary><p>${escapeHtml(hook.answer)}</p></details>`;
+  return `<a class="hook" href="${hook.href}">${escapeHtml(hook.text)}${arrowIcon}</a>`;
+}
+
 function nextBlock(next) {
   if (next.kind === "due" || next.kind === "new") {
     const why = next.kind === "due" ? `${next.due} thẻ đến hạn ôn${next.cards > next.due ? `, kèm ${next.cards - next.due} từ mới` : ""}.` : `${next.cards} từ mới hôm nay.`;
@@ -91,6 +98,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
   const boxText = heroBox == null ? "Từ mới" : `Hộp ${heroBox}/5`;
   const log = buildLog(state);
   const jab = nudgeFor({ ...state, deck, today, config, jabs: content.jabs || {}, log });
+  const hook = pickHook({ deck, cards: state.cards, attempts: state.attempts, content, today, tips: content.tips || [], tagNames: TAG_VI });
 
   const cells = words.map((v) => {
     const box = state.cards[v.id]?.box ?? null;
@@ -111,7 +119,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
   return `
     <div class="quick">
       <section class="account" aria-label="Tài khoản">${accountBlock(account)}</section>
-      ${jab ? `<section class="jab jab-${jab.kind}" aria-label="Nhắc nhở hôm nay"><p>${escapeHtml(jab.text)}</p></section>` : ""}
+      ${jab ? `<section class="jab jab-${jab.kind}" aria-label="Nhắc nhở hôm nay"><p>${escapeHtml(jab.text)}</p>${hookHtml(hook)}</section>` : ""}
       <section class="stage" aria-labelledby="hero-word">
         <div class="stage-body">
           <h1 id="hero-word" class="word" lang="en" data-weight="${weightForBox(heroBox)}" data-progress="${progressForBox(heroBox)}" style="--w:100;--len:${hero.front.length};--wd:${widthForWord(hero.front)}">${escapeHtml(hero.front)}</h1>
