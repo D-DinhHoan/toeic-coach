@@ -11,7 +11,7 @@ export function progressForBox(box) {
 }
 
 export function widthForWord(word) {
-  return Math.max(25, Math.min(125, 155 - word.length * 11));
+  return Math.max(75, Math.min(125, 155 - word.length * 11));
 }
 export function weightForRate(correct, answered) {
   return answered ? weightForBox(Math.floor((correct / answered) * MAX_BOX)) : NEW_WEIGHT;

@@ -163,7 +163,8 @@ main, main:focus-visible { outline: none; }
 .word {
   --len: 4;
   grid-area: word;
-  font-size: min(156px, calc((100vw - 2 * var(--pad)) / (var(--len) * .0051 * var(--wd, 110))));
+  --fit: max(.0048, .003 + var(--w) * .0000056);
+  font-size: min(156px, calc((100vw - 2 * var(--pad)) / (var(--len) * var(--fit) * var(--wd, 110))));
   line-height: .84;
   letter-spacing: -.04em;
   font-weight: normal;
@@ -172,6 +173,7 @@ main, main:focus-visible { outline: none; }
   padding: 6px 0 14px;
   overflow-wrap: anywhere;
 }
+.word[lang="en"] { letter-spacing: -.02em; word-spacing: .08em; }
 .axis { grid-area: axis; display: flex; align-items: center; gap: 12px; color: var(--ink-2); }
 .track { position: relative; flex: 1; height: 2px; background: var(--divider); }
 .track .fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 100%); background: var(--blue); transition: width .9s var(--ease); }
@@ -703,7 +705,7 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
 .exam-fix .section-head { align-items: center; }
 
 .gr-next { padding: 22px var(--pad) 28px; border-bottom: 1px solid var(--ink); }
-.gr-next .word, .lesson .word { grid-area: auto; word-spacing: .14em; width: fit-content; background: var(--paper); font-size: min(132px, calc((100vw - 2 * var(--pad)) / (var(--len) * .0056 * var(--wd, 110)))); line-height: .96; }
+.gr-next .word, .lesson .word { grid-area: auto; word-spacing: .14em; width: fit-content; background: var(--paper); font-size: min(132px, calc((100vw - 2 * var(--pad)) / (var(--len) * var(--fit) * var(--wd, 110)))); line-height: .96; padding-bottom: .14em; }
 .gr-lead { width: fit-content; background: var(--paper); font-size: 20px; line-height: 1.35; font-variation-settings: "wght" 560, "opsz" 20; }
 .gr-next .next-why { margin-top: 10px; }
 .gr-groups { display: grid; gap: 34px; padding: 28px var(--pad) 40px; }
@@ -831,7 +833,7 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
   .account-line { justify-content: flex-start; }
   .stage { padding: 48px var(--pad) 44px; border-right: 1px solid var(--ink); }
   .stage-body { grid-template-columns: minmax(0, 1fr) 56px; grid-template-areas: "word axis"; align-items: stretch; column-gap: 24px; }
-  .word { font-size: min(232px, calc((100vw - 240px - 380px - 2 * var(--pad) - 80px) / (var(--len) * .0051 * var(--wd, 110)))); padding: 0 0 8px; align-self: end; }
+  .word { font-size: min(232px, calc((100vw - 240px - 380px - 2 * var(--pad) - 80px) / (var(--len) * var(--fit) * var(--wd, 110)))); padding: 0 0 8px; align-self: end; }
   .axis { flex-direction: column-reverse; justify-content: space-between; height: 100%; min-height: 240px; }
   .axis .track { width: 2px; height: auto; flex: 1; }
   .axis .track .fill { inset: auto 0 0 0; width: auto; height: calc(var(--p) * 100%); transition: height .9s var(--ease); }
@@ -848,7 +850,7 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
   .review { grid-template-columns: minmax(0, 1fr) 440px; grid-template-areas: "progress progress" "stage answer"; min-height: 100dvh; align-content: start; }
   .review-progress { padding: 10px var(--pad); }
   .review-stage { padding: 56px var(--pad); border-bottom: 0; border-right: 1px solid var(--ink); min-height: calc(100dvh - 62px); }
-  .review-stage .word { font-size: min(232px, calc((100vw - 240px - 440px - 2 * var(--pad)) / (var(--len) * .0051 * var(--wd, 110)))); }
+  .review-stage .word { font-size: min(232px, calc((100vw - 240px - 440px - 2 * var(--pad)) / (var(--len) * var(--fit) * var(--wd, 110)))); }
   .review-answer { padding: 56px 32px; }
   .sentence { font-size: clamp(34px, 3vw, 50px); line-height: 1.32; max-width: 720px; font-variation-settings: "wght" 440, "opsz" 48; }
   .quiz { grid-template-columns: minmax(0, 1fr); grid-template-areas: "progress" "stage" "answer"; }
@@ -899,7 +901,7 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
   .fix-card > .passage { min-height: 0; padding: 18px 0 22px; border-right: 0; }
   .exam-result .word { font-size: min(200px, calc((100vw - 240px - 400px - 2 * var(--pad)) / (var(--len) * .0051 * 100))); }
   .gr-next { padding: 48px var(--pad) 44px; }
-  .gr-next .word, .lesson .word { font-size: min(210px, calc((100vw - 240px - 2 * var(--pad)) / (var(--len) * .0056 * var(--wd, 110)))); }
+  .gr-next .word, .lesson .word { font-size: min(210px, calc((100vw - 240px - 2 * var(--pad)) / (var(--len) * var(--fit) * var(--wd, 110)))); }
   .gr-lead { font-size: 26px; font-variation-settings: "wght" 560, "opsz" 26; }
   .gr-groups { padding: 40px var(--pad) 64px; }
   .lesson header { padding: 44px var(--pad) 18px; }

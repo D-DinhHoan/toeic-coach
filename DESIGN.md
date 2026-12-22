@@ -18,7 +18,7 @@ typography:
     fontWeight: 400
     lineHeight: 0.84
     letterSpacing: "-0.04em"
-    fontVariation: "\"wght\" 150..900 (from mastery), \"wdth\" 25..125 (from word length), \"opsz\" 144"
+    fontVariation: "\"wght\" 150..900 (from mastery), \"wdth\" 75..125 (from word length), \"opsz\" 144"
   headline:
     fontFamily: "Roboto Flex, system-ui, sans-serif"
     fontSize: "22px"
@@ -151,7 +151,7 @@ A specimen-sheet palette: warm paper, near-black ink, one saturated foundry blue
 **Character:** One variable family does everything by moving its axes; the mono is the specimen sheet's annotation hand. Body numerals are tabular.
 
 ### Hierarchy
-- **Display** (wght 150–900 from mastery, phone up to 156px, desktop up to 232px, coming-soon titles 120/180px; line-height 0.84; -0.04em): the hero word and view titles. Size fits the word to the column: `min(cap, available width / (len × 0.0051 × wdth))`.
+- **Display** (wght 150–900 from mastery, phone up to 156px, desktop up to 232px, coming-soon titles 120/180px; line-height 0.84; -0.04em): the hero word and view titles. Size fits the word to the column: `min(cap, available width / (len × fit × wdth))`, where `fit` grows with `wght` (bold glyphs are wider). `wdth` never goes below 75: narrower hairline words were unreadable. English words use -0.02em tracking.
 - **Headline** (wght 760, 22px): section heads ("Từ hôm nay", "Điểm của bạn").
 - **Title** (wght 440, 20px phone / 24px desktop, line-height 1.35, max 34ch): the office-meaning line; bold runs at wght 760.
 - **Body** (wght 420, 17px, line-height 1.5): running text; supporting copy at 15–18px in Proof Grey, max 52ch.

@@ -20,8 +20,7 @@ test("progress runs 0 to 1", () => {
 test("long words get condensed, short words wide", () => {
   assert.ok(widthForWord("headquarters") < widthForWord("meet"));
   assert.ok(widthForWord("a") <= 125);
-  assert.ok(widthForWord("internationalization") >= 25);
-  assert.ok(widthForWord("headquarters") <= 50);
+  assert.equal(widthForWord("internationalization"), 75);
 });
 
 
