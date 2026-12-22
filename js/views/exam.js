@@ -1,9 +1,9 @@
-import { RANGES, MINUTES, LISTENING, CAUSES, UNITS, clock, newDraft, newRoomDraft, submitDraft, setAt, answered, parseKey, missing, grade, isFixed, previous, weakSpots, examReport, byNewest, partOf, partTitle, choicesFor, causesFor } from "../exam.js";
+import { RANGES, MINUTES, LISTENING, CAUSES, UNITS, clock, newDraft, newRoomDraft, submitDraft, setAt, answered, parseKey, missing, grade, isFixed, previous, weakSpots, examReport, byNewest, fullPair, partOf, partTitle, choicesFor, causesFor } from "../exam.js";
 import { tagIndex } from "../quick.js";
 import { loadLocal, saveLocal, clearLocal, todayIso } from "../state.js";
 import { weightForRate } from "../mastery.js";
 import { escapeHtml, arrow, saveFile, TAG_VI } from "./reading.js";
-import { askTwice, countdown, loadUnit, mountLobby, mountReview, mountRoom, paceText } from "./examroom.js";
+import { askTwice, countdown, loadPaper, mountLobby, mountReview, mountRoom, paceText } from "./examroom.js";
 
 const TAG_HINT = {
   voice: "is sent / sends", "disguised-opener": "Had we known… · Given…", conditional: "If · Unless · Provided that", causative: "have it done · let him go",
@@ -90,24 +90,49 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
     open(`/${draftId}`);
   }
 
-  const lastOf = (unit) => byNewest(exams).map(([, x]) => x).find((x) => x.units?.includes(unit));
+  const lastWhere = (test) => byNewest(exams).map(([, x]) => x).find((x) => x.units && test(x.units));
+  const lastOf = (unit) => lastWhere((units) => units.includes(unit));
+  const lastFull = () => lastWhere((units) => units.length > 1);
   const save = (next) => saveLocal(draftKind, next);
   const drop = () => { clearLocal(draftKind); open(""); };
 
-  function lobby(unit) {
-    const last = lastOf(unit.id);
-    stop = mountLobby(root, { unit, last: last && grade(last), onStart: (items, { readingOnly }) => {
-      save(newRoomDraft(items, { unit: unit.id, title: unit.title, readingOnly, repeat: Boolean(last) }));
+  function lobby({ title, name = title, units, intro, last, repeat }) {
+    stop = mountLobby(root, { title, units, intro, last: last && grade(last), onStart: (items, { readingOnly }) => {
+      save(newRoomDraft(items, { units, title: name, readingOnly, repeat }));
       open("/run");
     } });
+  }
+
+  function halfLobby(unit) {
+    const last = lastOf(unit.id);
+    lobby({ title: unit.title, units: [unit.id], intro: "Nửa đề, 100 câu, khoảng một tiếng.", last, repeat: Boolean(last) });
+  }
+
+  function fullLobby() {
+    const pair = fullPair(exams);
+    const used = pair.filter((u) => u.at).map((u) => u.title);
+    lobby({
+      title: "Đủ đề", name: `Đủ đề ${pair.map((u) => u.title.slice(3)).join(" + ")}`, units: pair.map((u) => u.id), last: lastFull(), repeat: used.length > 0,
+      intro: `${pair.map((u) => u.title).join(" ghép với ")}, 200 câu, khoảng hai tiếng.${used.length ? ` Không còn đủ hai đề mới: ${used.join(" và ")} bạn làm rồi, nên kết quả ghi là làm lại và có thể cao hơn sức thật.` : ""}`
+    });
   }
 
   function unitRow(unit) {
     const last = lastOf(unit.id);
     const g = last && grade(last);
     return `<li><a class="part-row" href="#/exam/${unit.id}"><h2 class="word" style="--w:${weightForRate(g?.correct, g?.total)};--len:${unit.title.length};--wd:100">${unit.title}</h2>
-      <p class="readout mono">100 câu · khoảng 1 tiếng · ${g ? `lần trước ${g.correct}/${g.total}` : "chưa làm"}</p>
+      <p class="readout mono">100 câu · khoảng 1 tiếng · ${g ? `lần trước ${g.correct}/${g.total}${last.units.length > 1 ? " trong đủ đề" : ""}` : "chưa làm"}</p>
       <span class="part-cta mono">${g ? "Làm lại" : "Vào phòng thi"}${arrow}</span></a></li>`;
+  }
+
+  function fullRow() {
+    const last = lastFull();
+    const g = last && grade(last);
+    const pair = fullPair(exams);
+    const fresh = pair.every((u) => !u.at);
+    return `<li class="full-row"><a class="part-row" href="#/exam/full"><h2 class="word" style="--w:${weightForRate(g?.correct, g?.total)};--len:5;--wd:100">Đủ đề</h2>
+      <p class="readout mono">200 câu · khoảng 2 tiếng · ${pair.map((u) => u.title).join(" + ")}${fresh ? "" : ", có câu đã làm"}${g ? ` · lần trước ${g.correct}/${g.total}` : ""}</p>
+      <span class="part-cta mono">${fresh ? "Vào phòng thi" : "Làm lại"}${arrow}</span></a></li>`;
   }
 
   function hub() {
@@ -118,7 +143,7 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
         ${draft ? `
           <p><b>${escapeHtml(draft.title)}</b> đang làm dở, đã chọn ${answered(draft.answers)}/${draft.numbers.length} câu. ${draft.endsAt ? `Đồng hồ vẫn chạy, còn ${clock(draft.endsAt - Date.now())}.` : `Phần Listening dừng ở câu ${draft.cur}.`}</p>
           <a class="primary" href="#/exam/run">Làm tiếp${arrow}</a>` : `
-          <ol class="parts">${UNITS.map(unitRow).join("")}</ol>
+          <ol class="parts">${UNITS.map(unitRow).join("")}${fullRow()}</ol>
           <h2 class="answer-title">Phiếu trả lời cho đề bên ngoài</h2>
           <p>Mở đề Prep hoặc sách ở bên cạnh. App giữ giờ và phiếu trả lời, xong thì chấm và chỉ ra phần cần luyện.</p>
           <form class="exam-form">
@@ -253,7 +278,7 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
     let alive = true;
     stop = () => { alive = false; };
     root.innerHTML = `<section class="soon"><p role="status">Đang mở bài…</p></section>`;
-    const items = await loadUnit(exam.units[0]).catch(() => null);
+    const items = await loadPaper(exam.units).catch(() => null);
     if (alive) result(exam, items);
   }
 
@@ -359,7 +384,8 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
   if (draft?.endsAt && draft.endsAt <= Date.now()) submit();
   else if (id === "run" && draft?.source === "app") stop = mountRoom(root, { draft, save, submit, drop });
   else if (id === "run" && draft) run();
-  else if (unit && !draft) lobby(unit);
+  else if (unit && !draft) halfLobby(unit);
+  else if (id === "full" && !draft) fullLobby();
   else if (id && exams[id]) (exams[id].source === "app" ? review : exams[id].key ? result : keyEntry)(exams[id]);
   else hub();
   return () => stop();

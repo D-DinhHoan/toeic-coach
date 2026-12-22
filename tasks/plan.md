@@ -68,7 +68,7 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 - [x] T23: Phiếu trả lời: giao diện, chữa câu sai, báo cáo
 - [x] T24: Phòng thi trong app và nửa đề đầu tiên
 - [x] T25: 3 nửa đề còn lại, ưu tiên giọng Anh-Anh
-- [ ] T26: Đủ đề 200 câu
+- [x] T26: Đủ đề 200 câu
 
 ### Phase 7: Ngữ pháp (spec/SPEC-grammar.md)
 - [x] T27: Khung dữ liệu, giao diện và chỗ nối

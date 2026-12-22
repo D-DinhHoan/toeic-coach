@@ -7,7 +7,7 @@ import { ERROR_VI, LABEL_VI, loadSettings, part2Choices, picks, transcript, voic
 const WARN = [10, 1];
 const LETTERS = ["A", "B", "C", "D"];
 const synth = globalThis.speechSynthesis;
-const units = new Map();
+const papers = new Map();
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 function speak(lines, speakers, on = {}) {
   if (voices().length) return play(lines, castVoices(new Set(["M", ...speakers]), synth.getVoices(), picks(loadSettings())), 1, on);
@@ -18,12 +18,10 @@ const photo = (img) => `content/exams/img/${img}`;
 const rangeText = (questions) => (questions.length > 1 ? `${questions[0].n}–${questions.at(-1).n}` : `${questions[0].n}`);
 const isListening = (entry) => LISTENING.includes(entry.part);
 
-export async function loadUnit(id) {
-  if (!units.has(id)) {
-    const response = await fetch(`content/exams/${id}.json`);
-    units.set(id, examItems(await response.json()));
-  }
-  return units.get(id);
+export async function loadPaper(units) {
+  const key = String(units);
+  if (!papers.has(key)) papers.set(key, examItems(...await Promise.all(units.map(async (id) => (await fetch(`content/exams/${id}.json`)).json()))));
+  return papers.get(key);
 }
 
 export function askTwice(button, text) {
@@ -52,17 +50,18 @@ export function countdown(root, endsAt, onEnd, onTick = () => {}) {
   return () => clearInterval(timer);
 }
 
-export function mountLobby(root, { unit, last, onStart }) {
+export function mountLobby(root, { title, units, intro, last, onStart }) {
+  const size = units.length;
   let items = null;
   let alive = true;
   let quiet = () => {};
   root.innerHTML = `
     <section class="soon exam-hub" aria-labelledby="lobby-title">
-      <h1 id="lobby-title" class="word" style="--w:${weightForRate(last?.correct, last?.total)};--len:${unit.title.length};--wd:100">${unit.title}</h1>
-      <p>Nửa đề, 100 câu, khoảng một tiếng. Ngồi chỗ yên tĩnh, đeo tai nghe rồi làm một mạch.</p>
+      <h1 id="lobby-title" class="word" style="--w:${weightForRate(last?.correct, last?.total)};--len:${title.length};--wd:100">${title}</h1>
+      <p>${intro} Ngồi chỗ yên tĩnh, đeo tai nghe rồi làm một mạch.</p>
       <dl class="lobby-parts">
-        <div><dt>Listening</dt><dd class="mono">50 câu, khoảng 20 phút</dd><dd>Mỗi bài phát đúng một lần rồi tự qua bài sau. Không dừng, không tua lại được.</dd></div>
-        <div><dt>Reading</dt><dd class="mono">50 câu, ${clock(READING_MINUTES * 60000)}</dd><dd>Đồng hồ chạy ngay khi hết Listening. Chuyển qua lại giữa các câu thoải mái, hết giờ thì tự nộp.</dd></div>
+        <div><dt>Listening</dt><dd class="mono">${50 * size} câu, khoảng ${20 * size} phút</dd><dd>Mỗi bài phát đúng một lần rồi tự qua bài sau. Không dừng, không tua lại được.</dd></div>
+        <div><dt>Reading</dt><dd class="mono">${50 * size} câu, ${clock(READING_MINUTES * size * 60000)}</dd><dd>Đồng hồ chạy ngay khi hết Listening. Chuyển qua lại giữa các câu thoải mái, hết giờ thì tự nộp.</dd></div>
       </dl>
       <div class="exam-actions">
         <button type="button" class="secondary" data-act="sound">Thử loa${icon("play")}</button>
@@ -84,7 +83,7 @@ export function mountLobby(root, { unit, last, onStart }) {
   async function load() {
     start.disabled = true;
     try {
-      const loaded = await loadUnit(unit.id);
+      const loaded = await loadPaper(units);
       await Promise.all(loaded.filter((x) => x.part === "part1").map(({ item }) => Object.assign(new Image(), { src: photo(item.img) }).decode()));
       items = loaded;
       if (alive) sync();
@@ -273,9 +272,10 @@ export function mountRoom(root, { draft, save, submit, drop }) {
     navigator.wakeLock?.request("screen").then((held) => { lock?.release(); lock = held; if (!alive || draft.endsAt) held.release(); }, () => {});
     const lines = examScript(entry);
     const first = entry.questions[0].n;
+    const total = phase().length;
     const fail = (error) => { if (alive) resume(ERROR_VI[error] || "Âm thanh bị ngắt giữa chừng. Kiểm tra loa rồi nghe tiếp nha."); };
-    $(".exam-clock").textContent = `${rangeText(entry.questions)}/50`;
-    $(".exam-bar .track").style.setProperty("--p", (first - 1) / 50);
+    $(".exam-clock").textContent = `${rangeText(entry.questions)}/${total}`;
+    $(".exam-bar .track").style.setProperty("--p", (first - 1) / total);
     quiet = speak(lines, entry.item.speakers, {
       onLine: (i) => {
         clearTimeout(watchdog);
@@ -297,7 +297,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
   function read(fresh) {
     lock?.release();
     if (fresh) {
-      draft.endsAt = Date.now() + READING_MINUTES * 60000;
+      draft.endsAt = Date.now() + READING_MINUTES * draft.units.length * 60000;
       draft.cur = items.find((x) => !isListening(x)).questions[0].n;
       save(draft);
       quiet = speak([{ speaker: "M", text: "This is the end of the Listening test. Turn to Part 5.", pause: 0 }], []);
@@ -315,7 +315,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
   async function open() {
     message("Đang tải đề…", "");
     try {
-      items = await loadUnit(draft.units[0]);
+      items = await loadPaper(draft.units);
     } catch {
       if (alive) message("Chưa tải được đề. Câu đã chọn vẫn còn trên máy. Kiểm tra mạng rồi thử lại nha.", `<button type="button" class="primary" data-act="open">Tải lại đề</button>`);
       return;
@@ -361,7 +361,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
 }
 
 export function paceText(exam, part) {
-  return PACE[part] && exam.seconds?.[part] ? ` · ${clock(exam.seconds[part] * 1000)}, mốc ${clock(PACE[part] * 1000)}` : "";
+  return PACE[part] && exam.seconds?.[part] ? ` · ${clock(exam.seconds[part] * 1000)}, mốc ${clock(PACE[part] * exam.units.length * 1000)}` : "";
 }
 
 export function mountReview(box, { exam, items }) {

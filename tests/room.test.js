@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { UNIT, UNITS, READING_MINUTES, LISTENING, examItems, examScript, newRoomDraft, submitDraft, grade, weakSpots, previous, examReport, partOf, setAt } from "../js/exam.js";
+import { UNIT, UNITS, READING_MINUTES, LISTENING, examItems, examScript, fullPair, newRoomDraft, submitDraft, grade, weakSpots, previous, examReport, partOf, setAt } from "../js/exam.js";
 import { checkExam } from "../js/content.js";
 
 const path = (name) => new URL(`../${name}`, import.meta.url);
@@ -9,7 +9,7 @@ const read = (name) => JSON.parse(readFileSync(path(name), "utf8"));
 const units = UNITS.map((u) => ({ ...u, data: read(`content/exams/${u.id}.json`) }));
 const items = examItems(units[0].data);
 const questions = items.flatMap((x) => x.questions);
-const start = (options = {}) => newRoomDraft(items, { unit: "e01", title: "Đề 1", ...options }, 1000);
+const start = (options = {}) => newRoomDraft(items, { units: ["e01"], title: "Đề 1", ...options }, 1000);
 const finish = (answers, options) => ({ ...submitDraft({ ...start(options), answers, endsAt: 9e6 }, "laptop", 8e6) });
 const flip = (letter) => (letter === "A" ? "B" : "A");
 
@@ -20,7 +20,7 @@ const texts = (unit) => Object.values(unit).flat().flatMap((x) => [
 test("mỗi nửa đề đủ 3/14/18/15/15/8/27 câu và đúng định dạng", () => {
   for (const { id, data } of units) assert.deepEqual(checkExam(data, UNIT), [], id);
   assert.deepEqual(questions.map((q) => q.n), Array.from({ length: 100 }, (_, i) => i + 1));
-  for (const q of questions) assert.equal(partOf(q.n, { source: "app" }), q.part);
+  for (const q of questions) assert.equal(partOf(q.n, { source: "app", units: ["e01"] }), q.part);
 });
 
 test("hàm kiểm tra đề bắt được thiếu câu và thiếu ảnh", () => {
@@ -131,4 +131,44 @@ test("báo cáo đề trong app có mã câu, dạng câu và thời gian, khôn
   assert.match(md, /ngắt quãng/);
   assert.doesNotMatch(md, /undefined|NaN|Từ chưa biết/);
   assert.doesNotMatch(examReport(e, { day: "2026-12-22" }), /undefined|NaN/);
+});
+
+test("đủ đề: hai nửa đề ghép theo Part ra 200 câu, Reading 75 phút, chấm và mốc giờ đúng", () => {
+  const paper = examItems(units[2].data, units[3].data);
+  const all = paper.flatMap((x) => x.questions);
+  const exam = { source: "app", units: ["e03", "e04"] };
+  assert.deepEqual(all.map((q) => q.n), Array.from({ length: 200 }, (_, i) => i + 1));
+  for (const q of all) assert.equal(partOf(q.n, exam), q.part);
+  assert.equal(new Set(all.map((q) => q.id)).size, new Set(units.slice(2).flatMap((u) => examItems(u.data)).flatMap((x) => x.questions.map((q) => q.id))).size);
+  assert.deepEqual(paper.filter((x) => x.opens).map((x) => x.part), Object.keys(UNIT));
+  const docs = paper.filter((x) => x.part === "part7").map((x) => x.item.docs.length);
+  assert.deepEqual(docs, [...docs].sort());
+  const draft = newRoomDraft(paper, { units: exam.units, title: "Đủ đề 3 + 4", readingOnly: true }, 1000);
+  assert.deepEqual([draft.endsAt, draft.numbers.length, draft.cur], [1000 + 75 * 60000, 100, 101]);
+  const full = newRoomDraft(paper, { units: exam.units, title: "Đủ đề 3 + 4" }, 1000);
+  const done = { ...submitDraft({ ...full, answers: full.key, endsAt: 9e6 }, "laptop", 8e6), seconds: { part5: 540, part6: 0, part7: 0 } };
+  const g = grade(done);
+  assert.deepEqual([g.correct, g.listening.total, g.reading.total], [200, 100, 100]);
+  assert.deepEqual(g.parts.map((p) => p.total), Object.values(UNIT).map((n) => n * 2));
+  const md = examReport(done, { day: "2026-12-22", questions: all });
+  assert.match(md, /09:00 \/ 10:00/);
+  assert.match(md, /e03\.json và content\/exams\/e04\.json/);
+  const half = finish(start().key);
+  assert.equal(previous({ half: { ...half, submittedAt: 1 }, done }, "done"), null);
+});
+
+test("nửa đề giữ nguyên thứ tự câu như lúc soạn", () => {
+  for (const { data } of units) assert.deepEqual(examItems(data).map((x) => x.item), Object.keys(UNIT).flatMap((part) => data[part]));
+});
+
+test("đủ đề lấy hai nửa đề chưa làm, để dành Đề 1 và 2, hết đề mới thì lấy đề làm lâu nhất", () => {
+  const ids = (exams) => fullPair(exams).map((u) => u.id).join();
+  const did = (submittedAt, ...list) => ({ units: list, submittedAt });
+  assert.equal(ids({}), "e03,e04");
+  assert.equal(ids({ a: did(5, "e03") }), "e02,e04");
+  assert.equal(ids({ a: did(5, "e03", "e04"), sheet: { submittedAt: 9 } }), "e01,e02");
+  const three = { a: did(5, "e03", "e04"), b: did(7, "e01") };
+  assert.equal(ids(three), "e02,e04");
+  assert.deepEqual(fullPair(three).map((u) => u.at), [0, 5]);
+  assert.equal(ids({ ...three, c: did(9, "e02") }), "e03,e04");
 });

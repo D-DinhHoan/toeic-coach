@@ -1,6 +1,6 @@
 # Spec Delta: Thi thử có tính giờ và đánh giá
 
-Status: approved (2026-12-22). Bước 1 (phiếu trả lời) xong ở v39, bước 2 (phòng thi và nửa đề đầu) xong ở v40, bước 3 (Đề 2, 3, 4) xong ở v41. Bước 4 (đủ đề 200 câu) chưa làm.
+Status: implemented (2026-12-22). Bước 1 (phiếu trả lời) xong ở v39, bước 2 (phòng thi và nửa đề đầu) xong ở v40, bước 3 (Đề 2, 3, 4) xong ở v41. Bước 4 (đủ đề 200 câu) xong ở v43.
 
 Spec gốc: [SPEC.md](SPEC.md). Phần tính ngày đạt nối tiếp [SPEC-tiendo.md](SPEC-tiendo.md).
 
@@ -44,6 +44,8 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
   - Ảnh nén còn dưới 150 KB, rộng tối đa 1200px. `content/exams/photos.json` ghi nguồn, giấy phép và link gốc của từng ảnh.
 - Câu trong đề thi **không** xuất hiện ở các bài luyện hằng ngày, và ngược lại.
 - App chọn nửa đề chưa làm. Đủ đề cần hai nửa đề chưa làm. Nếu không đủ thì nói rõ và cho làm lại đề cũ, kết quả ghi "làm lại".
+  - Trong các đề chưa làm, app lấy đề số lớn trước (ban đầu là Đề 3 + Đề 4) để Đề 1, 2 còn mới cho nửa đề hằng tuần. Hết đề mới thì lấy đề đã làm lâu nhất.
+  - Trong Part 7, các bộ một văn bản của cả hai đề đứng trước, bộ hai và ba văn bản xếp cuối như đề thật.
 - Đợt đầu có **4 nửa đề**: đủ 1 đủ đề và 2 nửa đề, khoảng một tháng. Cả 4 đã soạn xong (bạn chọn soạn luôn, không chờ góp ý Đề 1). Có góp ý độ khó thì chỉnh sau.
 
 **Lúc thi.**

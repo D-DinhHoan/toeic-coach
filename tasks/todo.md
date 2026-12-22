@@ -303,9 +303,14 @@ Spec: `spec/SPEC-drill.md`.
 - **Kiểm tra:** `node --test`, chạy trọn 3 đề trên Chrome (tua nhanh Listening), đọc thử 3 giọng Windows Anh-Anh.
 - **Phụ thuộc:** T24. **Cỡ:** L
 
-### T26: Đủ đề 200 câu
+### T26: Đủ đề 200 câu ✅
 - **Mô tả:** ghép hai nửa đề theo từng Part, Reading 75 phút.
-- **Phụ thuộc:** T25, góp ý độ khó. **Cỡ:** M
+- **Tiêu chí đạt:**
+  - [x] Ghép ra 200 câu đúng thứ tự Part, số câu 1–200, không trùng câu, chấm và mốc giờ đúng.
+  - [x] App tự lấy hai đề chưa làm. Không đủ thì nói rõ và ghi "làm lại".
+  - [x] Tải lại giữa Listening và giữa Reading không mất câu, nộp được khi mất mạng, quá giờ thì tự nộp.
+- **Kiểm tra:** `node --test`, chạy trọn 200 câu trên Chrome (tua nhanh Listening) ở 390, 1024, 1366 và 1440px.
+- **Phụ thuộc:** T25. **Cỡ:** M
 
 ## Phase 7: Ngữ pháp (spec/SPEC-grammar.md)
 

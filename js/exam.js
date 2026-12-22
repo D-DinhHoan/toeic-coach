@@ -17,8 +17,8 @@ const WEAK_FIXED = 2;
 let last = 0;
 const UNIT_RANGES = Object.fromEntries(Object.entries(UNIT).map(([part, size]) => [part, [last + 1, last += size]]));
 export const partOf = (n, exam) => {
-  const ranges = exam?.source === "app" ? UNIT_RANGES : RANGES;
-  return Object.keys(ranges).find((part) => n <= ranges[part][1]);
+  const [ranges, size] = exam?.source === "app" ? [UNIT_RANGES, exam.units.length] : [RANGES, 1];
+  return Object.keys(ranges).find((part) => n <= ranges[part][1] * size);
 };
 export function clock(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -37,17 +37,24 @@ export function newDraft({ title, parts, minutes }, now = Date.now()) {
   return { id: `x-${now.toString(36)}`, title, numbers, answers: "-".repeat(numbers.length), startedAt: now, endsAt: now + minutes * 60000 };
 }
 
-export function examItems(unit) {
-  let n = 0;
-  return Object.keys(UNIT).flatMap((part) => unit[part].map((item, i) => ({ item, part, opens: i === 0, questions: (item.questions || [item]).map((q) => ({ ...q, part, n: ++n })) })));
+export function fullPair(exams) {
+  const lastDone = (id) => Math.max(0, ...Object.values(exams).filter((x) => x.units?.includes(id)).map((x) => x.submittedAt));
+  return UNITS.map((u) => ({ ...u, at: lastDone(u.id) })).sort((x, y) => x.at - y.at || y.id.localeCompare(x.id)).slice(0, 2).sort((x, y) => x.id.localeCompare(y.id));
 }
 
-export function newRoomDraft(items, { unit, title, readingOnly = false, repeat = false }, now = Date.now()) {
+const docCount = (item) => item.docs?.length || 1;
+
+export function examItems(...units) {
+  let n = 0;
+  return Object.keys(UNIT).flatMap((part) => units.flatMap((unit) => unit[part]).sort((x, y) => docCount(x) - docCount(y)).map((item, i) => ({ item, part, opens: i === 0, questions: (item.questions || [item]).map((q) => ({ ...q, part, n: ++n })) })));
+}
+
+export function newRoomDraft(items, { units, title, readingOnly = false, repeat = false }, now = Date.now()) {
   const questions = items.filter((x) => !readingOnly || !LISTENING.includes(x.part)).flatMap((x) => x.questions);
   return {
-    id: `x-${now.toString(36)}`, source: "app", title: repeat ? `${title}, làm lại` : title, units: [unit], repeat, interrupted: false,
+    id: `x-${now.toString(36)}`, source: "app", title: repeat ? `${title}, làm lại` : title, units, repeat, interrupted: false,
     numbers: questions.map((q) => q.n), key: questions.map((q) => "ABCD"[q.answer]).join(""), answers: "-".repeat(questions.length),
-    seconds: { part5: 0, part6: 0, part7: 0 }, cur: questions[0].n, heard: false, startedAt: now, endsAt: readingOnly ? now + READING_MINUTES * 60000 : null
+    seconds: { part5: 0, part6: 0, part7: 0 }, cur: questions[0].n, heard: false, startedAt: now, endsAt: readingOnly ? now + READING_MINUTES * units.length * 60000 : null
   };
 }
 
@@ -174,7 +181,7 @@ export function examReport(exam, { day, tagNames = {}, questions }) {
   const spots = weakSpots(exam, g, questions);
   const app = exam.source === "app";
   const find = (n) => questions?.find((q) => q.n === n);
-  const pace = (part) => (app && exam.seconds[part] ? ` ${clock(exam.seconds[part] * 1000)} / ${clock(PACE[part] * 1000)} |` : app ? " – |" : "");
+  const pace = (part) => (app && exam.seconds[part] ? ` ${clock(exam.seconds[part] * 1000)} / ${clock(PACE[part] * exam.units.length * 1000)} |` : app ? " – |" : "");
   const wrongRow = (w) => (app
     ? `| ${w.n} | ${partTitle(w.part)} | ${w.picked} | ${w.answer} | ${find(w.n)?.tags.map(label).join(", ") || "–"} | ${find(w.n)?.id || "–"} |`
     : `| ${w.n} | ${partTitle(w.part)} | ${w.picked} | ${w.answer} | ${label(exam.review?.[w.n]?.tag)} | ${CAUSES[exam.review?.[w.n]?.cause] || "chưa chữa"} |`);
@@ -192,6 +199,6 @@ export function examReport(exam, { day, tagNames = {}, questions }) {
     ...g.wrong.map(wrongRow), "",
     ...(app ? [] : [`Từ chưa biết: ${exam.words?.join(", ") || "chưa ghi"}`, ""]),
     "---",
-    app ? `Gửi file này cho Claude. Câu hỏi nằm ở content/exams/${exam.units[0]}.json, tra theo mã câu.` : "Gửi file này cho Claude, kèm ảnh chụp các câu sai nếu muốn giải thích kỹ từng câu."
+    app ? `Gửi file này cho Claude. Câu hỏi nằm ở ${exam.units.map((id) => `content/exams/${id}.json`).join(" và ")}, tra theo mã câu.` : "Gửi file này cho Claude, kèm ảnh chụp các câu sai nếu muốn giải thích kỹ từng câu."
   ].join("\n");
 }
