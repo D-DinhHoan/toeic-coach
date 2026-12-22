@@ -139,7 +139,7 @@ test("đủ đề: hai nửa đề ghép theo Part ra 200 câu, Reading 75 phút
   const exam = { source: "app", units: ["e03", "e04"] };
   assert.deepEqual(all.map((q) => q.n), Array.from({ length: 200 }, (_, i) => i + 1));
   for (const q of all) assert.equal(partOf(q.n, exam), q.part);
-  assert.equal(new Set(all.map((q) => q.id)).size, new Set(units.slice(2).flatMap((u) => examItems(u.data)).flatMap((x) => x.questions.map((q) => q.id))).size);
+  assert.equal(new Set(all.map((q) => q.id)).size, new Set(units.slice(2, 4).flatMap((u) => examItems(u.data)).flatMap((x) => x.questions.map((q) => q.id))).size);
   assert.deepEqual(paper.filter((x) => x.opens).map((x) => x.part), Object.keys(UNIT));
   const docs = paper.filter((x) => x.part === "part7").map((x) => x.item.docs.length);
   assert.deepEqual(docs, [...docs].sort());
@@ -164,11 +164,13 @@ test("nửa đề giữ nguyên thứ tự câu như lúc soạn", () => {
 test("đủ đề lấy hai nửa đề chưa làm, để dành Đề 1 và 2, hết đề mới thì lấy đề làm lâu nhất", () => {
   const ids = (exams) => fullPair(exams).map((u) => u.id).join();
   const did = (submittedAt, ...list) => ({ units: list, submittedAt });
-  assert.equal(ids({}), "e03,e04");
-  assert.equal(ids({ a: did(5, "e03") }), "e02,e04");
-  assert.equal(ids({ a: did(5, "e03", "e04"), sheet: { submittedAt: 9 } }), "e01,e02");
-  const three = { a: did(5, "e03", "e04"), b: did(7, "e01") };
-  assert.equal(ids(three), "e02,e04");
+  assert.equal(ids({}), "e07,e08");
+  const late = { new: did(3, "e05", "e06", "e07", "e08") };
+  assert.equal(ids(late), "e03,e04");
+  assert.equal(ids({ ...late, a: did(5, "e03") }), "e02,e04");
+  assert.equal(ids({ ...late, a: did(5, "e03", "e04"), sheet: { submittedAt: 9 } }), "e01,e02");
+  const three = { a: did(5, "e03", "e04", "e05", "e06", "e07", "e08"), b: did(7, "e01") };
+  assert.equal(ids(three), "e02,e08");
   assert.deepEqual(fullPair(three).map((u) => u.at), [0, 5]);
-  assert.equal(ids({ ...three, c: did(9, "e02") }), "e03,e04");
+  assert.equal(ids({ ...three, c: did(9, "e02") }), "e07,e08");
 });

@@ -918,6 +918,13 @@ button.primary { border: 0; cursor: pointer; font-family: var(--sans); }
   .soon .word { font-size: min(180px, calc((100vw - 240px - 2 * var(--pad)) / (var(--len) * .0051 * var(--wd, 110)))); }
 }
 
+@media (min-width: 1180px) {
+  .exam-hub .parts { grid-template-columns: repeat(4, 1fr); width: calc(100vw - 256px - 2 * var(--pad)); max-width: 1160px; }
+  .exam-hub .parts > li:nth-child(4n) { border-right: 0; }
+  .exam-hub .parts > li:nth-child(even):not(:nth-child(4n)) { border-right: 1px solid var(--ink); }
+  .exam-hub .parts > li:nth-child(4n + 3) .part-row { padding-left: 20px; }
+  .exam-hub .parts > li:not(.full-row) .word { font-size: min(132px, 8vw); }
+}
 @media (min-width: 1024px) and (max-height: 820px) {
   .is-part3 .exam-questions, .is-part4 .exam-questions { gap: 18px; padding-top: 24px; }
   .is-part3 .choices, .is-part4 .choices { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }

@@ -248,7 +248,7 @@ export function nextReview(box, correct, today) {
 - **Ôn lẻ** (luyện từ trộn 3 kiểu: nghe → nghĩa, nghĩa → gõ từ, câu khuyết có nghe), vào từ màn "Hết thẻ"/"Xong" của Ôn thẻ. Chi tiết: [SPEC-drill.md](SPEC-drill.md).
 - `baseline` lưu ở `users/{uid}/meta/baseline`, ghi một lần khi đăng nhập lần đầu, không bao giờ ghi đè.
 - **Tiến độ** (lịch tháng trên Học nhanh, khối Giám sát ở màn Tiến độ, 50 câu kháy). Doc `days/{ngày}` có thêm các trường cộng dồn `reviewed`, `drilled`, `drillMissed` và `cleared`. Chi tiết: [SPEC-tiendo.md](SPEC-tiendo.md).
-- **Thi thử** (`#/exam`, `users/{uid}/exams`): phiếu trả lời có tính giờ cho đề bên ngoài, và phòng thi trong app với 4 nửa đề 100 câu tự soạn (`content/exams/e01.json` đến `e04.json`), hoặc đủ đề 200 câu ghép từ hai nửa đề. Chi tiết: [SPEC-exam.md](SPEC-exam.md).
+- **Thi thử** (`#/exam`, `users/{uid}/exams`): phiếu trả lời có tính giờ cho đề bên ngoài, và phòng thi trong app với 8 nửa đề 100 câu tự soạn (`content/exams/e01.json` đến `e08.json`), hoặc đủ đề 200 câu ghép từ hai nửa đề. Chi tiết: [SPEC-exam.md](SPEC-exam.md).
 - **Ngữ pháp** (`#/grammar`, mục thứ 6 trên thanh điều hướng): 16 chủ điểm, mỗi chủ điểm một bài học ngắn và 12 câu bài tập (chọn, gõ, sửa) trong `content/lessons/`. Kết quả nằm chung trong `attempts` với `part: "grammar"`. Chi tiết: [SPEC-grammar.md](SPEC-grammar.md).
 - **Thông báo 20:00** (GitHub Actions + FCM, token ở `meta/push`). Mỗi lần nhắc có câu kháy (100 câu) và câu gây tò mò (sắp thuộc, lỗi của bạn, từ nhiều nghĩa, mẹo TOEIC). Chi tiết: [SPEC-push.md](SPEC-push.md), [SPEC-hooks.md](SPEC-hooks.md).
 

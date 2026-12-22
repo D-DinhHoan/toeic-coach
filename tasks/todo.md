@@ -312,6 +312,15 @@ Spec: `spec/SPEC-drill.md`.
 - **Kiểm tra:** `node --test`, chạy trọn 200 câu trên Chrome (tua nhanh Listening) ở 390, 1024, 1366 và 1440px.
 - **Phụ thuộc:** T25. **Cỡ:** M
 
+### T29: Đề 5, 6, 7, 8 ✅
+- **Mô tả:** thêm 4 nửa đề cùng khuôn, đề tài mới. Trang Thi thử xếp 4 cột trên laptop.
+- **Tiêu chí đạt:**
+  - [x] `e05.json` đến `e08.json` đủ 3/14/18/15/15/8/27 câu, không trùng câu chữ với nhau, đề cũ hay ngân hàng luyện tập. 12 ảnh CC0 mới, dưới 150 KB.
+  - [x] Đủ đề tự lấy Đề 7 + Đề 8 trước.
+  - [x] Trang Thi thử với 8 đề không tràn ngang ở 390, 1280, 1366 và 1440px.
+- **Kiểm tra:** `node --test`, chạy trọn 4 đề ở 1440px và đủ đề 7 + 8, Đề 5, Đề 6 ở 390px trên Chrome (tua nhanh Listening).
+- **Phụ thuộc:** T26. **Cỡ:** L
+
 ## Phase 7: Ngữ pháp (spec/SPEC-grammar.md)
 
 ### T27: Khung dữ liệu, giao diện và chỗ nối ✅

@@ -1,6 +1,6 @@
 # Spec Delta: Thi thử có tính giờ và đánh giá
 
-Status: implemented (2026-12-22). Bước 1 (phiếu trả lời) xong ở v39, bước 2 (phòng thi và nửa đề đầu) xong ở v40, bước 3 (Đề 2, 3, 4) xong ở v41. Bước 4 (đủ đề 200 câu) xong ở v43.
+Status: implemented (2026-12-22). Bước 1 (phiếu trả lời) xong ở v39, bước 2 (phòng thi và nửa đề đầu) xong ở v40, bước 3 (Đề 2, 3, 4) xong ở v41. Đề 5–8 xong ở v45. Bước 4 (đủ đề 200 câu) xong ở v43.
 
 Spec gốc: [SPEC.md](SPEC.md). Phần tính ngày đạt nối tiếp [SPEC-tiendo.md](SPEC-tiendo.md).
 
@@ -38,15 +38,16 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
 | 7. Đọc hiểu | 27 (gồm 2 bộ nhiều văn bản) | 54 | 54 |
 
 - **Part 1 dùng ảnh giấy phép tự do** (CC0 hoặc public domain), không dùng ảnh trong đề ETS, Prep hay sách.
-  - Nguồn: Openverse, Wikimedia Commons. Cần 3 ảnh mỗi nửa đề, 12 ảnh cho đợt đầu.
+  - Nguồn: Openverse, Wikimedia Commons. Cần 3 ảnh mỗi nửa đề, 12 ảnh cho mỗi đợt 4 đề.
   - Claude mở xem từng ảnh rồi tự viết 4 câu mô tả. Chỉ một câu đúng, ba câu sai theo kiểu bẫy của Part 1: sai hành động, sai đồ vật, sai vị trí.
   - Chọn ảnh rõ một hành động hoặc một cách sắp đặt đồ vật. Không dùng ảnh người nổi tiếng.
   - Ảnh nén còn dưới 150 KB, rộng tối đa 1200px. `content/exams/photos.json` ghi nguồn, giấy phép và link gốc của từng ảnh.
 - Câu trong đề thi **không** xuất hiện ở các bài luyện hằng ngày, và ngược lại.
 - App chọn nửa đề chưa làm. Đủ đề cần hai nửa đề chưa làm. Nếu không đủ thì nói rõ và cho làm lại đề cũ, kết quả ghi "làm lại".
-  - Trong các đề chưa làm, app lấy đề số lớn trước (ban đầu là Đề 3 + Đề 4) để Đề 1, 2 còn mới cho nửa đề hằng tuần. Hết đề mới thì lấy đề đã làm lâu nhất.
+  - Trong các đề chưa làm, app lấy đề số lớn trước (ban đầu là Đề 7 + Đề 8) để các đề số nhỏ còn mới cho nửa đề hằng tuần. Hết đề mới thì lấy đề đã làm lâu nhất.
   - Trong Part 7, các bộ một văn bản của cả hai đề đứng trước, bộ hai và ba văn bản xếp cuối như đề thật.
 - Đợt đầu có **4 nửa đề**: đủ 1 đủ đề và 2 nửa đề, khoảng một tháng. Cả 4 đã soạn xong (bạn chọn soạn luôn, không chờ góp ý Đề 1). Có góp ý độ khó thì chỉnh sau.
+- Đợt hai (v45) thêm **Đề 5–8** cùng khuôn, tổng cộng 8 nửa đề: ví dụ 2 đủ đề và 4 nửa đề, khoảng hai tháng.
 
 **Lúc thi.**
 - **Trước khi bắt đầu:** màn chờ ghi số câu, thời gian, nút thử loa. Không có giọng tiếng Anh thì chỉ cho làm phần Reading.
@@ -60,7 +61,7 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
 - **Dải số câu** cho thấy câu nào đã chọn, câu nào còn trống, bấm để nhảy tới (Reading). Nộp khi còn câu trống thì hỏi lại một lần.
 - **Phím tắt:** `A`–`D` để chọn, `←` `→` để chuyển câu ở Reading, `↑` `↓` để đổi câu trong một bài Part 3–4.
 - **Giọng đọc lỗi giữa chừng:** app dừng lại, cho nghe tiếp từ bài đó hoặc bỏ Listening để qua Reading.
-- Cả 4 đề chưa có câu hỏi kèm biểu đồ như đề thật.
+- Cả 8 đề chưa có câu hỏi kèm biểu đồ như đề thật.
 - **Bố cục laptop:** bài đọc bên trái, câu hỏi bên phải, mỗi bên cuộn riêng. Điện thoại xếp dọc và vẫn làm được.
 
 **Không mất bài.**

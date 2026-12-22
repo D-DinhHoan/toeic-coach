@@ -121,7 +121,7 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
     const last = lastOf(unit.id);
     const g = last && grade(last);
     return `<li><a class="part-row" href="#/exam/${unit.id}"><h2 class="word" style="--w:${weightForRate(g?.correct, g?.total)};--len:${unit.title.length};--wd:100">${unit.title}</h2>
-      <p class="readout mono">100 câu · khoảng 1 tiếng · ${g ? `lần trước ${g.correct}/${g.total}${last.units.length > 1 ? " trong đủ đề" : ""}` : "chưa làm"}</p>
+      <p class="readout mono">100 câu · 1 tiếng · ${g ? `lần trước ${g.correct}/${g.total}${last.units.length > 1 ? " trong đủ đề" : ""}` : "chưa làm"}</p>
       <span class="part-cta mono">${g ? "Làm lại" : "Vào phòng thi"}${arrow}</span></a></li>`;
   }
 
@@ -131,7 +131,7 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
     const pair = fullPair(exams);
     const fresh = pair.every((u) => !u.at);
     return `<li class="full-row"><a class="part-row" href="#/exam/full"><h2 class="word" style="--w:${weightForRate(g?.correct, g?.total)};--len:5;--wd:100">Đủ đề</h2>
-      <p class="readout mono">200 câu · khoảng 2 tiếng · ${pair.map((u) => u.title).join(" + ")}${fresh ? "" : ", có câu đã làm"}${g ? ` · lần trước ${g.correct}/${g.total}` : ""}</p>
+      <p class="readout mono">200 câu · 2 tiếng · ${pair.map((u) => u.title).join(" + ")}${fresh ? "" : ", có câu đã làm"}${g ? ` · lần trước ${g.correct}/${g.total}` : ""}</p>
       <span class="part-cta mono">${fresh ? "Vào phòng thi" : "Làm lại"}${arrow}</span></a></li>`;
   }
 
