@@ -1,4 +1,5 @@
 import { ERROR_TAGS, countWords, missingWords } from "./grader.js";
+import { KINDS, LESSON_SIZE, plain, segments } from "./grammar.js";
 
 export const QUIZ_TAGS = [...ERROR_TAGS, "insert", "detail", "inference", "purpose", "wh", "yesno", "request", "statement", "choice", "gist", "next", "implied", "photo"];
 
@@ -143,6 +144,45 @@ export function checkExam(unit, sizes) {
     const count = unit[part].reduce((sum, item) => sum + (item.questions?.length || 1), 0);
     if (count !== size) problems.push(`${part}: có ${count} câu, cần ${size}`);
   }
+  return problems;
+}
+
+const TENSE = ["present", "past-vs-perfect", "perfect-by", "future-time"];
+
+export function checkLesson(l, id) {
+  const problems = [];
+  const need = (ok, what) => { if (!ok) problems.push(`${id}: ${what}`); };
+  const rows = (list, fields, min, max) => Array.isArray(list) && list.length >= min && list.length <= max && list.every((x) => fields.every((f) => filled(x[f])));
+  need(l.id === id, "id phải trùng tên file");
+  need(filled(l.idea_vi) && l.idea_vi.length <= 650, "idea_vi trống hoặc dài quá 650 ký tự");
+  need(rows(l.forms, ["label_vi", "formula", "example"], 2, 6), "forms cần 2–6 dòng đủ label_vi, formula, example");
+  need(Array.isArray(l.signals) && l.signals.length >= 3 && l.signals.length <= 6 && l.signals.every(filled), "signals cần 3–6 dòng");
+  need(rows(l.examples, ["en", "vi"], 5, 5) && l.examples.every((x) => /\*\*.+?\*\*/.test(x.en)), "examples cần đúng 5 câu, có **tô đậm**");
+  need(rows(l.traps, ["wrong", "right", "why_vi"], 2, 3) && l.traps.every((t) => t.wrong !== t.right), "traps cần 2–3 cặp");
+  if (TENSE.includes(id)) {
+    need(rows(l.timeline, ["label_vi", "en"], 2, 3), "timeline cần 2–3 dòng");
+    for (const row of l.timeline || []) need(Array.isArray(row.marks) && row.marks.length && row.marks.every((m) => ["point", "span", "repeat"].includes(m.kind) && filled(m.label_vi) && m.from >= -10 && m.from <= 10 && (m.kind === "point" || (m.to > m.from && m.to <= 10))), `timeline "${row.label_vi}": marks sai`);
+  } else need(rows(l.contrast, ["en", "vi", "note_vi"], 2, 2), "contrast cần đúng 2 câu");
+  const list = Array.isArray(l.exercises) ? l.exercises : [];
+  need(list.length === LESSON_SIZE, `có ${list.length} câu, cần ${LESSON_SIZE}`);
+  list.forEach((q, i) => {
+    const at = `câu ${i + 1}`;
+    const kind = KINDS[Math.floor(i / 4)];
+    need(q.id === `gr-${id}-${String(i + 1).padStart(2, "0")}` && q.part === "grammar", `${at}: id hoặc part sai`);
+    need(q.kind === kind, `${at}: kind phải là ${kind}`);
+    need(["B1", "B2"].includes(q.level), `${at}: level phải là B1 hoặc B2`);
+    for (const f of ["prompt", "translation_vi", "explain_vi"]) need(filled(q[f]), `${at}: thiếu ${f}`);
+    if (kind === "choose") need(distinct(q.choices, 4) && [0, 1, 2, 3].includes(q.answer) && q.prompt?.split("___").length === 2, `${at}: cần một ___ và 4 đáp án khác nhau`);
+    else need(Array.isArray(q.accept) && q.accept.length && q.accept.every(filled), `${at}: thiếu accept`);
+    if (kind === "type") need(/^[^_]*___ \([^)]+\)[^_]*$/.test(q.prompt || ""), `${at}: prompt cần đúng một "___ (gợi ý)"`);
+    if (kind === "fix") {
+      const slots = segments(q.prompt || "").filter((s) => s.slot != null);
+      need(slots.length === 3 && [0, 1, 2].includes(q.wrong), `${at}: cần đúng 3 phần trong [ ] và wrong 0–2`);
+      need(!q.accept?.some((a) => plain(a) === plain(slots[q.wrong]?.text || "")), `${at}: accept trùng phần sai`);
+    }
+  });
+  need(new Set(list.slice(0, 4).map((q) => q.answer)).size === 4, "4 câu chọn phải có đáp án rải đủ A, B, C, D");
+  need(new Set(list.slice(8).map((q) => q.wrong)).size === 3, "4 câu sửa phải có phần sai ở cả 3 vị trí");
   return problems;
 }
 

@@ -1,0 +1,256 @@
+{
+  "id": "passive",
+  "idea_vi": "Dùng **chủ động** khi chủ ngữ **tự làm** việc đó, dùng **bị động** khi chủ ngữ **được** hoặc **bị** người khác làm. Trước khi chia động từ, hãy hỏi: chủ ngữ có tự làm được việc này không? Báo cáo không tự gửi, phòng họp không tự sơn, nên chúng cần bị động. Trong công việc, bị động hay gặp vì người ta quan tâm việc đã xong hơn là ai làm.",
+  "contrast": [
+    {
+      "en": "The manager **is considering** the plan.",
+      "vi": "Quản lý đang cân nhắc kế hoạch.",
+      "note_vi": "*be + V-ing*: chủ ngữ tự làm"
+    },
+    {
+      "en": "The plan **is considered** risky.",
+      "vi": "Kế hoạch bị coi là rủi ro.",
+      "note_vi": "*be + V3*: chủ ngữ bị người khác đánh giá"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Hiện tại",
+      "formula": "am / is / are + V3",
+      "example": "Orders are shipped daily."
+    },
+    {
+      "label_vi": "Quá khứ",
+      "formula": "was / were + V3",
+      "example": "The invoice was sent yesterday."
+    },
+    {
+      "label_vi": "Sau will, must, can",
+      "formula": "will / must / can + be + V3",
+      "example": "The form must be signed."
+    },
+    {
+      "label_vi": "Hoàn thành",
+      "formula": "has / have been + V3",
+      "example": "The meeting has been canceled."
+    },
+    {
+      "label_vi": "Đang diễn ra",
+      "formula": "am / is / are being + V3",
+      "example": "The lobby is being painted."
+    }
+  ],
+  "signals": [
+    "Có *by + người hoặc công ty* ở phía sau: gần như chắc chắn là bị động.",
+    "Chủ ngữ là đồ vật, giấy tờ, căn phòng: nghĩ tới bị động trước.",
+    "Sau chỗ trống có tân ngữ (danh từ nhận hành động): thường là chủ động.",
+    "Cụm cố định: *is expected to*, *was asked to*, *are required to*, *is scheduled to*."
+  ],
+  "examples": [
+    {
+      "en": "All employees **are required** to wear a badge.",
+      "vi": "Mọi nhân viên được yêu cầu đeo thẻ."
+    },
+    {
+      "en": "The new office **was designed** by a local company.",
+      "vi": "Văn phòng mới do một công ty địa phương thiết kế."
+    },
+    {
+      "en": "Your order **will be delivered** on Friday.",
+      "vi": "Đơn hàng của bạn sẽ được giao vào thứ Sáu."
+    },
+    {
+      "en": "The company **is expected** to open two more stores.",
+      "vi": "Công ty được dự đoán sẽ mở thêm hai cửa hàng."
+    },
+    {
+      "en": "The elevator **is being repaired**, so please use the stairs.",
+      "vi": "Thang máy đang được sửa, xin dùng cầu thang bộ."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "The board is considered moving the office.",
+      "right": "The board is considering moving the office.",
+      "why_vi": "Hội đồng **tự** cân nhắc nên là *be + V-ing*. Trong bài test đầu vào, bạn đã dịch câu kiểu này thành \"được cân nhắc\"."
+    },
+    {
+      "wrong": "Sales are expecting to rise next year.",
+      "right": "Sales are expected to rise next year.",
+      "why_vi": "Doanh số không biết mong đợi, chính **người ta dự đoán** nó tăng. *Be expected to* = được dự đoán sẽ."
+    },
+    {
+      "wrong": "The accident was happened in the parking lot.",
+      "right": "The accident happened in the parking lot.",
+      "why_vi": "*Happen*, *arrive*, *rise* không có tân ngữ nên **không bao giờ** có dạng bị động, dù tiếng Việt nói \"bị xảy ra\"."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-passive-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "The conference room ___ every evening after six o'clock.",
+      "choices": [
+        "cleans",
+        "is cleaned",
+        "is cleaning",
+        "has cleaned"
+      ],
+      "answer": 1,
+      "translation_vi": "Phòng họp được dọn mỗi tối sau sáu giờ.",
+      "explain_vi": "Căn phòng không tự dọn → bị động. *Every evening* là thói quen → hiện tại đơn: **is cleaned**."
+    },
+    {
+      "id": "gr-passive-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Mr. Lopez ___ the new price list to all customers last Monday.",
+      "choices": [
+        "was sent",
+        "is sent",
+        "has been sent",
+        "sent"
+      ],
+      "answer": 3,
+      "translation_vi": "Thứ Hai tuần trước, ông Lopez đã gửi bảng giá mới cho mọi khách hàng.",
+      "explain_vi": "Ông Lopez **tự gửi** và phía sau có tân ngữ *the new price list* → chủ động. *Last Monday* → quá khứ đơn: **sent**."
+    },
+    {
+      "id": "gr-passive-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The repair work is ___ to take about three weeks.",
+      "choices": [
+        "expected",
+        "expecting",
+        "expects",
+        "expectation"
+      ],
+      "answer": 0,
+      "translation_vi": "Việc sửa chữa được dự đoán sẽ mất khoảng ba tuần.",
+      "explain_vi": "**Be expected to + V** = được dự đoán sẽ. Việc sửa chữa không biết tự mong đợi, chính **người ta dự đoán** → **expected**. *Expecting* chỉ hợp khi chủ ngữ tự mong đợi."
+    },
+    {
+      "id": "gr-passive-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The parking lot cannot be used today because it ___.",
+      "choices": [
+        "is repairing",
+        "has repaired",
+        "is being repaired",
+        "repairs"
+      ],
+      "answer": 2,
+      "translation_vi": "Hôm nay không dùng được bãi xe vì nó đang được sửa.",
+      "explain_vi": "Việc **đang diễn ra** và bãi xe **được sửa** → *is being + V3*: **is being repaired**. Thiếu *being* thì mất nghĩa \"đang\"."
+    },
+    {
+      "id": "gr-passive-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The invoices ___ (send) to the wrong address last week.",
+      "accept": [
+        "were sent",
+        "were being sent"
+      ],
+      "translation_vi": "Tuần trước, các hóa đơn bị gửi sai địa chỉ.",
+      "explain_vi": "Hóa đơn **bị gửi** → bị động. *Last week* → quá khứ, *invoices* số nhiều → **were sent**."
+    },
+    {
+      "id": "gr-passive-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "This form must ___ (sign) by the manager before Friday.",
+      "accept": [
+        "be signed"
+      ],
+      "translation_vi": "Mẫu đơn này phải được quản lý ký trước thứ Sáu.",
+      "explain_vi": "Sau *must* là nguyên mẫu, tờ đơn **được ký** và có *by the manager* → **be signed**."
+    },
+    {
+      "id": "gr-passive-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Ms. Carter ___ (ask) to give a short presentation at yesterday's meeting, so she prepared some slides.",
+      "accept": [
+        "was asked",
+        "had been asked"
+      ],
+      "translation_vi": "Bà Carter được yêu cầu thuyết trình ngắn ở buổi họp hôm qua, nên bà đã chuẩn bị vài trang chiếu.",
+      "explain_vi": "**Be asked to + V** = được yêu cầu làm gì. Việc đã qua → **was asked**. *Had been asked* cũng đúng vì lời nhờ xảy ra trước khi bà chuẩn bị."
+    },
+    {
+      "id": "gr-passive-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Since January, more than fifty new employees ___ (hire) by the factory.",
+      "accept": [
+        "have been hired"
+      ],
+      "translation_vi": "Từ tháng Một tới nay, hơn năm mươi nhân viên mới đã được nhà máy tuyển.",
+      "explain_vi": "*Since January* → hiện tại hoàn thành; nhân viên **được tuyển** → **have been hired**."
+    },
+    {
+      "id": "gr-passive-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The packages [were] [delivering] to our office [this morning].",
+      "wrong": 1,
+      "accept": [
+        "delivered"
+      ],
+      "translation_vi": "Sáng nay, các kiện hàng được giao tới văn phòng chúng tôi.",
+      "explain_vi": "Kiện hàng **được giao**, không tự đi giao → *were + V3*: **delivered**."
+    },
+    {
+      "id": "gr-passive-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Lunch [will served] in the garden [if] the weather [is] good.",
+      "wrong": 0,
+      "accept": [
+        "will be served"
+      ],
+      "translation_vi": "Bữa trưa sẽ được phục vụ ngoài vườn nếu trời đẹp.",
+      "explain_vi": "Bị động tương lai cần đủ ba phần: *will + be + V3* → **will be served**."
+    },
+    {
+      "id": "gr-passive-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The problem [was found] [by] an engineer, and it [has fixed] since then.",
+      "wrong": 2,
+      "accept": [
+        "has been fixed"
+      ],
+      "translation_vi": "Vấn đề được một kỹ sư phát hiện, và từ đó tới nay đã được sửa.",
+      "explain_vi": "*It* là **vấn đề**, nó **được sửa** → thêm *been*: **has been fixed**. *Has fixed* nghĩa là vấn đề tự đi sửa thứ khác."
+    },
+    {
+      "id": "gr-passive-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "A small accident [was happened] while the shelves [were being] [moved].",
+      "wrong": 0,
+      "accept": [
+        "happened"
+      ],
+      "translation_vi": "Một tai nạn nhỏ xảy ra trong lúc kệ đang được dời đi.",
+      "explain_vi": "*Happen* không có tân ngữ nên không có bị động → **happened**. Còn *were being moved* đúng, vì kệ **đang được** dời."
+    }
+  ]
+}

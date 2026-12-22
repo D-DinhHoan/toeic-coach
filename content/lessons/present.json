@@ -1,0 +1,281 @@
+{
+  "id": "present",
+  "idea_vi": "Dùng **hiện tại đơn** cho việc **lặp lại**, lịch cố định hoặc sự thật. Dùng **hiện tại tiếp diễn** cho việc **đang diễn ra** hoặc chỉ tạm thời trong lúc này. Hãy tự hỏi: việc này lúc nào cũng vậy, hay chỉ đang xảy ra bây giờ? Riêng *know*, *need*, *belong* nói về một tình trạng chứ không phải một hành động, nên dù là \"ngay bây giờ\" vẫn dùng hiện tại đơn.",
+  "timeline": [
+    {
+      "label_vi": "Hiện tại đơn",
+      "en": "She **checks** her email every morning.",
+      "marks": [
+        {
+          "kind": "repeat",
+          "from": -9,
+          "to": 9,
+          "label_vi": "mỗi sáng"
+        }
+      ]
+    },
+    {
+      "label_vi": "Đang làm lúc này",
+      "en": "She **is checking** her email right now.",
+      "marks": [
+        {
+          "kind": "span",
+          "from": -1,
+          "to": 1,
+          "label_vi": "đang làm"
+        }
+      ]
+    },
+    {
+      "label_vi": "Tạm thời",
+      "en": "She **is working** from home this week.",
+      "marks": [
+        {
+          "kind": "span",
+          "from": -4,
+          "to": 4,
+          "label_vi": "chỉ tuần này"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Đơn",
+      "formula": "V / V-s, V-es",
+      "example": "The bank closes at five."
+    },
+    {
+      "label_vi": "Đơn, phủ định",
+      "formula": "do / does not + V",
+      "example": "He does not work on Fridays."
+    },
+    {
+      "label_vi": "Tiếp diễn",
+      "formula": "am / is / are + V-ing",
+      "example": "They are waiting downstairs."
+    },
+    {
+      "label_vi": "Tiếp diễn, phủ định",
+      "formula": "am / is / are not + V-ing",
+      "example": "The printer is not working."
+    },
+    {
+      "label_vi": "Từ chỉ tình trạng",
+      "formula": "know, need, want, own, belong: không dùng V-ing",
+      "example": "We need more chairs now."
+    }
+  ],
+  "signals": [
+    "*Every day*, *usually*, *often*, *on Mondays*, *twice a month*: hiện tại đơn.",
+    "*Right now*, *at the moment*, *Look!* đi với một hành động: hiện tại tiếp diễn.",
+    "*Know, need, want, own, belong, contain*: hiện tại đơn, kể cả khi câu có *now*.",
+    "Giờ tàu chạy, giờ mở cửa theo lịch: hiện tại đơn, kể cả khi nói về ngày mai.",
+    "Ở hiện tại đơn, chủ ngữ là *he, she, it* hoặc một người, một vật thì động từ thêm *s*: tìm đúng chủ ngữ, đừng nhìn danh từ đứng sát chỗ trống."
+  ],
+  "examples": [
+    {
+      "en": "Our team **meets** every Tuesday morning.",
+      "vi": "Nhóm chúng tôi họp vào mỗi sáng thứ Ba."
+    },
+    {
+      "en": "Ms. Novak **is talking** to a customer at the moment.",
+      "vi": "Cô Novak đang nói chuyện với một khách hàng."
+    },
+    {
+      "en": "The flight to Osaka **leaves** at 7:15 tomorrow morning.",
+      "vi": "Chuyến bay đi Osaka khởi hành lúc 7 giờ 15 sáng mai."
+    },
+    {
+      "en": "We **are using** a smaller room this week because the main hall is closed.",
+      "vi": "Tuần này chúng tôi dùng tạm phòng nhỏ hơn vì hội trường chính đóng cửa."
+    },
+    {
+      "en": "This laptop **belongs** to the sales department.",
+      "vi": "Chiếc laptop này là của phòng kinh doanh."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "I am needing your signature on this form.",
+      "right": "I need your signature on this form.",
+      "why_vi": "*Need* là **tình trạng**, không phải hành động đang làm, nên không có dạng *-ing* ở đây dù bạn đang cần ngay lúc này."
+    },
+    {
+      "wrong": "She is usually taking the bus to work.",
+      "right": "She usually takes the bus to work.",
+      "why_vi": "*Usually* báo một **thói quen**, nên dùng hiện tại đơn và nhớ thêm *s*."
+    },
+    {
+      "wrong": "Please wait. The technician checks your computer right now.",
+      "right": "Please wait. The technician is checking your computer right now.",
+      "why_vi": "Việc **đang diễn ra** ngay lúc nói. Tiếng Việt có thể bỏ chữ \"đang\", tiếng Anh thì không bỏ *is + V-ing* được."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-present-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Ms. Fischer usually ___ lunch at her desk, but today she is eating with a client.",
+      "choices": [
+        "having",
+        "have",
+        "has",
+        "is having"
+      ],
+      "answer": 2,
+      "translation_vi": "Cô Fischer thường ăn trưa tại bàn làm việc, nhưng hôm nay cô ăn cùng khách hàng.",
+      "explain_vi": "*Usually* báo **thói quen** → hiện tại đơn, chủ ngữ số ít → **has**. *Is having* chỉ hợp với việc đang diễn ra, như vế *today* phía sau."
+    },
+    {
+      "id": "gr-present-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Please speak quietly because the director ___ to a customer on the phone right now.",
+      "choices": [
+        "is talking",
+        "talks",
+        "talked",
+        "talk"
+      ],
+      "answer": 0,
+      "translation_vi": "Xin nói nhỏ thôi vì giám đốc đang nói chuyện điện thoại với khách.",
+      "explain_vi": "*Right now* → việc **đang diễn ra** → **is talking**. *Talks* là nói về thói quen nên không đi với *right now*."
+    },
+    {
+      "id": "gr-present-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The two large screens in the lobby ___ to the hotel, so we cannot take them with us.",
+      "choices": [
+        "belongs",
+        "are belonging",
+        "belonging",
+        "belong"
+      ],
+      "answer": 3,
+      "translation_vi": "Hai màn hình lớn ở sảnh là của khách sạn, nên chúng ta không mang đi được.",
+      "explain_vi": "*Belong* chỉ **tình trạng** nên không có *are belonging*. Chủ ngữ là *two large screens*, không phải *lobby*, nên không thêm *s*: **belong**."
+    },
+    {
+      "id": "gr-present-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The number of online orders ___ quickly at the moment, so we need more drivers.",
+      "choices": [
+        "grows",
+        "is growing",
+        "grow",
+        "are growing"
+      ],
+      "answer": 1,
+      "translation_vi": "Lượng đơn đặt hàng trên mạng đang tăng nhanh, nên chúng tôi cần thêm tài xế.",
+      "explain_vi": "*At the moment* → **đang diễn ra** → tiếp diễn. Chủ ngữ chính là *the number* (số ít), không phải *orders*, nên là **is growing**."
+    },
+    {
+      "id": "gr-present-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Ms. Lindqvist never drives to work. She usually ___ (take) the train because it is cheaper.",
+      "accept": [
+        "takes"
+      ],
+      "translation_vi": "Cô Lindqvist không bao giờ lái xe đi làm. Cô thường đi tàu vì rẻ hơn.",
+      "explain_vi": "*Usually* và *never* báo **thói quen** → hiện tại đơn. Chủ ngữ *she* → thêm *s*: **takes**."
+    },
+    {
+      "id": "gr-present-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Please do not enter Room 4. The engineers ___ (test) the new machine at the moment.",
+      "accept": [
+        "are testing"
+      ],
+      "translation_vi": "Xin đừng vào phòng số 4. Các kỹ sư đang chạy thử máy mới.",
+      "explain_vi": "*At the moment* → **đang diễn ra** → *be + V-ing*. Chủ ngữ *engineers* số nhiều → **are testing**."
+    },
+    {
+      "id": "gr-present-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Mr. Adeyemi ___ (not / know) the new password, so he cannot log in right now.",
+      "accept": [
+        "does not know"
+      ],
+      "translation_vi": "Anh Adeyemi không biết mật khẩu mới nên lúc này không đăng nhập được.",
+      "explain_vi": "*Know* chỉ **tình trạng** nên không dùng *is not knowing*, dù câu có *right now*. Phủ định với *he* → **does not know**, động từ không thêm *s* nữa."
+    },
+    {
+      "id": "gr-present-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Our website is offline because, at this very moment, an engineer ___ (move) all the data to a new server.",
+      "accept": [
+        "is moving"
+      ],
+      "translation_vi": "Trang web của chúng tôi tạm ngưng vì ngay lúc này một kỹ sư đang chuyển toàn bộ dữ liệu sang máy chủ mới.",
+      "explain_vi": "*At this very moment* = ngay lúc này → **is moving**. *Moves* sẽ thành việc làm thường xuyên, không khớp với mốc này."
+    },
+    {
+      "id": "gr-present-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Mr. Ferrari lives nearby, so he usually [is walking] [to] work [in] the morning.",
+      "wrong": 0,
+      "accept": [
+        "walks"
+      ],
+      "translation_vi": "Anh Ferrari sống gần đây nên buổi sáng thường đi bộ đi làm.",
+      "explain_vi": "*Usually* báo **thói quen**, không phải việc đang làm lúc này → **walks**, nhớ thêm *s* vì chủ ngữ là *he*."
+    },
+    {
+      "id": "gr-present-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The technicians cannot [answer] the phone because they [fix] an elevator [at] the moment.",
+      "wrong": 1,
+      "accept": [
+        "are fixing"
+      ],
+      "translation_vi": "Các kỹ thuật viên không nghe máy được vì họ đang sửa thang máy.",
+      "explain_vi": "*At the moment* → **đang làm** → *are + V-ing*: **are fixing**. *Fix* chỉ nói công việc thường ngày của họ."
+    },
+    {
+      "id": "gr-present-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "[Each] box on this shelf [contains] twenty cups, but the one in your hands [is containing] only eighteen.",
+      "wrong": 2,
+      "accept": [
+        "contains"
+      ],
+      "translation_vi": "Mỗi thùng trên kệ này đựng hai mươi cái cốc, nhưng thùng bạn đang cầm chỉ có mười tám cái.",
+      "explain_vi": "*Contain* (chứa) là **tình trạng**, không phải hành động, nên không có dạng tiếp diễn → **contains**."
+    },
+    {
+      "id": "gr-present-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "[According to] the timetable, the last ferry [is leaving] at 11:40 every night and [arrives] at midnight.",
+      "wrong": 1,
+      "accept": [
+        "leaves"
+      ],
+      "translation_vi": "Theo lịch chạy, chuyến phà cuối rời bến lúc 11 giờ 40 mỗi đêm và cập bến lúc nửa đêm.",
+      "explain_vi": "*Timetable* và *every night* báo **lịch cố định** → hiện tại đơn: **leaves**, cùng dạng với *arrives* phía sau."
+    }
+  ]
+}

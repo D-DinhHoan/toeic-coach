@@ -1,0 +1,278 @@
+{
+  "id": "openers",
+  "idea_vi": "Có những chữ trông như động từ quen, nhưng khi mở đầu câu lại là **từ nối** với nghĩa khác hẳn: *Given* = **xét tới**, *Following* = **sau khi**, *Provided that* = **miễn là**. Người viết dùng chúng để nêu hoàn cảnh hoặc điều kiện trước rồi mới nói ý chính. Để chọn đúng, hãy hỏi hai câu: hai vế liên hệ thế nào (lý do, thời gian hay điều kiện)? Và phía sau là **danh từ** hay **cả một câu** có chủ ngữ, động từ?",
+  "contrast": [
+    {
+      "en": "**Provided that** the room is free, we will meet at ten.",
+      "vi": "Miễn là phòng trống, chúng ta sẽ họp lúc mười giờ.",
+      "note_vi": "Điều kiện: chưa biết phòng có trống không"
+    },
+    {
+      "en": "**Given that** the room is free, we will meet at ten.",
+      "vi": "Vì phòng đang trống, chúng ta sẽ họp lúc mười giờ.",
+      "note_vi": "Lý do: đã biết chắc phòng trống"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Xét tới",
+      "formula": "Given + danh từ",
+      "example": "Given the price, the food is great."
+    },
+    {
+      "label_vi": "Xét tới việc",
+      "formula": "Given that + chủ ngữ + động từ",
+      "example": "Given that it is late, let's stop here."
+    },
+    {
+      "label_vi": "Sau khi",
+      "formula": "Following + danh từ",
+      "example": "Following the tour, lunch was served."
+    },
+    {
+      "label_vi": "Miễn là",
+      "formula": "Provided that + chủ ngữ + động từ",
+      "example": "Provided that you pay now, it is yours."
+    },
+    {
+      "label_vi": "Nếu không có",
+      "formula": "But for + danh từ, … would (have) …",
+      "example": "But for you, I would have failed."
+    },
+    {
+      "label_vi": "Về, theo",
+      "formula": "Regarding / According to + danh từ",
+      "example": "According to the map, turn left."
+    }
+  ],
+  "signals": [
+    "Sau chỗ trống chỉ có danh từ: chọn *Given, Following, But for, Regarding, According to*.",
+    "Sau chỗ trống có đủ chủ ngữ và động từ: chọn *Provided that* hoặc *Given that*.",
+    "Vế sau có *would* hoặc *would have*, phía trước là danh từ: nghĩ tới *But for*.",
+    "Sau *Provided that* dùng hiện tại đơn, không dùng *will*, giống như sau *if*.",
+    "*Considering* gần nghĩa với *Given*. *Regarding* = về vấn đề. *According to* = theo (nguồn tin, giấy tờ)."
+  ],
+  "examples": [
+    {
+      "en": "**Given** the heavy traffic, we should leave now.",
+      "vi": "Xét tới tình hình kẹt xe, chúng ta nên đi ngay."
+    },
+    {
+      "en": "**Following** the interview, Ms. Rossi received a job offer.",
+      "vi": "Sau buổi phỏng vấn, bà Rossi nhận được lời mời làm việc."
+    },
+    {
+      "en": "**Provided that** the weather is good, the concert will be outside.",
+      "vi": "Miễn là thời tiết đẹp, buổi hòa nhạc sẽ diễn ra ngoài trời."
+    },
+    {
+      "en": "**But for** your advice, I would have chosen the wrong supplier.",
+      "vi": "Nếu không có lời khuyên của bạn, tôi đã chọn nhầm nhà cung cấp."
+    },
+    {
+      "en": "**Regarding** your question about parking, please see the map below.",
+      "vi": "Về câu hỏi đỗ xe của bạn, vui lòng xem bản đồ bên dưới."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "Provided that a discount, we will order more chairs.",
+      "right": "Provided that we get a discount, we will order more chairs.",
+      "why_vi": "*Provided that* = **miễn là**, theo sau phải là cả câu có chủ ngữ, động từ. Trong bài test đầu vào, bạn đã hiểu chữ này là \"cung cấp\"."
+    },
+    {
+      "wrong": "Given that the bad weather, we canceled the boat trip.",
+      "right": "Given the bad weather, we canceled the boat trip.",
+      "why_vi": "*Given* + danh từ = **xét tới**, không phải \"cho\" như bạn đã dịch ở bài test. Chỉ thêm *that* khi phía sau có cả câu."
+    },
+    {
+      "wrong": "Following she finished the training, she got a new role.",
+      "right": "Following her training, she got a new role.",
+      "why_vi": "*Following* = **sau khi**, chỉ đi với danh từ. Bài test bạn dịch thành \"theo\", nhưng \"theo báo cáo\" phải là *according to the report*."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-openers-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "___ the weather forecast, it will rain during the company picnic.",
+      "choices": [
+        "Provided that",
+        "But for",
+        "Because",
+        "According to"
+      ],
+      "answer": 3,
+      "translation_vi": "Theo dự báo thời tiết, trời sẽ mưa trong buổi dã ngoại của công ty.",
+      "explain_vi": "*The weather forecast* là danh từ chỉ **nguồn tin** → **According to** = theo. *Provided that* và *Because* cần cả câu phía sau, còn *But for* (nếu không có) cần *would* ở vế kia."
+    },
+    {
+      "id": "gr-openers-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "___ a short lunch break, the trainer will answer questions from new employees.",
+      "choices": [
+        "Provided that",
+        "Following",
+        "According to",
+        "As soon as"
+      ],
+      "answer": 1,
+      "translation_vi": "Sau giờ nghỉ trưa ngắn, người đào tạo sẽ trả lời câu hỏi của nhân viên mới.",
+      "explain_vi": "Phía sau là danh từ *a short lunch break*, hai việc nối nhau theo **thời gian** → **Following** = sau khi. *As soon as* cũng nói thời gian nhưng cần cả câu. \"Theo\" theo nguồn tin mới là *According to*."
+    },
+    {
+      "id": "gr-openers-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "You may work from home on Fridays ___ your manager agrees.",
+      "choices": [
+        "but for",
+        "following",
+        "provided that",
+        "according to"
+      ],
+      "answer": 2,
+      "translation_vi": "Bạn có thể làm ở nhà vào thứ Sáu, miễn là quản lý đồng ý.",
+      "explain_vi": "*Your manager agrees* là cả câu và là **điều kiện** → **provided that** = miễn là. Ba đáp án còn lại chỉ đi với danh từ."
+    },
+    {
+      "id": "gr-openers-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "___ her ten years of sales experience, Ms. Lund is the best person for this position.",
+      "choices": [
+        "Given",
+        "Given that",
+        "But for",
+        "Provided that"
+      ],
+      "answer": 0,
+      "translation_vi": "Xét tới mười năm kinh nghiệm bán hàng, bà Lund là người phù hợp nhất cho vị trí này.",
+      "explain_vi": "Trước dấu phẩy chỉ có danh từ *her ten years of sales experience* → **Given** = xét tới. *Given that* và *Provided that* cần chủ ngữ và động từ. *But for* sai nghĩa và cần *would*."
+    },
+    {
+      "id": "gr-openers-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "___ (theo, 2 chữ, bắt đầu bằng A) the schedule, the last train to the airport leaves at 11 p.m.",
+      "accept": [
+        "according to",
+        "as per"
+      ],
+      "translation_vi": "Theo lịch chạy tàu, chuyến cuối tới sân bay khởi hành lúc 11 giờ đêm.",
+      "explain_vi": "Lịch tàu là **nguồn thông tin** → **According to** = theo. Đừng dùng *Following*, vì ở đầu câu nó thường nghĩa là \"sau khi\"."
+    },
+    {
+      "id": "gr-openers-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Provided that the room ___ (be) free tomorrow, we will hold the interviews there.",
+      "accept": [
+        "is"
+      ],
+      "translation_vi": "Miễn là ngày mai phòng trống, chúng tôi sẽ phỏng vấn ở đó.",
+      "explain_vi": "*Provided that* giống *if*: nói chuyện tương lai nhưng động từ theo sau ở hiện tại đơn → **is**. *Will* chỉ nằm ở vế kia."
+    },
+    {
+      "id": "gr-openers-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "___ (sau khi, 1 chữ, bắt đầu bằng F) the safety inspection last week, the factory replaced its old alarms.",
+      "accept": [
+        "following"
+      ],
+      "translation_vi": "Sau đợt kiểm tra an toàn tuần trước, nhà máy đã thay chuông báo cũ.",
+      "explain_vi": "Phía sau là danh từ *the safety inspection*, việc thay chuông xảy ra sau đó → **Following** = sau khi."
+    },
+    {
+      "id": "gr-openers-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "___ (nếu không có, 2 chữ) your quick help, we would have lost our biggest client.",
+      "accept": [
+        "but for"
+      ],
+      "translation_vi": "Nếu không có bạn giúp kịp thời, chúng tôi đã mất khách hàng lớn nhất.",
+      "explain_vi": "Có danh từ *your quick help* và *would have lost* → **But for** = nếu không có. Thực tế bạn **đã giúp** và khách hàng **vẫn còn**. *But* ở đây không phải \"nhưng\"."
+    },
+    {
+      "id": "gr-openers-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "[Following to] the meeting, Mr. Abara [sent] everyone [a summary] of the discussion.",
+      "wrong": 0,
+      "accept": [
+        "Following",
+        "After",
+        "Right after",
+        "Shortly after",
+        "Soon after",
+        "Immediately after",
+        "Subsequent to"
+      ],
+      "translation_vi": "Sau cuộc họp, ông Abara gửi cho mọi người bản tóm tắt buổi thảo luận.",
+      "explain_vi": "*Following* đi **thẳng** với danh từ, không có *to* → **Following** the meeting. Dễ nhầm vì *according to* thì lại có *to*."
+    },
+    {
+      "id": "gr-openers-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The hotel will hold your room [provided that] you [will call] us [before] six o'clock.",
+      "wrong": 1,
+      "accept": [
+        "call",
+        "have called"
+      ],
+      "translation_vi": "Khách sạn sẽ giữ phòng cho bạn, miễn là bạn gọi cho chúng tôi trước sáu giờ.",
+      "explain_vi": "*Provided that* = miễn là, theo sau dùng hiện tại như *if* → **call**. *Will* đã nằm ở vế chính *will hold*."
+    },
+    {
+      "id": "gr-openers-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "But for [the storm] [on Sunday], the goods [would arrive] yesterday.",
+      "wrong": 2,
+      "accept": [
+        "would have arrived",
+        "could have arrived",
+        "might have arrived"
+      ],
+      "translation_vi": "Nếu không có cơn bão hôm Chủ nhật, hàng đã tới từ hôm qua.",
+      "explain_vi": "*Yesterday* là chuyện đã qua nên cần *would have + V3* → **would have arrived**. Thực tế **có bão** và hàng **chưa tới** hôm qua."
+    },
+    {
+      "id": "gr-openers-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "[Given that] the [high cost] of repairs, we [decided to buy] a new copier.",
+      "wrong": 0,
+      "accept": [
+        "Given",
+        "Considering",
+        "Because of",
+        "Due to",
+        "Owing to",
+        "In view of",
+        "In light of",
+        "On account of",
+        "As a result of"
+      ],
+      "translation_vi": "Xét tới chi phí sửa chữa cao, chúng tôi quyết định mua máy photocopy mới.",
+      "explain_vi": "*The high cost of repairs* chỉ là danh từ, không có động từ → bỏ *that*: **Given**. *Given that* phải có cả câu, ví dụ *Given that repairs are expensive*."
+    }
+  ]
+}

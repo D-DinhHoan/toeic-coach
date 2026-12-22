@@ -1,0 +1,299 @@
+{
+  "id": "future-time",
+  "idea_vi": "Dùng *will* cho dự đoán, lời hứa hoặc việc vừa quyết, *be going to* cho việc **đã định sẵn**, hiện tại tiếp diễn cho **lịch hẹn đã chốt**. Nhưng ngay sau *when*, *until*, *as soon as*, *before*, *after*, *once* thì **không dùng** *will*, dù tiếng Việt có chữ \"sẽ\". Vế chính đã báo là tương lai rồi, vế này chỉ nêu mốc thời gian. Hãy tự hỏi: động từ cần chia nằm ở vế chính hay ngay sau *when, until*?",
+  "timeline": [
+    {
+      "label_vi": "As soon as: xong là làm",
+      "en": "I **will call** you as soon as the meeting **ends**.",
+      "marks": [
+        {
+          "kind": "point",
+          "from": 3,
+          "label_vi": "họp xong"
+        },
+        {
+          "kind": "point",
+          "from": 5,
+          "label_vi": "gọi cho bạn"
+        }
+      ]
+    },
+    {
+      "label_vi": "Until: kéo dài tới mốc",
+      "en": "The shop **will stay** closed until the owner **returns**.",
+      "marks": [
+        {
+          "kind": "span",
+          "from": 0,
+          "to": 7,
+          "label_vi": "đóng cửa"
+        },
+        {
+          "kind": "point",
+          "from": 7,
+          "label_vi": "chủ về"
+        }
+      ]
+    },
+    {
+      "label_vi": "Lịch hẹn đã chốt",
+      "en": "We **are meeting** the client on Friday.",
+      "marks": [
+        {
+          "kind": "point",
+          "from": -4,
+          "label_vi": "đã hẹn"
+        },
+        {
+          "kind": "point",
+          "from": 6,
+          "label_vi": "thứ Sáu gặp"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Dự đoán, hứa, vừa quyết",
+      "formula": "will + V",
+      "example": "I will check and call you back."
+    },
+    {
+      "label_vi": "Đã định sẵn",
+      "formula": "am / is / are going to + V",
+      "example": "We are going to hire two drivers."
+    },
+    {
+      "label_vi": "Lịch hẹn đã chốt",
+      "formula": "am / is / are + V-ing",
+      "example": "She is flying to Seoul on Monday."
+    },
+    {
+      "label_vi": "Sau when, until, once",
+      "formula": "when / until / once + hiện tại đơn",
+      "example": "Call me when you arrive."
+    },
+    {
+      "label_vi": "Nhấn việc đã xong",
+      "formula": "after / once / until + has / have + V3",
+      "example": "Pay after you have checked the bill."
+    }
+  ],
+  "signals": [
+    "Chỗ trống nằm trong vế có *when, until, as soon as, before, after, once*: loại ngay đáp án có *will*.",
+    "Vế kia có *will* hoặc là lời yêu cầu (*Please wait until…*): câu nói về tương lai, vế thời gian dùng hiện tại, không dùng quá khứ.",
+    "Có giờ hẹn và người hẹn cụ thể (*at two o'clock tomorrow*): hiện tại tiếp diễn rất hợp.",
+    "Ngoại lệ: khi *when* nghĩa là \"lúc nào\" (*I don't know when he will come*) thì vẫn dùng *will*."
+  ],
+  "examples": [
+    {
+      "en": "I **will send** you the file as soon as I **finish** it.",
+      "vi": "Làm xong là tôi gửi bạn tệp đó ngay."
+    },
+    {
+      "en": "Please wait here until the manager **comes** back.",
+      "vi": "Xin chờ ở đây cho tới khi quản lý quay lại."
+    },
+    {
+      "en": "We **are going to move** to a bigger office next spring.",
+      "vi": "Mùa xuân tới chúng tôi sẽ chuyển sang văn phòng rộng hơn."
+    },
+    {
+      "en": "Mr. Dubois **is meeting** a new client at three o'clock tomorrow.",
+      "vi": "Ba giờ chiều mai ông Dubois có hẹn gặp một khách hàng mới."
+    },
+    {
+      "en": "You can leave after you **have signed** the form.",
+      "vi": "Bạn có thể về sau khi đã ký vào mẫu đơn."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "I will call you when I will arrive.",
+      "right": "I will call you when I arrive.",
+      "why_vi": "Tiếng Việt nói \"khi tôi tới\" cũng không cần \"sẽ\". Trong câu này *will* chỉ xuất hiện **một lần**, ở vế chính."
+    },
+    {
+      "wrong": "Please stay in the lobby until the doctor will call you.",
+      "right": "Please stay in the lobby until the doctor calls you.",
+      "why_vi": "Sau *until* dùng **hiện tại đơn**, và nhớ thêm *s* khi chủ ngữ là số ít."
+    },
+    {
+      "wrong": "Don't worry, I help you with the boxes.",
+      "right": "Don't worry, I will help you with the boxes.",
+      "why_vi": "Tiếng Việt nói \"để tôi giúp\" không có chữ \"sẽ\", nhưng đây là việc **vừa quyết ngay lúc nói** nên tiếng Anh cần *will*."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-future-time-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Please call me as soon as you ___ at the airport tomorrow.",
+      "choices": [
+        "will arrive",
+        "arrived",
+        "arrive",
+        "are going to arrive"
+      ],
+      "answer": 2,
+      "translation_vi": "Ngày mai, vừa tới sân bay là bạn gọi cho tôi nhé.",
+      "explain_vi": "Sau *as soon as* dùng **hiện tại đơn** dù có *tomorrow* → **arrive**. *Will arrive* là bẫy vì nghĩa là tương lai, nhưng vế này chỉ nêu mốc."
+    },
+    {
+      "id": "gr-future-time-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "We ___ a second warehouse next year because the first one is already full.",
+      "choices": [
+        "built",
+        "are going to build",
+        "are going build",
+        "have built"
+      ],
+      "answer": 1,
+      "translation_vi": "Năm sau chúng tôi sẽ xây nhà kho thứ hai vì nhà kho đầu tiên đã đầy.",
+      "explain_vi": "*Next year* và có lý do rõ ràng → kế hoạch **đã định sẵn** → **are going to build**. *Are going build* thiếu *to*."
+    },
+    {
+      "id": "gr-future-time-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The restaurant will not open again until the city ___ the kitchen.",
+      "choices": [
+        "will inspect",
+        "inspected",
+        "is going to inspect",
+        "has inspected"
+      ],
+      "answer": 3,
+      "translation_vi": "Nhà hàng sẽ chưa mở lại cho tới khi thành phố kiểm tra xong nhà bếp.",
+      "explain_vi": "Sau *until* không dùng *will* hay *be going to*. **Has inspected** nhấn việc kiểm tra phải **xong** đã. *Inspected* là chuyện đã qua, không khớp với *will not open*."
+    },
+    {
+      "id": "gr-future-time-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "Ms. Arslan ___ with a new client at two o'clock tomorrow, so the small meeting room is not free then.",
+      "choices": [
+        "is meeting",
+        "met",
+        "has met",
+        "meet"
+      ],
+      "answer": 0,
+      "translation_vi": "Hai giờ chiều mai cô Arslan có hẹn với khách hàng mới, nên lúc đó phòng họp nhỏ không trống.",
+      "explain_vi": "Có giờ và người cụ thể → **lịch hẹn đã chốt** → **is meeting**, dù nói về ngày mai. *Meet* thiếu *s* nên không đi với *Ms. Arslan*."
+    },
+    {
+      "id": "gr-future-time-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "I will be at the front door when your taxi ___ (arrive) tomorrow morning.",
+      "accept": [
+        "arrives"
+      ],
+      "translation_vi": "Sáng mai, khi taxi của bạn tới thì tôi sẽ đứng ở cửa trước.",
+      "explain_vi": "*Will* đã có ở vế chính. Sau *when* dùng **hiện tại đơn**, chủ ngữ *taxi* số ít → **arrives**."
+    },
+    {
+      "id": "gr-future-time-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "That box looks too heavy for you. Give it to me and I ___ (carry) it to your car.",
+      "accept": [
+        "will carry",
+        "can carry"
+      ],
+      "translation_vi": "Thùng đó có vẻ nặng quá so với bạn. Đưa đây tôi mang ra xe cho.",
+      "explain_vi": "Lời đề nghị giúp, **vừa quyết ngay lúc nói** → **will carry**. *Be going to* chỉ hợp khi đã định từ trước. *Can carry* cũng đúng, nghĩa là \"tôi mang giúp được\"."
+    },
+    {
+      "id": "gr-future-time-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "The new employees will get their badges after they ___ (complete) the safety course.",
+      "accept": [
+        "complete",
+        "have completed"
+      ],
+      "translation_vi": "Nhân viên mới sẽ nhận thẻ sau khi học xong khóa an toàn.",
+      "explain_vi": "Sau *after* không dùng *will*. **Complete** và **have completed** đều đúng, *have completed* nhấn là phải xong hẳn."
+    },
+    {
+      "id": "gr-future-time-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Your order will stay in our warehouse until your payment ___ (receive) by the bank.",
+      "accept": [
+        "is received",
+        "has been received"
+      ],
+      "translation_vi": "Đơn hàng của bạn sẽ nằm trong kho cho tới khi ngân hàng nhận được tiền thanh toán.",
+      "explain_vi": "Sau *until* không dùng *will*. Khoản tiền **được nhận** (có *by the bank*) nên cần bị động → **is received** hoặc **has been received**."
+    },
+    {
+      "id": "gr-future-time-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "I [will email] you [the photos] as soon as I [will find] them on my old phone.",
+      "wrong": 2,
+      "accept": [
+        "find",
+        "have found"
+      ],
+      "translation_vi": "Tìm được ảnh trong điện thoại cũ là tôi gửi email cho bạn ngay.",
+      "explain_vi": "Câu có hai chữ *will*, chữ nằm sau *as soon as* là chữ thừa → **find**, hoặc **have found** để nhấn là đã tìm xong. *Will email* ở vế chính là đúng."
+    },
+    {
+      "id": "gr-future-time-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Please do not [turn off] the lights until everyone [will leave] the room [this evening].",
+      "wrong": 1,
+      "accept": [
+        "leaves",
+        "has left"
+      ],
+      "translation_vi": "Tối nay, xin đừng tắt đèn cho tới khi mọi người ra khỏi phòng hết.",
+      "explain_vi": "Sau *until* không dùng *will*. *Everyone* tính là số ít → **leaves**, hoặc **has left** để nhấn là đã ra hết."
+    },
+    {
+      "id": "gr-future-time-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "Before the new rules for business trips [will become] official next month, the director [will explain] them [to] all staff.",
+      "wrong": 0,
+      "accept": [
+        "become"
+      ],
+      "translation_vi": "Trước khi quy định mới về công tác có hiệu lực vào tháng sau, giám đốc sẽ giải thích cho toàn bộ nhân viên.",
+      "explain_vi": "Vế đầu mở bằng *before* nên không dùng *will*, dù có *next month*. Chủ ngữ là *rules*, số nhiều → **become**."
+    },
+    {
+      "id": "gr-future-time-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The hotel [will return] your deposit once our manager [will have checked] your room, so please [wait] in the lobby.",
+      "wrong": 1,
+      "accept": [
+        "has checked",
+        "checks"
+      ],
+      "translation_vi": "Khách sạn sẽ trả lại tiền cọc khi quản lý của chúng tôi kiểm tra phòng xong, nên xin chờ ở sảnh.",
+      "explain_vi": "*Once* = một khi, là mốc thời gian nên không dùng *will*. **Has checked** nhấn việc kiểm tra đã xong, **checks** cũng đúng."
+    }
+  ]
+}

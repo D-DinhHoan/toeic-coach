@@ -1,0 +1,49 @@
+{
+  "id": "relative",
+  "idea_vi": "Dùng *who, which, that, whose, where* khi muốn **nói thêm về một danh từ** mà không phải tách thành câu mới. Hãy nhìn hai bên chỗ trống rồi tự hỏi: phía trước là người, vật hay nơi chốn, và phía sau **đang thiếu gì**? Thiếu chủ ngữ hoặc tân ngữ thì dùng *who, which, that*; có sẵn một danh từ **thuộc về người đó** thì dùng *whose*. Câu cũng hay được rút gọn: danh từ **tự làm** thì dùng *V-ing*, **được làm** thì dùng *V3*.",
+  "contrast": [
+    { "en": "The designer **who won** the award is on vacation.", "vi": "Nhà thiết kế đoạt giải đang đi nghỉ.", "note_vi": "*who + động từ*: chính người đó đoạt giải" },
+    { "en": "The designer **whose team won** the award is on vacation.", "vi": "Nhà thiết kế có nhóm đoạt giải đang đi nghỉ.", "note_vi": "*whose + danh từ*: nhóm **của** người đó đoạt giải" }
+  ],
+  "forms": [
+    { "label_vi": "Người", "formula": "người + who / that + động từ", "example": "The clerk who helped me was polite." },
+    { "label_vi": "Vật", "formula": "vật + which / that + động từ", "example": "The printer that broke down is new." },
+    { "label_vi": "Của người, vật đó", "formula": "danh từ + whose + danh từ", "example": "I met a client whose office is in Osaka." },
+    { "label_vi": "Nơi chốn", "formula": "nơi chốn + where + câu đủ ý", "example": "This is the room where we hold interviews." },
+    { "label_vi": "Rút gọn, tự làm", "formula": "danh từ + V-ing", "example": "Employees working late can order dinner." },
+    { "label_vi": "Rút gọn, được làm", "formula": "danh từ + V3", "example": "The files sent yesterday are missing." }
+  ],
+  "signals": [
+    "Sau chỗ trống là danh từ không có *a, the, my* (*whose office*, *whose products*): nghĩ tới *whose*.",
+    "Sau chỗ trống là động từ: *who* cho người, *which* hoặc *that* cho vật.",
+    "Phía trước là nơi chốn, phía sau đã đủ chủ ngữ, động từ, tân ngữ: *where*.",
+    "Có dấu phẩy ngay trước chỗ trống: không dùng *that*.",
+    "Câu đã có động từ chính: chỗ trống sau danh từ thường là *V-ing* hoặc *V3*. Có *by* phía sau thì nghĩ tới *V3*."
+  ],
+  "examples": [
+    { "en": "The technician **who repaired** the copier will come back tomorrow.", "vi": "Kỹ thuật viên đã sửa máy photocopy sẽ quay lại vào ngày mai." },
+    { "en": "We need a supplier **whose prices** are lower.", "vi": "Chúng ta cần một nhà cung cấp có giá thấp hơn." },
+    { "en": "The hotel **where we stayed** last year has closed.", "vi": "Khách sạn chúng tôi ở năm ngoái đã đóng cửa." },
+    { "en": "Passengers **carrying** large bags should use the rear door.", "vi": "Hành khách mang túi lớn nên đi cửa sau." },
+    { "en": "The desks **ordered** last week arrived this morning.", "vi": "Số bàn đặt tuần trước đã tới sáng nay." }
+  ],
+  "traps": [
+    { "wrong": "Candidates who their skills match the job will be called.", "right": "Candidates whose skills match the job will be called.", "why_vi": "*Whose* = **của người đó**, theo sau là danh từ: *whose skills* = kỹ năng của họ. Trong bài test đầu vào, bạn đã dịch *whose qualifications* thành \"ai đã\", tức là nhầm sang *who*." },
+    { "wrong": "The people attended the workshop received a certificate.", "right": "The people attending the workshop received a certificate.", "why_vi": "Động từ chính là *received*. Cụm phía trước chỉ tả *the people*, và họ **tự tham dự** nên rút gọn thành *V-ing*." },
+    { "wrong": "The building where we bought needs a new roof.", "right": "The building which we bought needs a new roof.", "why_vi": "*Bought* còn thiếu **vật được mua** nên cần *which*. *Where* chỉ dùng khi phần sau đã đủ ý, như *where we work*." }
+  ],
+  "exercises": [
+    { "id": "gr-relative-01", "part": "grammar", "kind": "choose", "level": "B1", "prompt": "The engineer ___ designed this bridge will speak at our conference.", "choices": ["which", "whose", "who", "where"], "answer": 2, "translation_vi": "Kỹ sư thiết kế cây cầu này sẽ phát biểu tại hội nghị của chúng ta.", "explain_vi": "Phía trước là **người**, phía sau là động từ *designed* đang thiếu chủ ngữ → **who**. *Whose* sai vì sau nó phải là danh từ." },
+    { "id": "gr-relative-02", "part": "grammar", "kind": "choose", "level": "B1", "prompt": "The café ___ we usually have lunch is closed for repairs.", "choices": ["where", "which", "whose", "who"], "answer": 0, "translation_vi": "Quán cà phê chúng tôi hay ăn trưa đang đóng cửa để sửa chữa.", "explain_vi": "*We usually have lunch* đã **đủ ý**, chỉ cần nói ăn ở đâu → **where**. *Which* dễ nhầm vì quán là vật, nhưng khi đó phải có thêm *at*: *which we have lunch at*." },
+    { "id": "gr-relative-03", "part": "grammar", "kind": "choose", "level": "B2", "prompt": "Customers ___ orders arrive late will receive a ten percent discount.", "choices": ["who", "their", "which", "whose"], "answer": 3, "translation_vi": "Khách hàng có đơn giao trễ sẽ được giảm giá mười phần trăm.", "explain_vi": "Sau chỗ trống là danh từ *orders*, và đó là đơn hàng **của khách** → **whose**. *Their* cũng nghĩa \"của họ\" nhưng không nối được hai phần câu." },
+    { "id": "gr-relative-04", "part": "grammar", "kind": "choose", "level": "B2", "prompt": "The documents ___ by the legal team must be returned before noon.", "choices": ["reviewing", "reviewed", "were reviewed", "review"], "answer": 1, "translation_vi": "Các tài liệu được nhóm pháp lý xem xét phải được trả lại trước buổi trưa.", "explain_vi": "Động từ chính là *must be returned*, nên chỗ trống chỉ tả *documents*. Tài liệu **được xem xét**, có *by* → V3: **reviewed**. *Were reviewed* làm câu có hai động từ chính." },
+    { "id": "gr-relative-05", "part": "grammar", "kind": "type", "level": "B1", "prompt": "The receptionist ___ (người mà, 1 chữ) answered my call was very helpful.", "accept": ["who", "that"], "translation_vi": "Nhân viên lễ tân nghe máy của tôi rất nhiệt tình.", "explain_vi": "Phía trước là **người**, phía sau là động từ *answered* → **who**. *That* cũng đúng vì không có dấu phẩy." },
+    { "id": "gr-relative-06", "part": "grammar", "kind": "type", "level": "B1", "prompt": "The software ___ (cái mà, 1 chữ) we bought last month is easy to use.", "accept": ["which", "that"], "translation_vi": "Phần mềm chúng tôi mua tháng trước rất dễ dùng.", "explain_vi": "Phần mềm là **vật**, và *bought* đang thiếu thứ được mua → **which** hoặc **that**." },
+    { "id": "gr-relative-07", "part": "grammar", "kind": "type", "level": "B2", "prompt": "Guests ___ (stay, 1 chữ) for more than two nights can use the gym for free.", "accept": ["staying"], "translation_vi": "Khách ở hơn hai đêm được dùng phòng tập miễn phí.", "explain_vi": "Động từ chính là *can use*, nên chỗ trống là dạng rút gọn của *who stay*. Khách **tự ở lại** → V-ing: **staying**." },
+    { "id": "gr-relative-08", "part": "grammar", "kind": "type", "level": "B2", "prompt": "Mr. Haddad is a client ___ (của người đó, 1 chữ) company orders from us every month.", "accept": ["whose"], "translation_vi": "Ông Haddad là khách hàng có công ty đặt hàng của chúng tôi mỗi tháng.", "explain_vi": "Sau chỗ trống là danh từ *company*, công ty **của ông ấy** → **whose**. *His* sai vì không nối được với phần trước." },
+    { "id": "gr-relative-09", "part": "grammar", "kind": "fix", "level": "B1", "prompt": "The woman [which] manages the front desk [speaks] three [languages].", "wrong": 0, "accept": ["who", "that"], "translation_vi": "Người phụ nữ quản lý quầy lễ tân nói được ba thứ tiếng.", "explain_vi": "*The woman* là **người** nên dùng **who** hoặc **that**. *Which* chỉ dùng cho vật." },
+    { "id": "gr-relative-10", "part": "grammar", "kind": "fix", "level": "B1", "prompt": "The factory [in] Malaysia [who] makes our office chairs [is] quite large.", "wrong": 1, "accept": ["which", "that"], "translation_vi": "Nhà máy ở Malaysia làm ghế văn phòng cho chúng tôi khá lớn.", "explain_vi": "Chữ này tả *the factory*, là **vật** → **which** hoặc **that**. Đừng chọn *where*: phía sau là động từ *makes* đang thiếu chủ ngữ." },
+    { "id": "gr-relative-11", "part": "grammar", "kind": "fix", "level": "B2", "prompt": "Drivers [work] on [public] holidays will be paid double [for] those days.", "wrong": 0, "accept": ["working", "who work", "that work", "who worked", "that worked", "who are working", "that are working"], "translation_vi": "Tài xế làm việc vào ngày lễ sẽ được trả lương gấp đôi cho những ngày đó.", "explain_vi": "Câu đã có động từ chính *will be paid*, nên *work* không thể đứng một mình. Tài xế **tự làm** → **working**, hoặc viết đủ *who work*." },
+    { "id": "gr-relative-12", "part": "grammar", "kind": "fix", "level": "B2", "prompt": "Ms. Novak is [an] architect [from] Prague [who] designs have won many awards.", "wrong": 2, "accept": ["whose"], "translation_vi": "Bà Novak là kiến trúc sư đến từ Prague có nhiều thiết kế đoạt giải.", "explain_vi": "*Designs* ở đây là danh từ, vì động từ là *have won*. Đó là thiết kế **của bà ấy** → **whose**. Nhìn *designs* thành động từ thì rất dễ bỏ qua lỗi này." }
+  ]
+}

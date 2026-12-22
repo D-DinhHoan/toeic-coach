@@ -1,6 +1,6 @@
 import { addDays } from "../srs.js";
 import { buildLog, dayInfo, dayStatus, monthSummary } from "../daylog.js";
-import { LESSONS } from "../quick.js";
+import { partName } from "../report.js";
 import { escapeHtml } from "./reading.js";
 
 const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
@@ -31,7 +31,7 @@ function detailView(log, iso, today) {
     ["Từ mới", `${d.newWords} từ`],
     ["Ôn lẻ", d.drilled ? `${d.drilled - d.drillMissed}/${d.drilled} đúng` : "0"]
   ];
-  for (const [part, p] of Object.entries(d.parts)) rows.push([LESSONS[part]?.title || part, `${p.correct}/${p.n} đúng`]);
+  for (const [part, p] of Object.entries(d.parts)) rows.push([partName(part), `${p.correct}/${p.n} đúng`]);
   const pending = d.attempts - Object.values(d.parts).reduce((sum, p) => sum + p.n, 0) - d.graded.n;
   if (d.graded.n) rows.push(["Dịch, viết", `${d.graded.n} bài · TB ${(d.graded.sum / d.graded.n).toFixed(1)}`]);
   if (pending) rows.push(["Chờ chấm", `${pending} bài`]);

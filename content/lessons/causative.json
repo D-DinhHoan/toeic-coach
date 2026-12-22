@@ -1,0 +1,254 @@
+{
+  "id": "causative",
+  "idea_vi": "Khi bạn **không tự làm** mà nhờ, thuê hoặc giao cho người khác, tiếng Anh dùng *have* hoặc *get*, và lúc này *had* không có nghĩa là \"có\". Hãy nhìn chữ đứng ngay sau *have / get* rồi tự hỏi: nó **tự làm** việc đó, hay nó **được làm**? Đồ vật thì được người khác làm, nên động từ là **V3**. Còn người thì tự tay làm, nên động từ để **nguyên mẫu**, riêng *get* phải thêm *to*.",
+  "contrast": [
+    {
+      "en": "She **repaired** her laptop.",
+      "vi": "Cô ấy tự sửa laptop.",
+      "note_vi": "*động từ + vật*: chủ ngữ tự làm"
+    },
+    {
+      "en": "She **had** her laptop **repaired**.",
+      "vi": "Cô ấy đem laptop đi sửa.",
+      "note_vi": "*had + vật + V3*: người khác làm giúp"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Nhờ, thuê làm",
+      "formula": "have / get + vật + V3",
+      "example": "We had the sofa cleaned."
+    },
+    {
+      "label_vi": "Giao việc cho ai",
+      "formula": "have + người + V nguyên mẫu",
+      "example": "I had Leo call the client."
+    },
+    {
+      "label_vi": "Nhờ, thuyết phục ai",
+      "formula": "get + người + to V",
+      "example": "I got Leo to call the client."
+    },
+    {
+      "label_vi": "Bắt ai làm",
+      "formula": "make + người + V nguyên mẫu",
+      "example": "They made us wait outside."
+    },
+    {
+      "label_vi": "Cho phép ai làm",
+      "formula": "let + người + V nguyên mẫu",
+      "example": "She let me leave early."
+    }
+  ],
+  "signals": [
+    "Sau *have / had / get / got* là đồ vật **được người khác làm**, rồi mới tới chỗ trống: chọn V3. Nếu đồ vật tự chạy thì vẫn là *to V*: *I got the printer to work.*",
+    "Sau *have, make, let* là người: chọn động từ nguyên mẫu, không có *to*.",
+    "Sau *get / got* là người: chọn *to V*.",
+    "Có *by + người* ở phía sau: đồ vật được người đó làm, chọn V3."
+  ],
+  "examples": [
+    {
+      "en": "We **had the carpets cleaned** before the opening party.",
+      "vi": "Chúng tôi thuê người giặt thảm trước tiệc khai trương."
+    },
+    {
+      "en": "Mr. Dubois **got his suit repaired** the day before the interview.",
+      "vi": "Ông Dubois đem bộ vest đi sửa một ngày trước buổi phỏng vấn."
+    },
+    {
+      "en": "The manager **had an intern count** the chairs in the hall.",
+      "vi": "Quản lý giao cho một thực tập sinh đếm ghế trong hội trường."
+    },
+    {
+      "en": "Ms. Kaya **got her team to finish** the design one day early.",
+      "vi": "Bà Kaya thuyết phục được nhóm hoàn thành bản thiết kế sớm một ngày."
+    },
+    {
+      "en": "The hotel **lets guests leave** their bags at the front desk.",
+      "vi": "Khách sạn cho khách gửi hành lý ở quầy lễ tân."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "The manager had inspected the machine by an outside engineer.",
+      "right": "The manager had the machine inspected by an outside engineer.",
+      "why_vi": "Đồ vật phải đứng **giữa** *had* và V3. Trong bài test đầu vào, bạn đã dịch *had* ở câu kiểu này thành \"có\", nhưng nghĩa đúng là **cho người khác kiểm tra** máy."
+    },
+    {
+      "wrong": "Ms. Reed got her assistant print the tickets.",
+      "right": "Ms. Reed got her assistant to print the tickets.",
+      "why_vi": "Sau *get + người* phải có *to*. Trong bài này, *have, make, let* thì bỏ *to*."
+    },
+    {
+      "wrong": "The factory makes everyone to wear gloves.",
+      "right": "The factory makes everyone wear gloves.",
+      "why_vi": "*Make + người + V nguyên mẫu*. Tiếng Việt nói \"bắt ai **phải** làm\" nên bạn dễ thêm *to*."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-causative-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Mr. Osei got his passport photo ___ at a small shop near the station.",
+      "choices": [
+        "take",
+        "to take",
+        "taken",
+        "taking"
+      ],
+      "answer": 2,
+      "translation_vi": "Ông Osei chụp ảnh hộ chiếu ở một tiệm nhỏ gần nhà ga.",
+      "explain_vi": "Sau *got* là **đồ vật** (*his passport photo*), tấm ảnh **được chụp** → V3: **taken**. *To take* sẽ thành tấm ảnh tự đi chụp."
+    },
+    {
+      "id": "gr-causative-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "The manager makes everyone ___ their desks before going home.",
+      "choices": [
+        "clean",
+        "to clean",
+        "cleaned",
+        "cleaning"
+      ],
+      "answer": 0,
+      "translation_vi": "Quản lý bắt mọi người dọn bàn làm việc trước khi về.",
+      "explain_vi": "*Make + người + V nguyên mẫu* → **clean**. *To clean* dễ nhầm vì tiếng Việt nói \"bắt phải dọn\", nhưng sau *make* không có *to*."
+    },
+    {
+      "id": "gr-causative-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "Ms. Novak finally got the supplier ___ the price by five percent.",
+      "choices": [
+        "lower",
+        "to lower",
+        "lowered",
+        "lowers"
+      ],
+      "answer": 1,
+      "translation_vi": "Cuối cùng bà Novak cũng thuyết phục được nhà cung cấp giảm giá năm phần trăm.",
+      "explain_vi": "*The supplier* là bên **tự giảm giá**, và động từ trước là *got* → *get + người + to V*: **to lower**. *Lower* không có *to* thì hợp với *had*, *made*, *let*, không hợp với *got*."
+    },
+    {
+      "id": "gr-causative-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The company plans to have all of its delivery trucks ___ by an outside mechanic.",
+      "choices": [
+        "check",
+        "checking",
+        "to check",
+        "checked"
+      ],
+      "answer": 3,
+      "translation_vi": "Công ty định thuê một thợ máy bên ngoài kiểm tra toàn bộ xe giao hàng.",
+      "explain_vi": "Xe tải **được kiểm tra**, lại có *by an outside mechanic* → *have + vật + V3*: **checked**. *Check* chỉ đúng khi ngay sau *have* là người làm."
+    },
+    {
+      "id": "gr-causative-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "I need to have this contract ___ (translate) into Japanese before Monday.",
+      "accept": [
+        "translated"
+      ],
+      "translation_vi": "Tôi cần nhờ người dịch hợp đồng này sang tiếng Nhật trước thứ Hai.",
+      "explain_vi": "Hợp đồng không tự dịch, nó **được dịch** → *have + vật + V3*: **translated**."
+    },
+    {
+      "id": "gr-causative-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The company lets employees ___ (work) from home on Fridays.",
+      "accept": [
+        "work"
+      ],
+      "translation_vi": "Công ty cho nhân viên làm việc ở nhà vào thứ Sáu.",
+      "explain_vi": "*Let + người + V nguyên mẫu* → **work**. *To work* chỉ đúng nếu động từ trước là loại như *allow*."
+    },
+    {
+      "id": "gr-causative-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "I will have my assistant ___ (send) you the new schedule this afternoon.",
+      "accept": [
+        "send"
+      ],
+      "translation_vi": "Chiều nay tôi sẽ bảo trợ lý gửi lịch mới cho anh.",
+      "explain_vi": "Sau *have* là **người** (*my assistant*), người này tự gửi → nguyên mẫu: **send**. *Sent* chỉ đúng nếu sau *have* là đồ vật được gửi."
+    },
+    {
+      "id": "gr-causative-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "It took two weeks, but we got the landlord ___ (replace) the broken heater.",
+      "accept": [
+        "to replace"
+      ],
+      "translation_vi": "Mất hai tuần, nhưng chúng tôi cũng thuyết phục được chủ nhà thay cái máy sưởi hỏng.",
+      "explain_vi": "*Got* + **người** (*the landlord*) → cần *to V*: **to replace**. Chủ nhà là người đi thay, không phải thứ bị thay, nên không dùng V3."
+    },
+    {
+      "id": "gr-causative-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "We [had] the office windows [cleaning] before the clients [arrived].",
+      "wrong": 1,
+      "accept": [
+        "cleaned"
+      ],
+      "translation_vi": "Chúng tôi đã thuê người lau cửa sổ văn phòng trước khi khách đến.",
+      "explain_vi": "Cửa sổ **được lau**, không tự lau → *had + vật + V3*: **cleaned**."
+    },
+    {
+      "id": "gr-causative-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Ms. Sato made [the new staff] [to read] the safety rules before they [used] the machines.",
+      "wrong": 1,
+      "accept": [
+        "read"
+      ],
+      "translation_vi": "Bà Sato bắt nhân viên mới đọc nội quy an toàn trước khi dùng máy.",
+      "explain_vi": "*Made + người + V nguyên mẫu*, không có *to* → **read**. *To read* chỉ đúng sau những động từ như *got* hoặc *asked*."
+    },
+    {
+      "id": "gr-causative-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "After three emails, we got [the airline pay] for the bags that [were] [damaged].",
+      "wrong": 0,
+      "accept": [
+        "the airline to pay"
+      ],
+      "translation_vi": "Sau ba email, chúng tôi cũng buộc được hãng bay đền tiền cho những chiếc túi bị hỏng.",
+      "explain_vi": "*The airline* là bên trả tiền, và động từ trước là *got* → phải có *to*: **the airline to pay**. Còn *were damaged* đúng, vì túi **bị** làm hỏng."
+    },
+    {
+      "id": "gr-causative-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The owner [hired] an outside engineer [because] she wanted to have the machines [inspect] before the sale.",
+      "wrong": 2,
+      "accept": [
+        "inspected"
+      ],
+      "translation_vi": "Bà chủ thuê một kỹ sư bên ngoài vì muốn máy móc được kiểm tra trước khi bán.",
+      "explain_vi": "Sau *have* là **đồ vật** (*the machines*), chúng **được kiểm tra** → **inspected**. *Inspect* chỉ đúng khi sau *have* là người, ví dụ *have an engineer inspect the machines*."
+    }
+  ]
+}

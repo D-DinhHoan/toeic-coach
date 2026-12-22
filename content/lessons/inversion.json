@@ -1,0 +1,261 @@
+{
+  "id": "inversion",
+  "idea_vi": "Đảo ngữ là đưa **trợ động từ** (*had, should, were, did, do*) ra **trước chủ ngữ**, giống câu hỏi nhưng không phải để hỏi. Người viết dùng nó để **thay chữ if** cho trang trọng, hoặc để **nhấn mạnh** cụm như *Only after*, *Not only*, *Rarely* ở đầu câu. Gặp *Had, Should, Were* mở đầu mà cuối câu không có dấu hỏi, hãy thử thay bằng \"**nếu**\". Gặp *Only after* hay từ mang nghĩa \"không\" ở đầu câu, hãy tìm trợ động từ đứng trước chủ ngữ.",
+  "contrast": [
+    {
+      "en": "**Had the team** found the error, we would have saved money.",
+      "vi": "Nếu nhóm tìm ra lỗi thì chúng tôi đã tiết kiệm được tiền.",
+      "note_vi": "*Had* trước chủ ngữ = nếu: thực tế không tìm ra"
+    },
+    {
+      "en": "**The team had** found the error, so we saved money.",
+      "vi": "Nhóm đã tìm ra lỗi nên chúng tôi tiết kiệm được tiền.",
+      "note_vi": "*Had* sau chủ ngữ = đã: chuyện có thật"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Nếu đã (không có thật)",
+      "formula": "Had + chủ ngữ + V3, … would have + V3",
+      "example": "Had I known, I would have called."
+    },
+    {
+      "label_vi": "Nếu (có thể xảy ra)",
+      "formula": "Should + chủ ngữ + V nguyên mẫu, …",
+      "example": "Should you need a pen, ask Lena."
+    },
+    {
+      "label_vi": "Nếu (trái với hiện tại)",
+      "formula": "Were + chủ ngữ + …, … would + V",
+      "example": "Were the room bigger, we would use it."
+    },
+    {
+      "label_vi": "Nếu không nhờ",
+      "formula": "Were it not for + danh từ, … would + V",
+      "example": "Were it not for your help, I would quit."
+    },
+    {
+      "label_vi": "Chỉ sau khi A, B mới",
+      "formula": "Only after + A + did / will + chủ ngữ + V",
+      "example": "Only after lunch did he read the email."
+    },
+    {
+      "label_vi": "Từ phủ định đứng đầu",
+      "formula": "Not only / Rarely / Under no circumstances + trợ động từ + chủ ngữ + V",
+      "example": "Rarely does she arrive late."
+    }
+  ],
+  "signals": [
+    "Câu mở đầu bằng *Had, Should, Were* và kết thúc bằng dấu chấm: đọc là \"nếu\".",
+    "*Should you…* = nếu bạn…, không phải \"khi bạn\" hay \"bạn nên\". Động từ sau chủ ngữ luôn ở nguyên mẫu.",
+    "*Were it not for + danh từ* là cụm cố định: nếu không nhờ, nếu không có.",
+    "*Only after…* mở đầu: phần đảo nằm ở **vế sau**, không nằm ngay sau *Only after*.",
+    "Đã có *did, does, do* thì động từ chính trở về nguyên mẫu.",
+    "Câu có *be* thì đưa thẳng *is, are, was, were* lên trước chủ ngữ, không mượn *do*: *Not only was the hotel clean…*"
+  ],
+  "examples": [
+    {
+      "en": "**Should you lose** your badge, please tell the security office.",
+      "vi": "Nếu bạn làm mất thẻ, vui lòng báo phòng bảo vệ."
+    },
+    {
+      "en": "**Had we booked** earlier, we would have paid less.",
+      "vi": "Nếu đặt sớm hơn thì chúng tôi đã trả ít tiền hơn. (Thực tế đã đặt trễ.)"
+    },
+    {
+      "en": "**Were it not for** this grant, the small theater would close.",
+      "vi": "Nếu không nhờ khoản tài trợ này, nhà hát nhỏ sẽ phải đóng cửa."
+    },
+    {
+      "en": "**Not only did the chef cook** dinner, but he also served it.",
+      "vi": "Đầu bếp không chỉ nấu bữa tối mà còn tự tay phục vụ."
+    },
+    {
+      "en": "**Under no circumstances should you** leave the machine on overnight.",
+      "vi": "Trong bất kỳ trường hợp nào cũng không được để máy chạy qua đêm."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "Had the team find the problem earlier, we would have saved money.",
+      "right": "Had the team found the problem earlier, we would have saved money.",
+      "why_vi": "*Had + chủ ngữ + V3* = **nếu … đã**. Thực tế nhóm **không** phát hiện sớm. Trong bài test đầu vào, bạn đã dịch *Had the team…* thành \"Có đội kỹ sư\"."
+    },
+    {
+      "wrong": "Were it not your help, we would be late.",
+      "right": "Were it not for your help, we would be late.",
+      "why_vi": "Đây là cụm bạn đã bỏ trống ở câu 41 của bài test. Học liền một khối bốn chữ: **Were it not for** = nếu không nhờ. Thực tế là **có** bạn giúp nên không trễ."
+    },
+    {
+      "wrong": "Only after the meeting ended she read the email.",
+      "right": "Only after the meeting ended did she read the email.",
+      "why_vi": "*Only after A did B* = **chỉ sau khi A thì B mới**. Vế sau phải có *did* trước chủ ngữ. *Did* chỉ là trợ động từ, không có nghĩa \"làm cho\" như bạn từng dịch."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-inversion-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "___ the elevator stop working, please use the red phone inside.",
+      "choices": [
+        "Had",
+        "Were",
+        "Should",
+        "Does"
+      ],
+      "answer": 2,
+      "translation_vi": "Nếu thang máy ngừng chạy, vui lòng dùng điện thoại màu đỏ bên trong.",
+      "explain_vi": "*Stop* ở nguyên mẫu dù chủ ngữ số ít, vế sau là lời dặn → **Should** = nếu, chuyện **có thể xảy ra**. *Had* cần V3 (*stopped*), còn *Does* tạo thành câu hỏi."
+    },
+    {
+      "id": "gr-inversion-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Rarely ___ before nine o'clock, so please call him later.",
+      "choices": [
+        "Mr. Ito arrives",
+        "arrives Mr. Ito",
+        "is Mr. Ito arrive",
+        "does Mr. Ito arrive"
+      ],
+      "answer": 3,
+      "translation_vi": "Ông Ito hiếm khi tới trước chín giờ, nên hãy gọi cho ông sau.",
+      "explain_vi": "*Rarely* (hiếm khi) đứng đầu câu → đảo như câu hỏi: **does Mr. Ito arrive**. Không đưa thẳng *arrives* ra trước, phải mượn *does*."
+    },
+    {
+      "id": "gr-inversion-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "Only after the guests had left ___ the missing phone.",
+      "choices": [
+        "the waiter found",
+        "did the waiter find",
+        "did the waiter found",
+        "found the waiter"
+      ],
+      "answer": 1,
+      "translation_vi": "Mãi đến khi khách về hết, người phục vụ mới tìm thấy chiếc điện thoại bị mất.",
+      "explain_vi": "*Only after…* đứng đầu → đảo ở vế sau: **did the waiter find**. Đã có *did* thì động từ về nguyên mẫu, nên *did … found* sai. Cả hai việc đều **có thật**, chỉ là việc sau xảy ra muộn."
+    },
+    {
+      "id": "gr-inversion-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "___ it not for our loyal customers, this café would close next month.",
+      "choices": [
+        "Were",
+        "Had",
+        "Should",
+        "If"
+      ],
+      "answer": 0,
+      "translation_vi": "Nếu không nhờ khách quen, quán cà phê này sẽ đóng cửa vào tháng sau.",
+      "explain_vi": "**Were it not for + danh từ** = nếu không nhờ. Thực tế quán **vẫn có** khách quen nên không đóng cửa. *Had* phải đi với *it not been for*, còn *If* cần *it were not for*."
+    },
+    {
+      "id": "gr-inversion-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Not only ___ (the driver / arrive) late yesterday, but he also went to the wrong building.",
+      "accept": [
+        "did the driver arrive"
+      ],
+      "translation_vi": "Hôm qua tài xế không chỉ tới trễ mà còn đi nhầm tòa nhà.",
+      "explain_vi": "*Not only* đứng đầu câu → đảo. *Yesterday* → mượn *did*, động từ về nguyên mẫu: **did the driver arrive**. Vế *but he also* thì giữ trật tự thường."
+    },
+    {
+      "id": "gr-inversion-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Under no circumstances ___ (you / should / open) this door while the machine is running.",
+      "accept": [
+        "should you open"
+      ],
+      "translation_vi": "Tuyệt đối không được mở cửa này khi máy đang chạy.",
+      "explain_vi": "*Under no circumstances* = không trong trường hợp nào. Cụm phủ định đứng đầu → đưa *should* lên trước chủ ngữ: **should you open**. Ở đây *should* là \"nên\", không phải \"nếu\"."
+    },
+    {
+      "id": "gr-inversion-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "___ (we / know) about the traffic, we would have left an hour earlier.",
+      "accept": [
+        "had we known"
+      ],
+      "translation_vi": "Nếu biết trước là kẹt xe thì chúng tôi đã đi sớm hơn một tiếng.",
+      "explain_vi": "Không có *if* mà vế sau là *would have left* → *Had + chủ ngữ + V3*: **Had we known**. Thực tế họ **không biết** và **đã đi trễ**."
+    },
+    {
+      "id": "gr-inversion-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "___ (nếu không nhờ, 4 chữ, bắt đầu bằng Were) the help of our volunteers, this event would not be possible.",
+      "accept": [
+        "were it not for"
+      ],
+      "translation_vi": "Nếu không nhờ các tình nguyện viên giúp đỡ, sự kiện này không thể có được.",
+      "explain_vi": "Cụm cố định: **Were it not for + danh từ**. Thực tế tình nguyện viên **có giúp**, nên sự kiện diễn ra được. Đừng quên chữ *for*."
+    },
+    {
+      "id": "gr-inversion-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Rarely [our manager leaves] the office [before] six [in the evening].",
+      "wrong": 0,
+      "accept": [
+        "does our manager leave"
+      ],
+      "translation_vi": "Quản lý của chúng tôi hiếm khi rời văn phòng trước sáu giờ tối.",
+      "explain_vi": "*Rarely* đứng đầu câu → cần trợ động từ trước chủ ngữ: **does our manager leave**. Chữ *s* đã chuyển sang *does*, nên *leave* không còn *s*."
+    },
+    {
+      "id": "gr-inversion-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Should [a customer] [asks] for a discount, please [call] the manager.",
+      "wrong": 1,
+      "accept": [
+        "ask"
+      ],
+      "translation_vi": "Nếu có khách xin giảm giá, vui lòng gọi quản lý.",
+      "explain_vi": "*Should* đứng đầu = **nếu**, động từ sau chủ ngữ ở nguyên mẫu → **ask**. Chủ ngữ số ít dễ làm bạn thêm *s*, nhưng đã có *should* thì không thêm."
+    },
+    {
+      "id": "gr-inversion-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "Not only [was] the hotel [clean], but [were the rooms] also very cheap.",
+      "wrong": 2,
+      "accept": [
+        "the rooms were"
+      ],
+      "translation_vi": "Khách sạn không chỉ sạch mà giá phòng còn rất rẻ.",
+      "explain_vi": "Chỉ vế có *Not only* mới đảo, nên *was the hotel* đúng: câu có *be* thì đưa thẳng *was* lên. Vế sau *but* giữ trật tự thường, chủ ngữ đứng trước động từ: **the rooms were**."
+    },
+    {
+      "id": "gr-inversion-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "Had [the technician] [check] the machine last week, it [would not have stopped] working.",
+      "wrong": 1,
+      "accept": [
+        "checked"
+      ],
+      "translation_vi": "Nếu tuần trước kỹ thuật viên kiểm tra máy thì máy đã không ngừng chạy.",
+      "explain_vi": "*Had + chủ ngữ + V3* = nếu … đã → **checked**. Thực tế kỹ thuật viên **không kiểm tra** và máy **đã hỏng**. Đừng nhầm với mẫu *have someone do* (nhờ ai làm), vì vế sau có *would not have stopped*."
+    }
+  ]
+}

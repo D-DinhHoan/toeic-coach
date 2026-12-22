@@ -1,0 +1,285 @@
+{
+  "id": "past-vs-perfect",
+  "idea_vi": "Dùng **quá khứ đơn** khi việc nằm ở một **mốc đã qua hẳn**, như *yesterday*, *last week*, *in 2019*. Dùng **hiện tại hoàn thành** khi việc **còn nối với bây giờ**: kéo dài tới nay, hoặc đã có kết quả mà không nói lúc nào. Hãy tự hỏi: khoảng thời gian trong câu đã đóng lại chưa? \"Hôm qua\" (*yesterday*) đã đóng nên dùng quá khứ đơn. \"Từ hôm qua tới giờ\" (*since yesterday*) còn mở nên dùng hiện tại hoàn thành.",
+  "timeline": [
+    {
+      "label_vi": "Quá khứ đơn",
+      "en": "The printer **broke** yesterday.",
+      "marks": [
+        {
+          "kind": "point",
+          "from": -6,
+          "label_vi": "hôm qua"
+        }
+      ]
+    },
+    {
+      "label_vi": "Hiện tại hoàn thành",
+      "en": "The printer **has been** broken since yesterday.",
+      "marks": [
+        {
+          "kind": "point",
+          "from": -6,
+          "label_vi": "hôm qua"
+        },
+        {
+          "kind": "span",
+          "from": -6,
+          "to": 0,
+          "label_vi": "hỏng tới giờ"
+        }
+      ]
+    },
+    {
+      "label_vi": "Đếm tới nay",
+      "en": "The printer **has broken** four times so far this year.",
+      "marks": [
+        {
+          "kind": "repeat",
+          "from": -8,
+          "to": 0,
+          "label_vi": "4 lần tới nay"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Quá khứ đơn",
+      "formula": "V-ed / động từ cột 2",
+      "example": "We signed the contract in 2019."
+    },
+    {
+      "label_vi": "Quá khứ, phủ định",
+      "formula": "did not + V",
+      "example": "He did not call last night."
+    },
+    {
+      "label_vi": "Hoàn thành",
+      "formula": "has / have + V3",
+      "example": "She has lived here since May."
+    },
+    {
+      "label_vi": "Hoàn thành, phủ định",
+      "formula": "has / have not + V3",
+      "example": "They have not replied yet."
+    },
+    {
+      "label_vi": "Nhấn việc kéo dài",
+      "formula": "has / have been + V-ing",
+      "example": "I have been waiting since nine."
+    }
+  ],
+  "signals": [
+    "*Yesterday*, *last week*, *two days ago*, *in 2019*: mốc đã đóng, dùng quá khứ đơn.",
+    "*Since + mốc*, *so far*, *over the past two years*: kéo tới giờ, dùng hiện tại hoàn thành.",
+    "*For + khoảng thời gian*: việc còn tiếp thì *has worked*, đã chấm dứt thì *worked*.",
+    "*Already, yet, recently*: thường đi với hiện tại hoàn thành, nhưng tiếng Anh Mỹ cũng dùng quá khứ đơn. Hãy tìm thêm mốc khác trong câu.",
+    "Câu có hai vế: mỗi vế có mốc riêng, xét từng vế một."
+  ],
+  "examples": [
+    {
+      "en": "Ms. Rossi **moved** to the Hanoi office last March.",
+      "vi": "Cô Rossi chuyển tới văn phòng Hà Nội hồi tháng Ba vừa rồi."
+    },
+    {
+      "en": "We **have worked** with this supplier since 2018.",
+      "vi": "Chúng tôi làm việc với nhà cung cấp này từ năm 2018 tới nay."
+    },
+    {
+      "en": "Sales **have increased** by ten percent so far this year.",
+      "vi": "Từ đầu năm tới nay, doanh số đã tăng mười phần trăm."
+    },
+    {
+      "en": "The courier **delivered** your package two hours ago.",
+      "vi": "Người giao hàng đã giao kiện hàng của bạn cách đây hai tiếng."
+    },
+    {
+      "en": "I **have not received** the contract yet.",
+      "vi": "Tôi vẫn chưa nhận được hợp đồng."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "The copier has stopped working yesterday.",
+      "right": "The copier stopped working yesterday.",
+      "why_vi": "*Yesterday* là **hôm qua**, một ngày đã hết, nên dùng quá khứ đơn. Trong bài test đầu vào, bạn đã dịch *stopped working yesterday* thành \"dừng hoạt động **từ** hôm qua\"."
+    },
+    {
+      "wrong": "The copier is broken since yesterday.",
+      "right": "The copier has been broken since yesterday.",
+      "why_vi": "Đây mới đúng là **từ hôm qua tới giờ**: có *since* thì động từ phải là *has / have + V3*."
+    },
+    {
+      "wrong": "We know this supplier for ten years.",
+      "right": "We have known this supplier for ten years.",
+      "why_vi": "Tiếng Việt nói \"biết mười năm rồi\" mà động từ không đổi. Tiếng Anh cần *have known* vì việc biết **kéo dài tới nay**."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-past-vs-perfect-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "The copier on the second floor ___ working yesterday afternoon, so we used the one downstairs.",
+      "choices": [
+        "has stopped",
+        "stops",
+        "is stopping",
+        "stopped"
+      ],
+      "answer": 3,
+      "translation_vi": "Chiều hôm qua máy photocopy ở tầng hai bị hỏng, nên chúng tôi dùng máy ở tầng dưới.",
+      "explain_vi": "*Yesterday afternoon* là **mốc đã qua hẳn** → quá khứ đơn: **stopped**. *Has stopped* không đi với một mốc đã đóng. \"Từ hôm qua\" phải là *since yesterday*."
+    },
+    {
+      "id": "gr-past-vs-perfect-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Ms. Petrov ___ in the accounting department since 2017, and she still enjoys it.",
+      "choices": [
+        "has worked",
+        "worked",
+        "works",
+        "is working"
+      ],
+      "answer": 0,
+      "translation_vi": "Cô Petrov làm ở phòng kế toán từ năm 2017 tới nay và vẫn thích công việc này.",
+      "explain_vi": "*Since 2017* → bắt đầu từ đó và **kéo tới giờ** → **has worked**. *Works* nghe thuận tiếng Việt nhưng không đi được với *since*."
+    },
+    {
+      "id": "gr-past-vs-perfect-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The air conditioner ___ broken since yesterday, and nobody has come to fix it.",
+      "choices": [
+        "was",
+        "is",
+        "has been",
+        "will be"
+      ],
+      "answer": 2,
+      "translation_vi": "Máy lạnh hỏng từ hôm qua tới giờ mà chưa có ai tới sửa.",
+      "explain_vi": "Câu có *yesterday* nhưng chữ quyết định là *since*: **từ hôm qua tới giờ** → **has been**. *Was* chỉ đúng khi bỏ chữ *since*."
+    },
+    {
+      "id": "gr-past-vs-perfect-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "Although it is now famous around the world, the company ___ its first product only four years ago.",
+      "choices": [
+        "has sold",
+        "sold",
+        "sells",
+        "was sold"
+      ],
+      "answer": 1,
+      "translation_vi": "Dù nay đã nổi tiếng khắp thế giới, công ty mới bán sản phẩm đầu tiên cách đây bốn năm.",
+      "explain_vi": "*Four years ago* là mốc đã đóng → quá khứ đơn: **sold**. Chữ *now* nằm ở vế kia, đừng để nó kéo bạn sang *has sold*."
+    },
+    {
+      "id": "gr-past-vs-perfect-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "We ___ (send) the invoice to Mr. Yilmaz two days ago.",
+      "accept": [
+        "sent"
+      ],
+      "translation_vi": "Chúng tôi đã gửi hóa đơn cho ông Yilmaz hai ngày trước.",
+      "explain_vi": "*Two days ago* chỉ rõ **lúc nào** → quá khứ đơn: **sent**. Có *ago* thì không dùng *have sent*."
+    },
+    {
+      "id": "gr-past-vs-perfect-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Mr. Kovacs ___ (be) our sales manager since 2020, so he knows every customer well.",
+      "accept": [
+        "has been"
+      ],
+      "translation_vi": "Anh Kovacs làm trưởng phòng kinh doanh của chúng tôi từ năm 2020 tới nay nên biết rõ từng khách hàng.",
+      "explain_vi": "*Since 2020* và *he knows* cho thấy anh ấy **vẫn đang làm** → **has been**. *Is* không diễn tả được khoảng thời gian từ 2020 tới giờ."
+    },
+    {
+      "id": "gr-past-vs-perfect-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "So far this year, Ms. Reyes ___ (open) four new stores, and she is planning two more.",
+      "accept": [
+        "has opened"
+      ],
+      "translation_vi": "Từ đầu năm tới nay, cô Reyes đã mở bốn cửa hàng mới và đang định mở thêm hai cửa hàng nữa.",
+      "explain_vi": "*So far this year* = từ đầu năm **tới giờ**, năm chưa hết và con số còn tăng → **has opened**."
+    },
+    {
+      "id": "gr-past-vs-perfect-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "I ___ (not / see) Mr. Lindgren at last Friday's meeting, and he has not answered my emails this week.",
+      "accept": [
+        "did not see"
+      ],
+      "translation_vi": "Tôi không thấy ông Lindgren ở buổi họp thứ Sáu tuần trước, và tuần này ông ấy cũng chưa trả lời email của tôi.",
+      "explain_vi": "*Last Friday's meeting* đã qua hẳn → **did not see**. Vế sau dùng *has not answered* vì *this week* chưa hết. Xét mốc của từng vế."
+    },
+    {
+      "id": "gr-past-vs-perfect-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The buyers [have visited] our factory last Thursday and [asked] [many] questions.",
+      "wrong": 0,
+      "accept": [
+        "visited"
+      ],
+      "translation_vi": "Thứ Năm tuần trước, bên mua đã tới thăm nhà máy và hỏi rất nhiều.",
+      "explain_vi": "*Last Thursday* là **mốc đã đóng** → **visited**, cùng dạng với *asked* phía sau."
+    },
+    {
+      "id": "gr-past-vs-perfect-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "[Both] elevators [are] out of order since Monday morning, so everyone [is using] the stairs.",
+      "wrong": 1,
+      "accept": [
+        "have been"
+      ],
+      "translation_vi": "Cả hai thang máy hỏng từ sáng thứ Hai tới giờ nên mọi người đang phải đi thang bộ.",
+      "explain_vi": "*Since Monday morning* = từ sáng thứ Hai **tới giờ** → **have been**. *Are* chỉ nói lúc này, không nối được với *since*."
+    },
+    {
+      "id": "gr-past-vs-perfect-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "Mr. Jansen [became] director [in] 2021, and since then he [doubled] the number of our clients.",
+      "wrong": 2,
+      "accept": [
+        "has doubled"
+      ],
+      "translation_vi": "Ông Jansen lên làm giám đốc năm 2021, và từ đó tới nay đã tăng gấp đôi số khách hàng của chúng tôi.",
+      "explain_vi": "*In 2021* là mốc đóng nên *became* đúng. *Since then* = từ đó **tới nay** → **has doubled**."
+    },
+    {
+      "id": "gr-past-vs-perfect-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "[From] 2012 to 2019, Mr. Duarte [has been] our director, and he still [gives] us advice when we need it.",
+      "wrong": 1,
+      "accept": [
+        "was"
+      ],
+      "translation_vi": "Từ năm 2012 đến 2019, ông Duarte là giám đốc của chúng tôi, và ông vẫn cho lời khuyên khi chúng tôi cần.",
+      "explain_vi": "*From 2012 to 2019* có điểm kết thúc, tức là **đã đóng** → **was**. *Has been* phải đi với *since 2012*, khi ông vẫn còn làm giám đốc. *Still* đi với việc cho lời khuyên, không phải chức giám đốc."
+    }
+  ]
+}

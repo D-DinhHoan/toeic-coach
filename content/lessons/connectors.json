@@ -1,0 +1,286 @@
+{
+  "id": "connectors",
+  "idea_vi": "Từ nối cho người đọc biết hai ý liên hệ thế nào: **vì** (*because, because of, due to*), **dù** (*although, even though, despite, in spite of*), **tuy nhiên** (*however*) hay **vì vậy** (*therefore*). Hãy hỏi hai câu theo thứ tự. Một: ý sau có **đúng như chờ đợi** không? Đúng thì là \"vì\", trái ngược thì là \"dù\". Hai: ngay sau chỗ trống là **danh từ** hay **cả một câu** có chủ ngữ, động từ? Nhiều câu Part 5 chỉ cần câu hỏi thứ hai là ra đáp án.",
+  "contrast": [
+    {
+      "en": "The store was busy **because of** the rain.",
+      "vi": "Cửa hàng đông khách vì trời mưa.",
+      "note_vi": "Mưa là lý do: khách vào trú"
+    },
+    {
+      "en": "The store was busy **despite** the rain.",
+      "vi": "Cửa hàng vẫn đông khách dù trời mưa.",
+      "note_vi": "Mưa đáng lẽ làm vắng khách, nhưng không"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Vì + cả câu",
+      "formula": "because + chủ ngữ + động từ",
+      "example": "We stayed because it rained."
+    },
+    {
+      "label_vi": "Vì + danh từ",
+      "formula": "because of / due to + danh từ",
+      "example": "We stayed because of the rain."
+    },
+    {
+      "label_vi": "Dù + cả câu",
+      "formula": "although / even though + chủ ngữ + động từ",
+      "example": "Although it rained, we went out."
+    },
+    {
+      "label_vi": "Dù + danh từ, V-ing",
+      "formula": "despite / in spite of + danh từ / V-ing",
+      "example": "Despite the rain, we went out."
+    },
+    {
+      "label_vi": "Mở đầu câu mới",
+      "formula": "Câu 1. However, / Therefore, + câu 2",
+      "example": "It rained. However, we went out."
+    },
+    {
+      "label_vi": "Trong khi",
+      "formula": "while + chủ ngữ + động từ",
+      "example": "He called while I was driving."
+    }
+  ],
+  "signals": [
+    "Sau chỗ trống chỉ có danh từ hoặc *V-ing*: chọn *because of, due to, despite, in spite of*.",
+    "Sau chỗ trống có chủ ngữ và động từ: chọn *because, although, even though, while*.",
+    "Trước chỗ trống là dấu chấm, sau chỗ trống là dấu phẩy: chọn *However* hoặc *Therefore*.",
+    "*Despite* không bao giờ đi với *of*. *In spite* thì luôn cần *of*.",
+    "Đã có *although* ở đầu câu thì vế sau không dùng *but*."
+  ],
+  "examples": [
+    {
+      "en": "**Despite** the long wait, the customers stayed calm.",
+      "vi": "Dù phải chờ lâu, khách hàng vẫn bình tĩnh."
+    },
+    {
+      "en": "**Although** the hotel is old, its rooms are very clean.",
+      "vi": "Dù khách sạn đã cũ, phòng ở đó rất sạch."
+    },
+    {
+      "en": "The game was moved indoors **due to** bad weather.",
+      "vi": "Trận đấu được chuyển vào trong nhà do thời tiết xấu."
+    },
+    {
+      "en": "The first test failed. **Therefore**, the team changed the design.",
+      "vi": "Lần thử đầu thất bại. Vì vậy, nhóm đã đổi thiết kế."
+    },
+    {
+      "en": "Please turn off your phone **while** the doctor is speaking.",
+      "vi": "Vui lòng tắt điện thoại trong khi bác sĩ đang nói."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "Despite the train was late, we arrived on time.",
+      "right": "Despite the late train, we arrived on time.",
+      "why_vi": "*Despite* = **mặc dù, bất chấp**, chính là chữ bạn đã bỏ trống ở câu 29 của bài test đầu vào. Nó chỉ đi với danh từ hoặc *V-ing*. Muốn giữ cả câu thì dùng *Although the train was late*."
+    },
+    {
+      "wrong": "We closed early because of the power was out.",
+      "right": "We closed early because the power was out.",
+      "why_vi": "*The power was out* là cả câu nên dùng **because**. *Because of* chỉ đi với danh từ: *because of the power cut*."
+    },
+    {
+      "wrong": "Although the food was good, but the service was slow.",
+      "right": "Although the food was good, the service was slow.",
+      "why_vi": "Tiếng Việt nói \"tuy … nhưng\", tiếng Anh chỉ dùng **một** từ nối cho hai vế. Có *although* thì bỏ *but*."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-connectors-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "___ the meeting room was small, everyone found a seat.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because of",
+        "However"
+      ],
+      "answer": 0,
+      "translation_vi": "Dù phòng họp nhỏ, ai cũng có chỗ ngồi.",
+      "explain_vi": "Phía sau là cả câu *the meeting room was small*, kết quả **trái chờ đợi** → **Although**. *Despite* cùng nghĩa \"dù\" nhưng chỉ đi với danh từ, ví dụ *Despite the small room*."
+    },
+    {
+      "id": "gr-connectors-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "The flight to Osaka was canceled ___ strong winds.",
+      "choices": [
+        "because",
+        "although",
+        "due to",
+        "therefore"
+      ],
+      "answer": 2,
+      "translation_vi": "Chuyến bay tới Osaka bị hủy do gió mạnh.",
+      "explain_vi": "*Strong winds* chỉ là danh từ và là **lý do** → **due to**. *Because* cùng nghĩa nhưng cần cả câu, ví dụ *because the winds were strong*."
+    },
+    {
+      "id": "gr-connectors-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The new printer was very expensive. ___, it breaks down almost every week.",
+      "choices": [
+        "Although",
+        "Therefore",
+        "Despite",
+        "However"
+      ],
+      "answer": 3,
+      "translation_vi": "Máy in mới rất đắt. Tuy nhiên, gần như tuần nào nó cũng hỏng.",
+      "explain_vi": "Trước là dấu chấm, sau là dấu phẩy, hai ý **trái nhau** → **However**. *Therefore* cũng đứng được ở vị trí này nhưng nghĩa là \"vì vậy\". *Although* và *Despite* không đứng một mình trước dấu phẩy."
+    },
+    {
+      "id": "gr-connectors-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "___ her lack of experience, Ms. Haile did an excellent job on the project.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because of",
+        "In spite"
+      ],
+      "answer": 1,
+      "translation_vi": "Dù thiếu kinh nghiệm, bà Haile đã làm dự án rất tốt.",
+      "explain_vi": "*Her lack of experience* là danh từ, kết quả lại **trái chờ đợi** → **Despite**. *Although* cần cả câu, *In spite* thiếu *of*, còn *Because of* sai nghĩa vì thiếu kinh nghiệm không phải lý do làm tốt."
+    },
+    {
+      "id": "gr-connectors-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Despite ___ (be) tired after the trip, Mr. Weber went straight to the office.",
+      "accept": [
+        "being",
+        "having been"
+      ],
+      "translation_vi": "Dù mệt sau chuyến đi, ông Weber vẫn tới thẳng văn phòng.",
+      "explain_vi": "Sau *despite* là danh từ hoặc *V-ing* → **being**. Không viết *despite he was tired*, muốn vậy phải đổi sang *although*."
+    },
+    {
+      "id": "gr-connectors-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Ms. Kaya answered the phones ___ (trong khi, 1 chữ) her coworkers were at lunch.",
+      "accept": [
+        "while",
+        "when",
+        "whilst",
+        "as"
+      ],
+      "translation_vi": "Bà Kaya trực điện thoại trong khi đồng nghiệp đi ăn trưa.",
+      "explain_vi": "Hai việc xảy ra **cùng lúc**, phía sau là cả câu *her coworkers were at lunch* → **while**. *During* cũng là \"trong\" nhưng chỉ đi với danh từ: *during lunch*."
+    },
+    {
+      "id": "gr-connectors-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "___ (mặc dù, 2 chữ) the price went up, sales of the new phone did not fall.",
+      "accept": [
+        "even though"
+      ],
+      "translation_vi": "Mặc dù giá tăng, doanh số điện thoại mới không giảm.",
+      "explain_vi": "*The price went up* là cả câu, kết quả trái chờ đợi → **Even though**. *In spite of* có ba chữ và chỉ đi với danh từ."
+    },
+    {
+      "id": "gr-connectors-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "___ (mặc dù, 3 chữ) the high rent, the company decided to stay in the city center.",
+      "accept": [
+        "in spite of"
+      ],
+      "translation_vi": "Mặc dù tiền thuê cao, công ty vẫn quyết định ở lại trung tâm thành phố.",
+      "explain_vi": "*The high rent* là danh từ, ba chữ → **In spite of**, cùng nghĩa với *Despite*. *Even though* cần cả câu: *Even though the rent is high*."
+    },
+    {
+      "id": "gr-connectors-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "[Despite] it was [very cold], the workers [finished] the roof on time.",
+      "wrong": 0,
+      "accept": [
+        "Although",
+        "Even though",
+        "Though",
+        "While",
+        "Despite the fact that",
+        "In spite of the fact that"
+      ],
+      "translation_vi": "Dù trời rất lạnh, thợ vẫn làm xong mái nhà đúng hạn.",
+      "explain_vi": "*It was very cold* có chủ ngữ và động từ, là cả câu → **Although** hoặc *Even though*. *Despite* chỉ đi với danh từ: *Despite the cold*."
+    },
+    {
+      "id": "gr-connectors-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The train [arrived] [an hour] late [because] heavy snow in the north.",
+      "wrong": 2,
+      "accept": [
+        "because of",
+        "due to",
+        "owing to",
+        "on account of",
+        "as a result of",
+        "thanks to",
+        "because there was"
+      ],
+      "translation_vi": "Tàu tới trễ một tiếng vì tuyết lớn ở phía bắc.",
+      "explain_vi": "*Heavy snow in the north* dài nhưng vẫn chỉ là danh từ, không có động từ → **because of** hoặc *due to*. *Because* cần cả câu."
+    },
+    {
+      "id": "gr-connectors-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "Although the hotel was [completely] [full], [but the manager] found us a room.",
+      "wrong": 2,
+      "accept": [
+        "the manager",
+        "the manager still"
+      ],
+      "translation_vi": "Dù khách sạn đã kín phòng, quản lý vẫn tìm được cho chúng tôi một phòng.",
+      "explain_vi": "Đã có *Although* thì vế sau không dùng *but* → **the manager**. Đây là lỗi dịch từ \"tuy … nhưng\" của tiếng Việt."
+    },
+    {
+      "id": "gr-connectors-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "Mr. Osei had no experience [in] sales. [Therefore], he sold more cars [than] anyone else last year.",
+      "wrong": 1,
+      "accept": [
+        "However",
+        "Nevertheless",
+        "Nonetheless",
+        "Even so",
+        "Still",
+        "Yet",
+        "Despite this",
+        "Despite that",
+        "In spite of this",
+        "In spite of that",
+        "That said"
+      ],
+      "translation_vi": "Ông Osei chưa có kinh nghiệm bán hàng. Tuy nhiên, năm ngoái ông bán được nhiều xe hơn bất kỳ ai khác.",
+      "explain_vi": "Không có kinh nghiệm mà bán giỏi nhất là hai ý **trái nhau** → **However** = tuy nhiên. *Therefore* = vì vậy, chỉ hợp khi ý sau là kết quả của ý trước."
+    }
+  ]
+}

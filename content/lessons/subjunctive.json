@@ -1,0 +1,264 @@
+{
+  "id": "subjunctive",
+  "idea_vi": "Khi ai đó **khuyên, đề nghị hoặc yêu cầu**, phần sau *that* nói về việc **nên làm hoặc phải làm**, chưa phải việc đã xảy ra. Vì vậy động từ ở đó giữ **nguyên mẫu**: không *s*, không *ed*, không *will*, dù chủ ngữ là *he* hay câu đang kể chuyện quá khứ. Cứ tưởng tượng có chữ *should* đang ẩn ngay trước động từ. Hãy tự hỏi: câu này **kể một sự thật**, hay nói điều người ta **muốn được làm**?",
+  "contrast": [
+    {
+      "en": "Mr. Hale insisted that the room **was** clean.",
+      "vi": "Ông Hale khẳng định là căn phòng đã sạch.",
+      "note_vi": "Kể một sự thật: chia thì bình thường"
+    },
+    {
+      "en": "Mr. Hale insisted that the room **be** clean.",
+      "vi": "Ông Hale nhất quyết yêu cầu căn phòng phải sạch.",
+      "note_vi": "Yêu cầu: động từ nguyên mẫu"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Khuyên, yêu cầu",
+      "formula": "recommend / suggest / request / insist / demand + that + chủ ngữ + V",
+      "example": "I suggest that he wait."
+    },
+    {
+      "label_vi": "Điều cần thiết",
+      "formula": "It is essential / important / necessary + that + chủ ngữ + V",
+      "example": "It is important that she come."
+    },
+    {
+      "label_vi": "Bị động",
+      "formula": "that + chủ ngữ + be + V3",
+      "example": "I request that the bill be paid."
+    },
+    {
+      "label_vi": "Phủ định",
+      "formula": "that + chủ ngữ + not + V",
+      "example": "I recommend that he not drive."
+    },
+    {
+      "label_vi": "Cách nói có should",
+      "formula": "that + chủ ngữ + should + V",
+      "example": "I suggest that he should wait."
+    }
+  ],
+  "signals": [
+    "Thấy *recommend, suggest, request, insist, demand* rồi tới *that*: tìm động từ nguyên mẫu.",
+    "Thấy *It is essential / important / necessary that*: cũng tìm động từ nguyên mẫu.",
+    "Chủ ngữ sau *that* là đồ vật, giấy tờ: nghĩ tới *be + V3*.",
+    "Câu phủ định: chọn *not + V*, không cần *do* hay *does*.",
+    "Cẩn thận: khi *suggest* nghĩa là \"cho thấy\", hoặc *insist* nghĩa là \"khẳng định\", thì chia thì bình thường, ví dụ *The report suggests that sales are rising.*",
+    "Trong tiếng Anh-Anh, bạn có thể gặp *recommends that he takes*. Khi thi TOEIC, hãy chọn nguyên mẫu *take*."
+  ],
+  "examples": [
+    {
+      "en": "Our accountant recommended that we **keep** all receipts for five years.",
+      "vi": "Kế toán khuyên chúng tôi nên giữ mọi biên lai trong năm năm."
+    },
+    {
+      "en": "The client requested that Mr. Park **call** her before noon.",
+      "vi": "Khách hàng yêu cầu ông Park gọi cho bà trước buổi trưa."
+    },
+    {
+      "en": "It is essential that the package **arrive** before the trade show.",
+      "vi": "Kiện hàng nhất định phải tới trước hội chợ thương mại."
+    },
+    {
+      "en": "The manager insisted that the meeting **be moved** to Monday.",
+      "vi": "Quản lý nhất quyết yêu cầu dời cuộc họp sang thứ Hai."
+    },
+    {
+      "en": "The guide suggested that we **not leave** our bags on the bus.",
+      "vi": "Hướng dẫn viên khuyên chúng tôi không nên để túi trên xe buýt."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "The engineer recommended that we will change the lock.",
+      "right": "The engineer recommended that we change the lock.",
+      "why_vi": "Đây là lời khuyên: chúng tôi **nên** thay ổ khóa. Trong bài test đầu vào, bạn đã dịch câu kiểu này thành \"sẽ\", nên rất dễ thêm nhầm *will*."
+    },
+    {
+      "wrong": "The client requested that the order delivered by noon.",
+      "right": "The client requested that the order be delivered by noon.",
+      "why_vi": "Đơn hàng **được giao** nên cần bị động. Động từ giữ nguyên mẫu, vì thế là *be*, không phải *is* hay *was*."
+    },
+    {
+      "wrong": "The doctor recommended that Mr. Bell to rest for two days.",
+      "right": "The doctor recommended that Mr. Bell rest for two days.",
+      "why_vi": "Đã có *that + chủ ngữ* thì động từ theo sau **không có** *to*, và cũng không thêm *s*."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-subjunctive-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Last month, the director recommended that Ms. Ferrari ___ the Paris office, so she flew there the next day.",
+      "choices": [
+        "visit",
+        "visits",
+        "will visit",
+        "visiting"
+      ],
+      "answer": 0,
+      "translation_vi": "Tháng trước, giám đốc khuyên bà Ferrari nên đến thăm văn phòng Paris, và hôm sau bà bay sang đó.",
+      "explain_vi": "*Recommended that* là lời khuyên → động từ nguyên mẫu: **visit**. *Will visit* dễ nhầm, nhưng nghĩa ở đây là **nên** chứ không phải \"sẽ\"."
+    },
+    {
+      "id": "gr-subjunctive-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "It is important that every driver ___ the tires before a long trip.",
+      "choices": [
+        "checking",
+        "to check",
+        "checked",
+        "check"
+      ],
+      "answer": 3,
+      "translation_vi": "Điều quan trọng là mọi tài xế phải kiểm tra lốp xe trước chuyến đi dài.",
+      "explain_vi": "*It is important that + chủ ngữ + V nguyên mẫu* → **check**. *To check* chỉ đúng khi không có *that*, ví dụ *It is important to check*."
+    },
+    {
+      "id": "gr-subjunctive-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "Last spring, the client requested that the contract ___ by express mail, so we paid extra.",
+      "choices": [
+        "is sent",
+        "to be sent",
+        "be sent",
+        "send"
+      ],
+      "answer": 2,
+      "translation_vi": "Mùa xuân năm ngoái, khách hàng yêu cầu gửi hợp đồng bằng chuyển phát nhanh, nên chúng tôi trả thêm phí.",
+      "explain_vi": "Hợp đồng **được gửi** → bị động, và sau *requested that* động từ giữ nguyên mẫu → **be sent**. *Is sent* đúng nghĩa bị động nhưng đã bị chia thì."
+    },
+    {
+      "id": "gr-subjunctive-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The technician recommended that Mr. Ivanov ___ the printer until the next morning, so he used the one upstairs.",
+      "choices": [
+        "does not use",
+        "not use",
+        "not to use",
+        "not using"
+      ],
+      "answer": 1,
+      "translation_vi": "Kỹ thuật viên khuyên ông Ivanov không nên dùng máy in cho đến sáng hôm sau, vì vậy ông dùng máy ở tầng trên.",
+      "explain_vi": "Phủ định sau *recommended that* chỉ cần *not + V nguyên mẫu* → **not use**. *Does not use* là cách nói một sự thật hay thói quen, không phải lời khuyên."
+    },
+    {
+      "id": "gr-subjunctive-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The company doctor recommends that Mr. Grant ___ (take) a week off work.",
+      "accept": [
+        "take",
+        "should take"
+      ],
+      "translation_vi": "Bác sĩ của công ty khuyên ông Grant nên nghỉ làm một tuần.",
+      "explain_vi": "*Recommends that* là lời khuyên → nguyên mẫu: **take**, không thêm *s* dù chủ ngữ là *Mr. Grant*. *Should take* cũng đúng."
+    },
+    {
+      "id": "gr-subjunctive-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "It is necessary that each visitor ___ (wear) a name badge in the lab.",
+      "accept": [
+        "wear",
+        "should wear"
+      ],
+      "translation_vi": "Mỗi khách tham quan cần đeo thẻ tên trong phòng thí nghiệm.",
+      "explain_vi": "*It is necessary that* nói điều **cần phải làm** → nguyên mẫu: **wear**. *Each visitor* là số ít nên bạn dễ thêm *s*, nhưng ở đây thì không."
+    },
+    {
+      "id": "gr-subjunctive-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "The landlord demanded that the rent ___ (pay) before the first day of each month.",
+      "accept": [
+        "be paid",
+        "should be paid"
+      ],
+      "translation_vi": "Chủ nhà yêu cầu tiền thuê phải được trả trước ngày đầu mỗi tháng.",
+      "explain_vi": "Tiền thuê **được trả** → bị động, và sau *demanded that* giữ nguyên mẫu → **be paid**. Không đổi *be* thành *is* hay *was*."
+    },
+    {
+      "id": "gr-subjunctive-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Ms. Lindqvist requested that her assistant ___ (not / call) clients after six o'clock.",
+      "accept": [
+        "not call",
+        "should not call"
+      ],
+      "translation_vi": "Bà Lindqvist yêu cầu trợ lý không gọi cho khách hàng sau sáu giờ.",
+      "explain_vi": "Phủ định sau *requested that* là *not + V nguyên mẫu* → **not call**. Không cần *does* hay *did*."
+    },
+    {
+      "id": "gr-subjunctive-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The director requested [that] Mr. Adeyemi [takes] the early train, so he [left] home at five.",
+      "wrong": 1,
+      "accept": [
+        "take",
+        "should take"
+      ],
+      "translation_vi": "Giám đốc yêu cầu ông Adeyemi đi chuyến tàu sớm, nên ông rời nhà lúc năm giờ.",
+      "explain_vi": "*Requested that* là lời yêu cầu → động từ nguyên mẫu, không có *s*: **take**. *Left* đúng vì đó là việc đã xảy ra thật."
+    },
+    {
+      "id": "gr-subjunctive-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "It is essential that every guest [will show] a ticket before [entering] the [hall].",
+      "wrong": 0,
+      "accept": [
+        "show",
+        "should show"
+      ],
+      "translation_vi": "Mọi khách nhất định phải xuất trình vé trước khi vào hội trường.",
+      "explain_vi": "*It is essential that* nói điều **phải làm**, không phải dự đoán \"sẽ\" → bỏ *will*, dùng nguyên mẫu: **show**."
+    },
+    {
+      "id": "gr-subjunctive-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The customer [was] angry and demanded [that] her money [is returned] the same day.",
+      "wrong": 2,
+      "accept": [
+        "be returned",
+        "should be returned"
+      ],
+      "translation_vi": "Vị khách tức giận và đòi được trả lại tiền ngay trong ngày.",
+      "explain_vi": "Sau *demanded that* động từ giữ nguyên mẫu, mà tiền **được trả lại** → **be returned**. Bị động thì đúng rồi, chỉ sai ở chỗ đổi *be* thành *is*."
+    },
+    {
+      "id": "gr-subjunctive-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The lawyer recommended [that] Mr. Costa [does not sign] the contract until he [had read] every page.",
+      "wrong": 1,
+      "accept": [
+        "not sign",
+        "should not sign"
+      ],
+      "translation_vi": "Luật sư khuyên ông Costa không nên ký hợp đồng cho tới khi đọc hết từng trang.",
+      "explain_vi": "Lời khuyên ở dạng phủ định là *not + V nguyên mẫu* → **not sign**. *Had read* đúng, vì việc đọc phải xong **trước** khi ký."
+    }
+  ]
+}

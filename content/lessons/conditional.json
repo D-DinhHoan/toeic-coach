@@ -1,0 +1,258 @@
+{
+  "id": "conditional",
+  "idea_vi": "Dùng câu điều kiện khi việc này **phụ thuộc** vào việc kia: có A thì mới có B. Hãy tự hỏi: chuyện này **còn có thể xảy ra** không? Còn thì dùng loại 1, trái với **hiện tại** thì dùng loại 2, trái với **quá khứ** thì dùng loại 3. Tiếng Anh lùi động từ về quá khứ thêm một bước để báo rằng chuyện đó **không có thật**. Vì vậy gặp *if + had + V3*, hãy hiểu ngay là thực tế đã xảy ra **ngược lại**.",
+  "contrast": [
+    {
+      "en": "If we **hire** more drivers, we **will deliver** on time.",
+      "vi": "Nếu thuê thêm tài xế, chúng ta sẽ giao đúng hẹn.",
+      "note_vi": "Loại 1: chưa biết kết quả, vẫn còn kịp"
+    },
+    {
+      "en": "If we **had hired** more drivers, we **would have delivered** on time.",
+      "vi": "Giá mà đã thuê thêm tài xế thì chúng ta đã giao đúng hẹn.",
+      "note_vi": "Loại 3: thực tế không thuê thêm và đã giao trễ"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Loại 1: có thể xảy ra",
+      "formula": "If + hiện tại đơn, will / can + V",
+      "example": "If it rains, we will stay inside."
+    },
+    {
+      "label_vi": "Loại 2: trái với hiện tại",
+      "formula": "If + quá khứ đơn, would / could + V",
+      "example": "If I had a car, I would drive to work."
+    },
+    {
+      "label_vi": "Loại 3: trái với quá khứ",
+      "formula": "If + had + V3, would / could have + V3",
+      "example": "If she had called, we would have waited."
+    },
+    {
+      "label_vi": "Nếu không",
+      "formula": "Unless + hiện tại đơn, will + V",
+      "example": "Unless you hurry, you will miss the bus."
+    }
+  ],
+  "signals": [
+    "Nhìn vế không có *if* trước: *will + V* là loại 1, *would + V* thường là loại 2, *would have + V3* thường là loại 3.",
+    "Có *last week*, *yesterday* và nói chuyện không xảy ra: nghĩ tới loại 3.",
+    "Ngay sau *if* và *unless* gần như không dùng *will* hay *would*.",
+    "*Unless* đã có sẵn nghĩa \"không\", nên động từ theo sau thường không cần *not*."
+  ],
+  "examples": [
+    {
+      "en": "If you **sign** the form today, your new card **will arrive** next week.",
+      "vi": "Nếu hôm nay bạn ký mẫu đơn, thẻ mới sẽ tới vào tuần sau."
+    },
+    {
+      "en": "If we **had** a bigger office, we **would hire** more people.",
+      "vi": "Nếu có văn phòng rộng hơn, chúng tôi sẽ tuyển thêm người. (Hiện giờ văn phòng nhỏ.)"
+    },
+    {
+      "en": "If Mr. Tan **had checked** the date, he **would have seen** the mistake.",
+      "vi": "Nếu ông Tan kiểm tra ngày thì đã thấy lỗi rồi. (Thực tế ông không kiểm tra.)"
+    },
+    {
+      "en": "**Unless** the parts **arrive** today, we **will not be able to fix** the machine.",
+      "vi": "Nếu hôm nay phụ tùng không tới, chúng tôi sẽ không sửa được máy."
+    },
+    {
+      "en": "You **can leave** early if you **finish** the report before four.",
+      "vi": "Bạn có thể về sớm nếu làm xong báo cáo trước bốn giờ."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "If we hired more workers last year, we would have met the deadline.",
+      "right": "If we had hired more workers last year, we would have met the deadline.",
+      "why_vi": "Chuyện quá khứ không có thật cần *had + V3*. Thực tế là họ **không thuê thêm** và **đã trễ hạn**. Trong bài test đầu vào, bạn đã hiểu ngược câu kiểu này, tưởng thuê thêm người thì sẽ trễ hạn."
+    },
+    {
+      "wrong": "If the bus will be late, I will call you.",
+      "right": "If the bus is late, I will call you.",
+      "why_vi": "Tiếng Việt nói \"nếu xe trễ\", không cần \"sẽ\". Tiếng Anh cũng vậy: sau *if* dùng **hiện tại đơn**, chỉ vế kia mới có *will*."
+    },
+    {
+      "wrong": "Unless you don't pay today, the price will go up.",
+      "right": "Unless you pay today, the price will go up.",
+      "why_vi": "*Unless* = **nếu không**. Thêm *don't* thành phủ định hai lần, nghĩa bị lật ngược."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-conditional-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "If the train ___ late tomorrow, we will take a taxi to the meeting.",
+      "choices": [
+        "will be",
+        "were",
+        "is",
+        "had been"
+      ],
+      "answer": 2,
+      "translation_vi": "Nếu mai tàu trễ, chúng ta sẽ đi taxi tới cuộc họp.",
+      "explain_vi": "Vế kia có *will take* và chuyện ngày mai vẫn **có thể xảy ra** → loại 1, sau *if* dùng hiện tại đơn: **is**. *Will be* dễ nhầm vì có *tomorrow*, nhưng sau *if* không dùng *will* để nói tương lai."
+    },
+    {
+      "id": "gr-conditional-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "The store will not open on time unless the workers ___ painting tonight.",
+      "choices": [
+        "finish",
+        "will finish",
+        "don't finish",
+        "finished"
+      ],
+      "answer": 0,
+      "translation_vi": "Cửa hàng sẽ không mở đúng ngày nếu tối nay thợ không sơn xong.",
+      "explain_vi": "*Unless* = **nếu không**, theo sau là hiện tại đơn: **finish**. Chọn *don't finish* là phủ định hai lần, câu thành ra \"thợ không sơn xong thì mới mở được\"."
+    },
+    {
+      "id": "gr-conditional-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "If Ms. Novak ___ her alarm last night, she would not have missed this morning's flight.",
+      "choices": [
+        "sets",
+        "would set",
+        "has set",
+        "had set"
+      ],
+      "answer": 3,
+      "translation_vi": "Nếu tối qua bà Novak đặt báo thức thì sáng nay đã không lỡ chuyến bay.",
+      "explain_vi": "*Would not have missed* và *last night* → loại 3: **had set**. Thực tế bà **không đặt** báo thức và **đã lỡ** chuyến bay. *Would* không đứng trong vế *if* này."
+    },
+    {
+      "id": "gr-conditional-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "If we had ordered the chairs earlier, they would have arrived on time. In fact, they ___.",
+      "choices": [
+        "arrived on time",
+        "arrived late",
+        "will arrive on time",
+        "arrived early"
+      ],
+      "answer": 1,
+      "translation_vi": "Nếu đặt ghế sớm hơn thì ghế đã tới đúng hẹn. Thực tế, ghế đã tới trễ.",
+      "explain_vi": "*Had ordered* … *would have arrived* là loại 3, kể chuyện **không xảy ra**. Thực tế họ không đặt sớm và ghế **không** tới đúng hẹn → **arrived late**. Đừng thấy *arrived on time* trong câu mà tưởng là thật."
+    },
+    {
+      "id": "gr-conditional-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "If the client ___ (agree) to the price tomorrow, we will sign the contract right away.",
+      "accept": [
+        "agrees",
+        "should agree"
+      ],
+      "translation_vi": "Nếu mai khách đồng ý với giá, chúng ta sẽ ký hợp đồng ngay.",
+      "explain_vi": "Vế kia có *will sign* → loại 1, sau *if* dùng hiện tại đơn. *The client* là số ít → **agrees**, đừng quên *s*."
+    },
+    {
+      "id": "gr-conditional-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Sorry, I don't know the door code. If I ___ (know) it, I would tell you.",
+      "accept": [
+        "knew"
+      ],
+      "translation_vi": "Xin lỗi, tôi không biết mã cửa. Nếu biết thì tôi sẽ nói cho bạn ngay.",
+      "explain_vi": "Câu đầu cho thấy **bây giờ** tôi không biết, vế kia có *would tell* → loại 2, sau *if* dùng quá khứ đơn: **knew**. Quá khứ ở đây chỉ báo \"không có thật\", không phải chuyện đã qua."
+    },
+    {
+      "id": "gr-conditional-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "We lost the contract last week because our offer was late. If we ___ (send) it on time, we would have won.",
+      "accept": [
+        "had sent"
+      ],
+      "translation_vi": "Tuần trước chúng tôi mất hợp đồng vì gửi báo giá trễ. Nếu gửi đúng hạn thì chúng tôi đã thắng.",
+      "explain_vi": "Chuyện tuần trước đã xong, vế kia là *would have won* → loại 3: **had sent**. Thực tế họ gửi trễ và **đã thua**."
+    },
+    {
+      "id": "gr-conditional-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Nobody checked the address, so the package went to the wrong city. If someone had checked it, the package ___ (arrive) last Monday.",
+      "accept": [
+        "would have arrived",
+        "could have arrived",
+        "might have arrived"
+      ],
+      "translation_vi": "Không ai kiểm tra địa chỉ nên kiện hàng bị gửi nhầm thành phố. Nếu có người kiểm tra thì hàng đã tới từ thứ Hai tuần trước.",
+      "explain_vi": "*Had checked* và *last Monday* → loại 3, vế kết quả là *would have + V3*: **would have arrived**. Thực tế hàng **không tới** hôm đó. *Would arrive* chỉ hợp với hiện tại hoặc tương lai."
+    },
+    {
+      "id": "gr-conditional-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "If it [will rain] tomorrow, the team [will have] lunch [inside].",
+      "wrong": 0,
+      "accept": [
+        "rains",
+        "is raining",
+        "should rain"
+      ],
+      "translation_vi": "Nếu mai trời mưa, cả nhóm sẽ ăn trưa trong nhà.",
+      "explain_vi": "Sau *if* không dùng *will* để nói tương lai, dù có *tomorrow* → **rains**. Chữ *will* chỉ nằm ở vế kia, nên *will have* đúng."
+    },
+    {
+      "id": "gr-conditional-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The bank [will close] your account unless you [will send] this form [by] Friday.",
+      "wrong": 1,
+      "accept": [
+        "send",
+        "have sent"
+      ],
+      "translation_vi": "Ngân hàng sẽ đóng tài khoản nếu chậm nhất thứ Sáu bạn không gửi mẫu này.",
+      "explain_vi": "*Unless* giống *if*: theo sau là hiện tại, không dùng *will* → **send**. *By Friday* = chậm nhất thứ Sáu, dùng đúng."
+    },
+    {
+      "id": "gr-conditional-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "If Mr. Haddad [had read] the contract [carefully] last month, he [would found] the mistake before signing it.",
+      "wrong": 2,
+      "accept": [
+        "would have found",
+        "could have found",
+        "might have found"
+      ],
+      "translation_vi": "Nếu tháng trước ông Haddad đọc kỹ hợp đồng thì đã thấy lỗi trước khi ký.",
+      "explain_vi": "*Had read* và *last month* → loại 3, vế kết quả cần đủ *would + have + V3*: **would have found**. Thực tế ông **không đọc kỹ** và **không thấy** lỗi."
+    },
+    {
+      "id": "gr-conditional-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "If our budget [would be] bigger, we [would hire] two more [designers] right now.",
+      "wrong": 0,
+      "accept": [
+        "were",
+        "was"
+      ],
+      "translation_vi": "Nếu ngân sách lớn hơn, chúng tôi sẽ thuê thêm hai nhà thiết kế ngay lúc này.",
+      "explain_vi": "*Would hire* … *right now* → loại 2, sau *if* dùng quá khứ đơn: **were** (hoặc *was*). Thực tế ngân sách **đang nhỏ**. *Would* chỉ đứng ở vế kết quả."
+    }
+  ]
+}

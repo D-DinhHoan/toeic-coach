@@ -1,0 +1,50 @@
+{
+  "id": "verb-pattern",
+  "idea_vi": "Khi hai động từ đi liền nhau, **chữ đứng trước** quyết định động từ sau là *to V* hay *V-ing*. Mẹo nhớ: việc **còn ở phía trước** như quyết định, hy vọng, đề nghị giúp thường đi với *to V*, còn *consider, avoid, finish* và mọi **giới từ** đi với *V-ing*. Khi muốn **người khác** làm, hãy đặt người đó ở giữa: *ask someone to do*. Trước khi chọn, hãy tự hỏi: chữ nào đứng ngay trước chỗ trống, và nó kéo theo dạng nào?",
+  "contrast": [
+    { "en": "Ms. Tran **was asked** a question.", "vi": "Bà Tran được hỏi một câu.", "note_vi": "*be asked + câu hỏi*: được hỏi" },
+    { "en": "Ms. Tran **was asked to answer** a question.", "vi": "Bà Tran được yêu cầu trả lời một câu hỏi.", "note_vi": "*be asked to + V*: được yêu cầu làm" }
+  ],
+  "forms": [
+    { "label_vi": "Đi với to V", "formula": "decide / plan / agree / hope / expect / offer / fail + to V", "example": "We decided to wait." },
+    { "label_vi": "Đi với V-ing", "formula": "consider / avoid / suggest / enjoy / finish / postpone + V-ing", "example": "They finished packing." },
+    { "label_vi": "Sau giới từ", "formula": "look forward to / be responsible for + V-ing", "example": "I look forward to meeting you." },
+    { "label_vi": "Muốn ai làm gì", "formula": "ask / remind / allow + người + to V", "example": "She reminded us to lock the door." },
+    { "label_vi": "Được yêu cầu, cho phép", "formula": "be asked / reminded / allowed + to V", "example": "We were asked to wait." },
+    { "label_vi": "Để làm gì", "formula": "in order to + V nguyên mẫu", "example": "We left early in order to avoid traffic." }
+  ],
+  "signals": [
+    "Ngay trước chỗ trống là *decide, plan, agree, hope, expect, offer, fail*: chọn *to V*.",
+    "Ngay trước chỗ trống là *consider, avoid, suggest, enjoy, finish, postpone*: chọn *V-ing*.",
+    "Ngay trước chỗ trống là giới từ như *for, of, about, without*: chọn *V-ing*.",
+    "*Look forward to*: chữ *to* này là giới từ, nên vẫn chọn *V-ing*.",
+    "Có *was asked*, *are allowed*, hoặc *ask / remind / allow + người*: chọn *to V*.",
+    "*In order to* nghĩa là \"để\", phía sau là động từ nguyên mẫu."
+  ],
+  "examples": [
+    { "en": "The company **plans to hire** ten more drivers this spring.", "vi": "Công ty định tuyển thêm mười tài xế vào mùa xuân này." },
+    { "en": "Ms. Okafor **suggested meeting** at the café across the street.", "vi": "Bà Okafor gợi ý gặp nhau ở quán cà phê bên kia đường." },
+    { "en": "All guests **were asked to sign** their names at the front desk.", "vi": "Tất cả khách được yêu cầu ký tên ở quầy lễ tân." },
+    { "en": "**In order to finish** on time, the team worked on Saturday.", "vi": "Để xong đúng hạn, cả nhóm đã làm việc vào thứ Bảy." },
+    { "en": "Mr. Silva **is responsible for ordering** office supplies.", "vi": "Ông Silva phụ trách việc đặt mua văn phòng phẩm." }
+  ],
+  "traps": [
+    { "wrong": "Mr. Chen was asked giving a short talk.", "right": "Mr. Chen was asked to give a short talk.", "why_vi": "*Be asked to + V* = **được yêu cầu** làm gì. Trong bài test đầu vào, bạn đã hiểu *was asked to* thành \"được hỏi\"." },
+    { "wrong": "In order to cutting costs, we print less.", "right": "In order to cut costs, we print less.", "why_vi": "*In order to + V nguyên mẫu* = **để** làm gì, chỉ mục đích. Bạn từng hiểu cụm này thành \"nhận được yêu cầu\", nhưng *order* ở đây không có nghĩa là mệnh lệnh." },
+    { "wrong": "I look forward to hear from you.", "right": "I look forward to hearing from you.", "why_vi": "Chữ *to* này là **giới từ**, giống *for* hay *about*, nên phía sau là *V-ing*." }
+  ],
+  "exercises": [
+    { "id": "gr-verb-pattern-01", "part": "grammar", "kind": "choose", "level": "B1", "prompt": "The store decided ___ two hours later on weekends.", "choices": ["close", "closing", "closed", "to close"], "answer": 3, "translation_vi": "Cửa hàng quyết định đóng cửa muộn hơn hai tiếng vào cuối tuần.", "explain_vi": "Ngay trước chỗ trống là *decided* → *decide + to V*: **to close**. *Closing* dễ nhầm nhưng *decide* không đi thẳng với *V-ing*." },
+    { "id": "gr-verb-pattern-02", "part": "grammar", "kind": "choose", "level": "B1", "prompt": "Please avoid ___ the main elevator during the repair work.", "choices": ["to use", "using", "use", "used"], "answer": 1, "translation_vi": "Vui lòng tránh dùng thang máy chính trong lúc sửa chữa.", "explain_vi": "*Avoid* luôn đi với *V-ing* → **using**. *To use* nghe thuận tai theo tiếng Việt nhưng *avoid* không đi với *to V*." },
+    { "id": "gr-verb-pattern-03", "part": "grammar", "kind": "choose", "level": "B2", "prompt": "Each branch manager is responsible for ___ the new staff in the first month.", "choices": ["training", "train", "trained", "to train"], "answer": 0, "translation_vi": "Mỗi quản lý chi nhánh chịu trách nhiệm đào tạo nhân viên mới trong tháng đầu.", "explain_vi": "*For* là **giới từ** nên động từ sau nó phải là *V-ing* → **training**. *To train* sai vì không đặt *to V* ngay sau *for*." },
+    { "id": "gr-verb-pattern-04", "part": "grammar", "kind": "choose", "level": "B2", "prompt": "Mr. Bianchi was asked ___ the visitors around the factory, so he came in early.", "choices": ["show", "showing", "to show", "showed"], "answer": 2, "translation_vi": "Ông Bianchi được yêu cầu dẫn khách tham quan nhà máy nên đã đến sớm.", "explain_vi": "*Be asked to + V* = **được yêu cầu** làm gì → **to show**. Ở đây ông ấy được giao việc, không phải được hỏi." },
+    { "id": "gr-verb-pattern-05", "part": "grammar", "kind": "type", "level": "B1", "prompt": "We hope ___ (see) you at our new store next month.", "accept": ["to see"], "translation_vi": "Chúng tôi hy vọng được gặp bạn ở cửa hàng mới vào tháng tới.", "explain_vi": "*Hope* nói về việc còn ở phía trước → *hope + to V*: **to see**." },
+    { "id": "gr-verb-pattern-06", "part": "grammar", "kind": "type", "level": "B1", "prompt": "Ms. Weber finished ___ (write) the sales report at six o'clock.", "accept": ["writing"], "translation_vi": "Bà Weber viết xong báo cáo bán hàng lúc sáu giờ.", "explain_vi": "*Finish + V-ing* = làm xong việc gì → **writing**. *Finish* không đi với *to V*." },
+    { "id": "gr-verb-pattern-07", "part": "grammar", "kind": "type", "level": "B2", "prompt": "The staff are looking forward to ___ (move) into the new building in June.", "accept": ["moving"], "translation_vi": "Nhân viên đang mong tới tháng Sáu để chuyển vào tòa nhà mới.", "explain_vi": "Trong *look forward to*, chữ *to* là **giới từ** → *V-ing*: **moving**. Đừng thấy *to* là để động từ nguyên mẫu ngay." },
+    { "id": "gr-verb-pattern-08", "part": "grammar", "kind": "type", "level": "B2", "prompt": "Could you please remind everyone ___ (turn) off the lights before leaving?", "accept": ["to turn"], "translation_vi": "Bạn nhắc mọi người tắt đèn trước khi về giúp tôi nhé?", "explain_vi": "*Remind + người + to V* = nhắc ai làm gì → **to turn**. Người được nhắc là *everyone*, đứng ngay trước chỗ trống." },
+    { "id": "gr-verb-pattern-09", "part": "grammar", "kind": "fix", "level": "B1", "prompt": "In order to [saving] paper, the office [now] [sends] all invoices by email.", "wrong": 0, "accept": ["save"], "translation_vi": "Để tiết kiệm giấy, văn phòng giờ gửi mọi hóa đơn qua email.", "explain_vi": "*In order to + V nguyên mẫu* = **để** làm gì → **save**. Chữ *to* này không phải giới từ như trong *look forward to*." },
+    { "id": "gr-verb-pattern-10", "part": "grammar", "kind": "fix", "level": "B1", "prompt": "The [manager] offered [giving] us a larger room because ours [was] too noisy.", "wrong": 1, "accept": ["to give"], "translation_vi": "Quản lý đề nghị đổi cho chúng tôi phòng rộng hơn vì phòng cũ quá ồn.", "explain_vi": "*Offer + to V* = ngỏ ý làm gì cho ai → **to give**. *Offer* không đi thẳng với *V-ing*." },
+    { "id": "gr-verb-pattern-11", "part": "grammar", "kind": "fix", "level": "B2", "prompt": "The board [has] finally [announced] that it will postpone [to open] the second factory.", "wrong": 2, "accept": ["opening", "the opening of"], "translation_vi": "Hội đồng quản trị cuối cùng đã thông báo sẽ hoãn việc mở nhà máy thứ hai.", "explain_vi": "*Postpone* (hoãn) đi với *V-ing* → **opening**. Việc mở nhà máy ở tương lai nên bạn dễ chọn *to V*, nhưng *postpone* là ngoại lệ cần nhớ." },
+    { "id": "gr-verb-pattern-12", "part": "grammar", "kind": "fix", "level": "B2", "prompt": "Visitors are not allowed [taking] photos [inside] the lab unless they [have] a permit.", "wrong": 0, "accept": ["to take"], "translation_vi": "Khách không được chụp ảnh trong phòng thí nghiệm trừ khi có giấy phép.", "explain_vi": "*Be allowed to + V* = được phép làm gì → **to take**. Dạng này giống *be asked to* và *be reminded to*." }
+  ]
+}

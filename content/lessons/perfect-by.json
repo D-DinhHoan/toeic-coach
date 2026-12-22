@@ -1,0 +1,297 @@
+{
+  "id": "perfect-by",
+  "idea_vi": "Dạng này dùng khi câu có **hai mốc** và một việc **đã xong trước** mốc kia. Mốc kia nằm ở quá khứ thì dùng *had + V3*, nằm ở tương lai thì dùng *will have + V3*. Hãy tự hỏi: động từ ngay sau *by the time* là quá khứ hay hiện tại? *By the time we arrived* (đã tới rồi) đi với *had left*. *By the time we arrive* (chưa tới) đi với *will have left*.",
+  "timeline": [
+    {
+      "label_vi": "Xong trước mốc quá khứ",
+      "en": "The meeting **had ended** by the time we arrived.",
+      "marks": [
+        {
+          "kind": "point",
+          "from": -8,
+          "label_vi": "họp xong"
+        },
+        {
+          "kind": "point",
+          "from": -3,
+          "label_vi": "chúng tôi tới"
+        }
+      ]
+    },
+    {
+      "label_vi": "Xong trước mốc tương lai",
+      "en": "The meeting **will have ended** by the time we arrive.",
+      "marks": [
+        {
+          "kind": "point",
+          "from": 3,
+          "label_vi": "họp xong"
+        },
+        {
+          "kind": "point",
+          "from": 8,
+          "label_vi": "chúng tôi tới"
+        }
+      ]
+    },
+    {
+      "label_vi": "Tính tròn tới mốc tương lai",
+      "en": "By June, she **will have worked** here for five years.",
+      "marks": [
+        {
+          "kind": "span",
+          "from": -8,
+          "to": 6,
+          "label_vi": "đủ 5 năm"
+        },
+        {
+          "kind": "point",
+          "from": 6,
+          "label_vi": "tháng Sáu"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Trước mốc quá khứ",
+      "formula": "had + V3",
+      "example": "By noon, everyone had left."
+    },
+    {
+      "label_vi": "Quá khứ, phủ định",
+      "formula": "had not + V3",
+      "example": "By Monday, he had not replied."
+    },
+    {
+      "label_vi": "Trước mốc tương lai",
+      "formula": "will have + V3",
+      "example": "We will have moved by May."
+    },
+    {
+      "label_vi": "By the time, quá khứ",
+      "formula": "By the time + quá khứ đơn, had + V3",
+      "example": "By the time I called, she had left."
+    },
+    {
+      "label_vi": "By the time, tương lai",
+      "formula": "By the time + hiện tại đơn, will have + V3",
+      "example": "By the time you call, she will have left."
+    }
+  ],
+  "signals": [
+    "*By the time* + quá khứ đơn: vế còn lại thường là *had + V3*.",
+    "*By the time* + hiện tại đơn: vế còn lại thường là *will have + V3*.",
+    "*By the end of last year*, *by then* (chuyện đã qua): *had + V3*. *By next Friday*, *by the end of next month*: *will have + V3*.",
+    "Câu có *by next…* và *for + khoảng thời gian*: gần như chắc chắn là *will have + V3*.",
+    "Với *before* và *after*, thứ tự đã rõ nên quá khứ đơn cũng hay được chấp nhận. *Had + V3* chỉ nhấn việc nào xong trước."
+  ],
+  "examples": [
+    {
+      "en": "By the time the interview began, Mr. Costa **had read** the whole company website.",
+      "vi": "Lúc buổi phỏng vấn bắt đầu, anh Costa đã đọc hết trang web của công ty."
+    },
+    {
+      "en": "By noon yesterday, the shop **had sold** every ticket.",
+      "vi": "Đến trưa hôm qua, cửa hàng đã bán hết sạch vé."
+    },
+    {
+      "en": "By the time you read this note, I **will have left** for the airport.",
+      "vi": "Lúc bạn đọc mẩu giấy này thì tôi đã ra sân bay rồi."
+    },
+    {
+      "en": "We **will have completed** the training by the end of this month.",
+      "vi": "Đến cuối tháng này, chúng tôi sẽ hoàn thành xong khóa đào tạo."
+    },
+    {
+      "en": "When I reached the station, the train **had already left**.",
+      "vi": "Khi tôi tới ga thì tàu đã chạy mất rồi."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "By the time we arrived, the meeting has ended.",
+      "right": "By the time we arrived, the meeting had ended.",
+      "why_vi": "*Arrived* đặt mốc ở **quá khứ**, việc xong trước đó phải lùi thêm một bước: *had + V3*. *Has ended* lại tính từ bây giờ."
+    },
+    {
+      "wrong": "By the time you will arrive, we will have finished.",
+      "right": "By the time you arrive, we will have finished.",
+      "why_vi": "Ngay sau *by the time* **không dùng** *will*, dù tiếng Việt nói \"lúc bạn sẽ tới\". *Will have* chỉ nằm ở vế chính."
+    },
+    {
+      "wrong": "By next June, I will work here for five years.",
+      "right": "By next June, I will have worked here for five years.",
+      "why_vi": "Năm năm được **tính tròn tới** tháng Sáu, nên cần *will have + V3*. *Will work* nghe như tới lúc đó mới bắt đầu làm."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-perfect-by-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "By the time the taxi arrived, all the guests ___ the hotel.",
+      "choices": [
+        "had left",
+        "have left",
+        "leave",
+        "will leave"
+      ],
+      "answer": 0,
+      "translation_vi": "Lúc taxi tới thì tất cả khách đã rời khách sạn.",
+      "explain_vi": "*By the time* + *arrived* (quá khứ) → việc xong trước đó là **had left**. *Have left* tính từ bây giờ nên không khớp với mốc quá khứ."
+    },
+    {
+      "id": "gr-perfect-by-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "By the time you get to the office tomorrow, we ___ all the boxes.",
+      "choices": [
+        "move",
+        "had moved",
+        "moved",
+        "will have moved"
+      ],
+      "answer": 3,
+      "translation_vi": "Ngày mai, lúc bạn tới văn phòng thì chúng tôi đã chuyển xong hết các thùng.",
+      "explain_vi": "*Get* là hiện tại đơn và có *tomorrow* → mốc ở **tương lai** → **will have moved**. *Had moved* chỉ dùng khi mốc đã qua."
+    },
+    {
+      "id": "gr-perfect-by-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "By the end of last year, the factory ___ more than two million toys.",
+      "choices": [
+        "has produced",
+        "had produced",
+        "will have produced",
+        "produces"
+      ],
+      "answer": 1,
+      "translation_vi": "Tính đến cuối năm ngoái, nhà máy đã sản xuất hơn hai triệu món đồ chơi.",
+      "explain_vi": "*By the end of **last** year* → mốc ở **quá khứ** → **had produced**. Thấy *by* mà chọn ngay *will have* là sai, phải nhìn *last* hay *next*."
+    },
+    {
+      "id": "gr-perfect-by-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "By the end of next year, the city ___ three new bridges, and traffic should improve.",
+      "choices": [
+        "has built",
+        "had built",
+        "will have built",
+        "builds"
+      ],
+      "answer": 2,
+      "translation_vi": "Đến cuối năm sau, thành phố sẽ xây xong ba cây cầu mới và giao thông hẳn sẽ đỡ hơn.",
+      "explain_vi": "*By the end of **next** year* → mốc ở **tương lai** → **will have built**. *Has built* là đã xây xong tính tới bây giờ."
+    },
+    {
+      "id": "gr-perfect-by-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "By the time the meeting started, Ms. Silva ___ (drink) three cups of coffee.",
+      "accept": [
+        "had drunk"
+      ],
+      "translation_vi": "Lúc cuộc họp bắt đầu, cô Silva đã uống hết ba tách cà phê.",
+      "explain_vi": "*By the time* + *started* → ba tách đã uống **xong trước đó** → *had + V3*. Cột 3 của *drink* là *drunk*: **had drunk**."
+    },
+    {
+      "id": "gr-perfect-by-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "By the time you come back from lunch tomorrow, I ___ (finish) both reports, so you can take them to Mr. Cho right away.",
+      "accept": [
+        "will have finished"
+      ],
+      "translation_vi": "Ngày mai, lúc bạn đi ăn trưa về thì tôi đã làm xong cả hai báo cáo, nên bạn có thể mang ngay cho ông Cho.",
+      "explain_vi": "*By the time* + *come* và *tomorrow* → mốc ở **tương lai**, việc xong trước mốc đó → **will have finished**."
+    },
+    {
+      "id": "gr-perfect-by-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "The client was upset when she called last Monday because, by then, we ___ (not / reply) to any of her three emails.",
+      "accept": [
+        "had not replied"
+      ],
+      "translation_vi": "Thứ Hai tuần trước khách gọi tới với vẻ bực mình, vì đến lúc đó chúng tôi vẫn chưa trả lời email nào trong ba email của cô ấy.",
+      "explain_vi": "*By then* = tính đến **lúc cô ấy gọi**, một mốc quá khứ → **had not replied**. *Have not replied* là tính tới bây giờ."
+    },
+    {
+      "id": "gr-perfect-by-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "By next March, Ms. Kimani ___ (be) with our company for fifteen years, so we are planning a party.",
+      "accept": [
+        "will have been"
+      ],
+      "translation_vi": "Đến tháng Ba tới là cô Kimani gắn bó với công ty tròn mười lăm năm, nên chúng tôi đang chuẩn bị một buổi tiệc.",
+      "explain_vi": "*By next March* + *for fifteen years* → tính tròn **tới một mốc tương lai** → **will have been**. *Has been* chỉ tính tới hôm nay."
+    },
+    {
+      "id": "gr-perfect-by-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "By the time we [got] to the airport last night, our flight [has] already [left].",
+      "wrong": 1,
+      "accept": [
+        "had"
+      ],
+      "translation_vi": "Tối qua, lúc chúng tôi tới sân bay thì chuyến bay đã cất cánh mất rồi.",
+      "explain_vi": "*Got* và *last night* đặt mốc ở **quá khứ**, máy bay đi trước mốc đó → **had** already left."
+    },
+    {
+      "id": "gr-perfect-by-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "By the time the director [will arrive] tomorrow, we [will have] [prepared] the room.",
+      "wrong": 0,
+      "accept": [
+        "arrives",
+        "has arrived"
+      ],
+      "translation_vi": "Ngày mai, lúc giám đốc tới thì chúng tôi đã chuẩn bị xong phòng.",
+      "explain_vi": "Ngay sau *by the time* không dùng *will*, thường dùng hiện tại đơn → **arrives**. *Has arrived* cũng đúng ngữ pháp. *Will have prepared* ở vế chính là đúng."
+    },
+    {
+      "id": "gr-perfect-by-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "Ms. Varga [joined] the company [in] 2018, and by that time it [has opened] six branches.",
+      "wrong": 2,
+      "accept": [
+        "had opened",
+        "had already opened"
+      ],
+      "translation_vi": "Cô Varga vào công ty năm 2018, và tính đến lúc đó công ty đã mở sáu chi nhánh.",
+      "explain_vi": "*By that time* = tính đến **năm 2018**, một mốc quá khứ → **had opened**. Đừng nhầm với *since that time* (từ đó tới nay), lúc đó mới dùng *has opened*."
+    },
+    {
+      "id": "gr-perfect-by-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "If they [are] still here next Friday, the painters [have worked] in our lobby [for] a full month.",
+      "wrong": 1,
+      "accept": [
+        "will have worked",
+        "will have been working"
+      ],
+      "translation_vi": "Nếu thứ Sáu tới vẫn còn ở đây thì nhóm thợ sơn đã làm trong sảnh của chúng ta tròn một tháng.",
+      "explain_vi": "Một tháng được tính tròn tới **thứ Sáu tới**, chưa phải bây giờ → **will have worked**. *Will have been working* cũng đúng vì nhấn việc kéo dài."
+    }
+  ]
+}

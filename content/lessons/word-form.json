@@ -1,0 +1,263 @@
+{
+  "id": "word-form",
+  "idea_vi": "Cùng một gốc từ, **vị trí trong câu** quyết định bạn cần danh, động, tính hay trạng từ. Vì vậy đừng dịch nghĩa vội, hãy nhìn chữ đứng ngay trước và ngay sau rồi tự hỏi: chỗ này đang **gọi tên** một thứ, **tả** một danh từ, hay nói **làm như thế nào**? Gọi tên thì cần danh từ, tả danh từ thì cần tính từ, nói làm như thế nào thì cần trạng từ, thường có đuôi *-ly*.",
+  "contrast": [
+    {
+      "en": "Mr. Baptiste is **interesting**.",
+      "vi": "Ông Baptiste là người thú vị.",
+      "note_vi": "*-ing*: người khác thấy ông ấy thú vị"
+    },
+    {
+      "en": "Mr. Baptiste is **interested**.",
+      "vi": "Ông Baptiste đang thấy hứng thú.",
+      "note_vi": "*-ed*: chính ông ấy có cảm giác đó"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Danh từ",
+      "formula": "the / a / our + danh từ",
+      "example": "Your decision is final."
+    },
+    {
+      "label_vi": "Tính từ trước danh từ",
+      "formula": "tính từ + danh từ",
+      "example": "We need a practical solution."
+    },
+    {
+      "label_vi": "Tính từ sau be",
+      "formula": "be / seem / become + tính từ",
+      "example": "The new app is useful."
+    },
+    {
+      "label_vi": "Trạng từ tả động từ",
+      "formula": "động từ + (tân ngữ) + trạng từ",
+      "example": "She explained the rules clearly."
+    },
+    {
+      "label_vi": "Trạng từ tả tính từ",
+      "formula": "trạng từ + tính từ",
+      "example": "The test was extremely difficult."
+    },
+    {
+      "label_vi": "Động từ",
+      "formula": "to / will / can + động từ",
+      "example": "We will expand next year."
+    }
+  ],
+  "signals": [
+    "Cả bốn đáp án cùng một gốc từ: đây là câu hỏi từ loại, xem vị trí trước, xem nghĩa sau.",
+    "Chỗ trống nằm giữa *the* và *of*: danh từ (*the opening of the store*).",
+    "Chỗ trống nằm giữa *be* hoặc *have* và *V3*: trạng từ (*was recently repaired*).",
+    "Đuôi hay gặp: danh từ *-tion, -ment, -ness*; tính từ *-ive, -able, -ful*; trạng từ *-ly*.",
+    "Ngoại lệ: *friendly*, *costly* có đuôi *-ly* nhưng là tính từ."
+  ],
+  "examples": [
+    {
+      "en": "We are still waiting for the manager's **decision**.",
+      "vi": "Chúng tôi vẫn đang chờ quyết định của quản lý."
+    },
+    {
+      "en": "Ms. Osei gave us a very **helpful** answer.",
+      "vi": "Bà Osei đã cho chúng tôi một câu trả lời rất hữu ích."
+    },
+    {
+      "en": "Please read the contract **slowly** before you sign it.",
+      "vi": "Vui lòng đọc hợp đồng thật chậm trước khi ký."
+    },
+    {
+      "en": "Our prices are quite **competitive** this year.",
+      "vi": "Năm nay giá của chúng tôi khá cạnh tranh."
+    },
+    {
+      "en": "The company plans to **expand** its delivery service.",
+      "vi": "Công ty dự định mở rộng dịch vụ giao hàng."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "We are interesting in your new product.",
+      "right": "We are interested in your new product.",
+      "why_vi": "**Người có cảm giác** thì dùng *-ed*, **thứ gây ra cảm giác** thì dùng *-ing*. *Be interested in* = quan tâm tới."
+    },
+    {
+      "wrong": "Mr. Reyes stayed lately to finish the report.",
+      "right": "Mr. Reyes stayed late to finish the report.",
+      "why_vi": "*Late* vừa là tính từ vừa là trạng từ, nghĩa là **muộn**. *Lately* nghĩa khác hẳn: **dạo gần đây**."
+    },
+    {
+      "wrong": "The competitive between the two shops is strong.",
+      "right": "The competition between the two shops is strong.",
+      "why_vi": "Sau *the* và trước *between* cần một **danh từ** làm chủ ngữ: *competition* = sự cạnh tranh. *Competitive* là tính từ, phải có danh từ theo sau hoặc đứng sau *be*."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-word-form-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "We are waiting for the ___ of the new price list.",
+      "choices": [
+        "approve",
+        "approval",
+        "approved",
+        "approves"
+      ],
+      "answer": 1,
+      "translation_vi": "Chúng tôi đang chờ bảng giá mới được phê duyệt.",
+      "explain_vi": "Chỗ trống nằm giữa *the* và *of* → cần **danh từ**: **approval** = sự phê duyệt. *Approve* và *approves* là động từ, *approved* là động từ hoặc tính từ."
+    },
+    {
+      "id": "gr-word-form-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Please check the address ___ before you send the package.",
+      "choices": [
+        "careful",
+        "care",
+        "caring",
+        "carefully"
+      ],
+      "answer": 3,
+      "translation_vi": "Vui lòng kiểm tra kỹ địa chỉ trước khi gửi kiện hàng.",
+      "explain_vi": "*Check the address* đã đủ ý, chỗ trống nói **kiểm tra như thế nào** → trạng từ: **carefully**. *Careful* chỉ dùng để tả danh từ, như *a careful worker*."
+    },
+    {
+      "id": "gr-word-form-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "Many of our employees are ___ in learning a second language.",
+      "choices": [
+        "interested",
+        "interesting",
+        "interest",
+        "interests"
+      ],
+      "answer": 0,
+      "translation_vi": "Nhiều nhân viên của chúng tôi muốn học thêm một ngoại ngữ.",
+      "explain_vi": "Nhân viên là **người có cảm giác** và phía sau có *in* → **be interested in**. *Interesting* dùng cho thứ gây hứng thú, như *an interesting course*."
+    },
+    {
+      "id": "gr-word-form-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The hotel's weekly rates are highly ___, so many business travelers choose it.",
+      "choices": [
+        "competition",
+        "compete",
+        "competitive",
+        "competitively"
+      ],
+      "answer": 2,
+      "translation_vi": "Giá thuê theo tuần của khách sạn rất cạnh tranh nên nhiều khách công tác chọn nơi này.",
+      "explain_vi": "Sau *are* và trạng từ *highly* cần **tính từ** tả *rates* → **competitive**. *Competitively* cũng là trạng từ nên không tả được danh từ."
+    },
+    {
+      "id": "gr-word-form-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The board will announce its ___ (decide) on Friday morning.",
+      "accept": [
+        "decision",
+        "decisions"
+      ],
+      "translation_vi": "Hội đồng quản trị sẽ công bố quyết định vào sáng thứ Sáu.",
+      "explain_vi": "Sau *its* cần **danh từ** → **decision**. Chú ý chính tả: *decide* bỏ *e*, đổi *d* thành *s* rồi thêm *-ion*."
+    },
+    {
+      "id": "gr-word-form-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The new assistant answered all of my questions ___ (polite).",
+      "accept": [
+        "politely"
+      ],
+      "translation_vi": "Trợ lý mới trả lời mọi câu hỏi của tôi một cách lịch sự.",
+      "explain_vi": "Chỗ trống nói **trả lời như thế nào** → trạng từ, thêm *-ly*: **politely**."
+    },
+    {
+      "id": "gr-word-form-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Ms. Lindqvist never misses a deadline, so she is the most ___ (rely) person on our team.",
+      "accept": [
+        "reliable"
+      ],
+      "translation_vi": "Bà Lindqvist chưa bao giờ trễ hạn nên là người đáng tin cậy nhất nhóm.",
+      "explain_vi": "Giữa *the most* và danh từ *person* cần **tính từ** → **reliable** = đáng tin cậy. Đuôi *-able*, và *y* đổi thành *i*."
+    },
+    {
+      "id": "gr-word-form-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "The ___ (complete) of the new warehouse is expected in March.",
+      "accept": [
+        "completion"
+      ],
+      "translation_vi": "Nhà kho mới dự kiến hoàn thành vào tháng Ba.",
+      "explain_vi": "Giữa *the* và *of* cần **danh từ** làm chủ ngữ của *is expected* → **completion** = sự hoàn thành."
+    },
+    {
+      "id": "gr-word-form-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The [instructions] for this [new] machine are very [clearly].",
+      "wrong": 2,
+      "accept": [
+        "clear",
+        "clearly written"
+      ],
+      "translation_vi": "Hướng dẫn cho chiếc máy mới này rất rõ ràng.",
+      "explain_vi": "Sau *are* cần **tính từ** tả *instructions* → **clear**. *Clearly* dùng khi tả động từ, như *explain clearly*."
+    },
+    {
+      "id": "gr-word-form-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The [manage] of this store [is] always [friendly].",
+      "wrong": 0,
+      "accept": [
+        "manager",
+        "management"
+      ],
+      "translation_vi": "Quản lý của cửa hàng này lúc nào cũng thân thiện.",
+      "explain_vi": "Sau *the* và trước *of* cần **danh từ** → **manager**. *Friendly* đúng, vì nó là tính từ dù có đuôi *-ly*."
+    },
+    {
+      "id": "gr-word-form-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The [train] arrived [lately], so Ms. Kaya missed the [beginning] of the meeting.",
+      "wrong": 1,
+      "accept": [
+        "late"
+      ],
+      "translation_vi": "Tàu đến muộn nên bà Kaya lỡ mất phần đầu cuộc họp.",
+      "explain_vi": "Tàu đến **muộn** → **late**, chữ này tự nó đã là trạng từ. *Lately* nghĩa là dạo gần đây, không hợp với một lần tàu tới."
+    },
+    {
+      "id": "gr-word-form-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "All of the [glasses] were [careful] [packed] before they left the warehouse.",
+      "wrong": 1,
+      "accept": [
+        "carefully"
+      ],
+      "translation_vi": "Tất cả ly đều được đóng gói cẩn thận trước khi rời kho.",
+      "explain_vi": "Giữa *were* và V3 *packed* cần **trạng từ** nói đóng gói như thế nào → **carefully**. Thấy *were* rồi chọn ngay tính từ là bẫy: hãy nhìn cả chữ phía sau."
+    }
+  ]
+}

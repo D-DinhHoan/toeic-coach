@@ -2,6 +2,7 @@ import { weightForBox, progressForBox, widthForWord } from "../mastery.js";
 import { buildSession } from "../srs.js";
 import { translateStats } from "../practice.js";
 import { pickNext, LESSONS } from "../quick.js";
+import { suggestTopic } from "../grammar.js";
 import { currentScores } from "../report.js";
 import { TAG_VI } from "./reading.js";
 import { buildLog } from "../daylog.js";
@@ -72,7 +73,7 @@ function hookHtml(hook) {
   return `<a class="hook" href="${hook.href}">${escapeHtml(hook.text)}${arrowIcon}</a>`;
 }
 
-function nextBlock(next) {
+function nextBlock(next, attempts) {
   if (next.kind === "due" || next.kind === "new") {
     const why = next.kind === "due" ? `${next.due} thẻ đến hạn ôn${next.cards > next.due ? `, kèm ${next.cards - next.due} từ mới` : ""}.` : `${next.cards} từ mới hôm nay.`;
     return `<p class="next-why">${why}</p>
@@ -80,6 +81,9 @@ function nextBlock(next) {
   }
   const lesson = LESSONS[next.part];
   if (next.kind === "weak") {
+    const lesson = suggestTopic(attempts, next);
+    if (lesson?.weak) return `<p class="next-why">Ôn thẻ xong rồi. Bạn đang sai <b>${next.wrong}/${next.total}</b> câu dạng ${TAG_VI[next.tag]}, học lại từ gốc trước nha.</p>
+      <a class="primary" href="#/grammar/${lesson.topic.id}">Học lại ${lesson.topic.title} · 5 phút <span class="mono">Ngữ pháp</span>${arrowIcon}</a>`;
     return `<p class="next-why">Ôn thẻ xong rồi. Bạn đang sai <b>${next.wrong}/${next.total}</b> câu dạng ${TAG_VI[next.tag] || next.tag}, làm một bài chỉ dạng này nha.</p>
       <a class="primary" href="${next.href}">Luyện ${TAG_VI[next.tag] || next.tag} · ${next.minutes} phút <span class="mono">${lesson.title}</span>${arrowIcon}</a>`;
   }
@@ -131,7 +135,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
         </div>
         <p class="readout mono">${escapeHtml(hero.id)} · ${boxText} · wght ${weightForBox(heroBox)} · <b>${dueCount} đến hạn, ${newCount} mới</b></p>
         <p class="meaning">${heroLine(hero)}</p>
-        ${nextBlock(pickNext({ deck, cards: state.cards, attempts: state.attempts, content, today, newPerDay: config.NEW_PER_DAY }))}
+        ${nextBlock(pickNext({ deck, cards: state.cards, attempts: state.attempts, content, today, newPerDay: config.NEW_PER_DAY }), state.attempts)}
         <a class="mono link exam-entry" href="#/exam">Thi thử có tính giờ</a>
       </section>
       <section class="cal" aria-labelledby="cal-title">${calendarHtml(log, today, today.slice(0, 7), today)}</section>

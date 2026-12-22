@@ -15,6 +15,7 @@ import { translateStats, GRADED_PARTS } from "./practice.js";
 import { mountProgress } from "./views/progress.js";
 import { wireCalendar } from "./views/calendar.js";
 import { mountExam } from "./views/exam.js";
+import { mountGrammar } from "./views/grammar.js";
 
 const config = self.APP_CONFIG;
 const view = document.getElementById("view");
@@ -28,7 +29,7 @@ let unmount = null;
 
 function parseRoute() {
   const [route, param, focus] = location.hash.replace(/^#\/?/, "").split("/");
-  return { route: ["quick", "review", "reading", "listening", "progress", "exam"].includes(route) ? route : "quick", param, focus };
+  return { route: ["quick", "review", "reading", "listening", "progress", "exam", "grammar"].includes(route) ? route : "quick", param, focus };
 }
 
 function persist(kind, id, data) {
@@ -52,9 +53,9 @@ function checkCleared() {
 function waitingView(route, param) {
   if (route === "exam" && param === "run") return "";
   if (account.status === "loading" && ["review", "exam"].includes(route)) return `<section class="soon"><p role="status">Đang tải tiến độ của bạn…</p></section>`;
-  if (account.status === "failed" && !["reading", "listening"].includes(route)) {
+  if (account.status === "failed" && !["reading", "listening", "grammar"].includes(route)) {
     return `<section class="soon"><h1>Chưa tải được tiến độ</h1>
-      <p>Tiến độ của bạn vẫn an toàn trên tài khoản. App tạm khóa Ôn thẻ để không ghi đè lên nó. Kiểm tra mạng rồi tải lại nha. Trong lúc chờ, bạn vẫn làm được Reading và Listening.</p>
+      <p>Tiến độ của bạn vẫn an toàn trên tài khoản. App tạm khóa Ôn thẻ để không ghi đè lên nó. Kiểm tra mạng rồi tải lại nha. Trong lúc chờ, bạn vẫn làm được Ngữ pháp, Reading và Listening.</p>
       <button type="button" class="secondary" data-action="reload">Tải lại</button></section>`;
   }
   return "";
@@ -95,6 +96,8 @@ function render() {
     unmount = mountReading(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "listening") {
     unmount = mountListening(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
+  } else if (route === "grammar") {
+    unmount = mountGrammar(view, { id: param, run: focus === "run", content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "exam") {
     unmount = mountExam(view, { id: param, exams: state.exams, content, device, demo: state.demo, onSave: (id, exam) => persist("exams", id, exam) });
   } else if (route === "progress") {
@@ -156,7 +159,7 @@ async function connectStore() {
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, Object.keys(progress.days).length), online: navigator.onLine };
     checkCleared();
     const { route, param } = parseRoute();
-    if (!["reading", "listening"].includes(route) && !(route === "exam" && param === "run") || !param) render();
+    if (!["reading", "listening", "grammar"].includes(route) && !(route === "exam" && param === "run") || !param) render();
   });
 }
 

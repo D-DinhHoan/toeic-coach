@@ -306,3 +306,21 @@ Spec: `spec/SPEC-drill.md`.
 ### T26: Đủ đề 200 câu
 - **Mô tả:** ghép hai nửa đề theo từng Part, Reading 75 phút.
 - **Phụ thuộc:** T25, góp ý độ khó. **Cỡ:** M
+
+## Phase 7: Ngữ pháp (spec/SPEC-grammar.md)
+
+### T27: Khung dữ liệu, giao diện và chỗ nối ✅
+- **Tiêu chí đạt:**
+  - [x] `#/grammar`: chủ điểm gợi ý kèm lý do, 16 chủ điểm theo 4 nhóm, mục thứ 6 trên thanh điều hướng.
+  - [x] Trang bài học đủ 6 phần, có trục thời gian hoặc cặp câu đối chiếu, nút nghe.
+  - [x] Lượt 6 câu (chọn, gõ, sửa), chấm đúng theo spec, lưu từng câu.
+  - [x] Link "Học lại" ở Part 5, 6; gợi ý ở Học nhanh; số liệu ở Tiến độ, lịch, báo cáo.
+- **Kiểm tra:** `node --test`, Chrome 390px và 1440px, thử mất mạng.
+- **File:** `js/grammar.js`, `js/views/grammar.js`, `js/content.js`, `js/report.js`, `css/style.css`, `tests/grammar.test.js`
+- **Cỡ:** L
+
+### T28: 16 bài học, 192 câu (4 agent soạn, 2 agent soát) ✅
+- **Tiêu chí đạt:**
+  - [x] 16 file trong `content/lessons/` qua hàm `checkLesson`, không trùng Part 5 và đề thi.
+  - [x] Hai agent làm thử toàn bộ khi chưa thấy đáp án, câu bị báo lỗi đã được sửa hoặc thay.
+- **Phụ thuộc:** khung dữ liệu của T27. **Cỡ:** L

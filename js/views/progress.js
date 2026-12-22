@@ -1,7 +1,8 @@
 import { weightForBox, weightForRate } from "../mastery.js";
-import { SCORES, weeklyScores, currentScores, partRates, topTags, boxCounts, studyDays, buildReport } from "../report.js";
+import { SCORES, weeklyScores, currentScores, partRates, topTags, boxCounts, studyDays, grammarRates, buildReport } from "../report.js";
 import { TAG_VI, saveFile } from "./reading.js";
 import { examList } from "./exam.js";
+import { TOPICS } from "../grammar.js";
 import { addDays } from "../srs.js";
 import { buildLog, dayStatus, monthSummary, lastMissRun, pace } from "../daylog.js";
 
@@ -102,6 +103,7 @@ export function mountProgress(root, { content, state, today, config, account, pu
   const now = currentScores(state.attempts);
   const tags = topTags(state.attempts, content);
   const parts = partRates(state.attempts);
+  const lessons = grammarRates(state.attempts);
   const masteredWeight = weightForRate(boxes.mastered, config.VOCAB_GOAL);
   const count = String(boxes.mastered);
 
@@ -136,6 +138,11 @@ export function mountProgress(root, { content, state, today, config, account, pu
               <span class="mono rate-note">${p.answered ? `${p.correct}/${p.answered} câu đúng` : "Chưa làm"}</span>
             </li>`).join("")}
         </ul>
+      </section>
+      <section class="progress-grammar" aria-labelledby="grammar-title">
+        <div class="section-head"><h2 id="grammar-title">Ngữ pháp</h2><span class="mono">Nắm ${lessons.filter((t) => t.mastered).length}/${TOPICS.length}</span></div>
+        ${lessons.length ? `<ul class="tag-list">${lessons.map((t) => `<li><a href="#/grammar/${t.id}">${t.title}</a><span class="mono">${t.correct}/${t.done} đúng${t.mastered ? " · nắm" : ""}</span></li>`).join("")}</ul>`
+          : `<p class="answer-hint">Chưa làm câu nào. Bắt đầu ở <a href="#/grammar">Ngữ pháp</a>.</p>`}
       </section>
       <section class="progress-exams" aria-labelledby="exams-title">
         <div class="section-head"><h2 id="exams-title">Thi thử</h2></div>

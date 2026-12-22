@@ -1,0 +1,261 @@
+{
+  "id": "agreement",
+  "idea_vi": "Động từ phải khớp với **chủ ngữ thật**, không khớp với danh từ đứng gần nó nhất, vì người đọc cần biết ai hay cái gì đang được nói tới. Hãy **gạch cụm chen giữa** như *of the boxes* rồi tự hỏi: còn lại là một hay nhiều? *Each* và *every* nhìn **từng người, từng vật một** nên luôn đi với số ít. Với từ chỉ lượng, hỏi thêm danh từ có **đếm được không**: đếm được thì *many, few*, không đếm được thì *much, little*.",
+  "contrast": [
+    {
+      "en": "**A number of** seats **are** still free.",
+      "vi": "Vẫn còn một số ghế trống.",
+      "note_vi": "*a number of* = nhiều cái → động từ số nhiều"
+    },
+    {
+      "en": "**The number of** free seats **is** small.",
+      "vi": "Số ghế còn trống khá ít.",
+      "note_vi": "*the number of* = một con số → động từ số ít"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Có cụm chen giữa",
+      "formula": "danh từ chính + cụm chen + động từ",
+      "example": "The list of guests is ready."
+    },
+    {
+      "label_vi": "Each, every",
+      "formula": "each / every + số ít + động từ số ít",
+      "example": "Every room has a printer."
+    },
+    {
+      "label_vi": "Một trong số",
+      "formula": "one of the + số nhiều + động từ số ít",
+      "example": "One of the printers is broken."
+    },
+    {
+      "label_vi": "Đếm được",
+      "formula": "many / few + danh từ số nhiều",
+      "example": "Few customers complain."
+    },
+    {
+      "label_vi": "Không đếm được",
+      "formula": "much / little + danh từ không có -s",
+      "example": "We have little time."
+    }
+  ],
+  "signals": [
+    "Sau danh từ đầu câu có *of, in, on, with, from*: thường là cụm chen giữa, gạch đi rồi mới chia động từ. Ngoại lệ: *a number of, a lot of, most of, some of, all of* thì nhìn danh từ sau *of*.",
+    "*The number of*: động từ số ít. *A number of*: động từ số nhiều.",
+    "Không đếm được nên không thêm *-s*: *equipment, furniture, information, luggage, advice*.",
+    "*Few, little* = gần như không có. *A few, a little* = có một ít.",
+    "*Everyone, someone, nobody* cũng đi với động từ số ít."
+  ],
+  "examples": [
+    {
+      "en": "The **prices** on this menu **include** tax.",
+      "vi": "Giá trên thực đơn này đã gồm thuế."
+    },
+    {
+      "en": "**Each employee has** a personal locker.",
+      "vi": "Mỗi nhân viên có một tủ đồ riêng."
+    },
+    {
+      "en": "**One of the elevators is** out of order.",
+      "vi": "Một trong các thang máy đang bị hỏng."
+    },
+    {
+      "en": "Your **luggage is** already in the car.",
+      "vi": "Hành lý của bạn đã ở trên xe rồi."
+    },
+    {
+      "en": "**The number of** visitors **is** growing every year.",
+      "vi": "Số lượng khách tham quan tăng lên mỗi năm."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "The boxes in the storage room is empty.",
+      "right": "The boxes in the storage room are empty.",
+      "why_vi": "Thứ bị trống là *the boxes*, không phải *room*. *In the storage room* chỉ là **cụm chen giữa**, gạch đi sẽ thấy ngay *the boxes are*."
+    },
+    {
+      "wrong": "We bought new equipments for the kitchen.",
+      "right": "We bought new equipment for the kitchen.",
+      "why_vi": "Tiếng Việt đếm được \"hai thiết bị\", nhưng *equipment* **không đếm được** nên không có *-s*. Muốn đếm thì nói *two pieces of equipment*."
+    },
+    {
+      "wrong": "Every visitors need a badge.",
+      "right": "Every visitor needs a badge.",
+      "why_vi": "*Every* nghĩa là mọi người, nhưng tiếng Anh nhìn **từng người một**, nên cả danh từ lẫn động từ đều là số ít."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-agreement-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "The keys to the supply room ___ in the top drawer.",
+      "choices": [
+        "is",
+        "are",
+        "was",
+        "has been"
+      ],
+      "answer": 1,
+      "translation_vi": "Chìa khóa phòng vật tư ở trong ngăn kéo trên cùng.",
+      "explain_vi": "Chủ ngữ thật là *the keys*, số nhiều → **are**. *Room* đứng sát chỗ trống nên dễ kéo bạn chọn *is*, nhưng nó chỉ nằm trong cụm chen giữa."
+    },
+    {
+      "id": "gr-agreement-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Every ___ has to show an ID card at the main gate.",
+      "choices": [
+        "visitors",
+        "visiting",
+        "visits",
+        "visitor"
+      ],
+      "answer": 3,
+      "translation_vi": "Mọi khách đến đều phải xuất trình thẻ căn cước ở cổng chính.",
+      "explain_vi": "Sau *every* là danh từ **số ít**, và *has* cũng là số ít → **visitor**. Đừng để nghĩa \"mọi\" kéo bạn sang số nhiều."
+    },
+    {
+      "id": "gr-agreement-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "There is very ___ information about the product on the website.",
+      "choices": [
+        "few",
+        "many",
+        "little",
+        "fewer"
+      ],
+      "answer": 2,
+      "translation_vi": "Trên trang web có rất ít thông tin về sản phẩm.",
+      "explain_vi": "*Information* **không đếm được** → **little**. *Few* cũng nghĩa là ít, nhưng chỉ đi với danh từ đếm được số nhiều."
+    },
+    {
+      "id": "gr-agreement-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The number of online orders ___ sharply since we changed our website.",
+      "choices": [
+        "has risen",
+        "have risen",
+        "are rising",
+        "rise"
+      ],
+      "answer": 0,
+      "translation_vi": "Số đơn hàng trực tuyến đã tăng mạnh từ khi chúng tôi đổi trang web.",
+      "explain_vi": "Thứ tăng lên là **con số**: *the number of* đi với động từ số ít → **has risen**. *Orders* số nhiều đứng gần chỉ là bẫy."
+    },
+    {
+      "id": "gr-agreement-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The list of new customers ___ (be) on your desk now.",
+      "accept": [
+        "is"
+      ],
+      "translation_vi": "Danh sách khách hàng mới đang ở trên bàn bạn.",
+      "explain_vi": "Gạch *of new customers* đi, còn lại *the list*, số ít → **is**."
+    },
+    {
+      "id": "gr-agreement-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "Each room at our hotel now ___ (have) a desk, so guests can work there.",
+      "accept": [
+        "has"
+      ],
+      "translation_vi": "Giờ đây mỗi phòng ở khách sạn chúng tôi đều có bàn, nên khách có thể làm việc tại đó.",
+      "explain_vi": "*Each* + danh từ số ít → động từ số ít: **has**. Nghĩa là nhiều phòng, nhưng câu đang nhìn từng phòng một."
+    },
+    {
+      "id": "gr-agreement-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "One of our ___ (client) is visiting the office today.",
+      "accept": [
+        "clients"
+      ],
+      "translation_vi": "Hôm nay một trong các khách hàng của chúng tôi tới thăm văn phòng.",
+      "explain_vi": "*One of* = một **trong số nhiều** → danh từ phải số nhiều: **clients**. Động từ *is* vẫn số ít vì chỉ một người tới."
+    },
+    {
+      "id": "gr-agreement-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Right now, the equipment in both laboratories ___ (need) to be repaired.",
+      "accept": [
+        "needs"
+      ],
+      "translation_vi": "Hiện giờ, thiết bị ở cả hai phòng thí nghiệm đều cần được sửa.",
+      "explain_vi": "Chủ ngữ thật là *equipment*, **không đếm được** → động từ số ít: **needs**. *Both laboratories* chỉ là cụm chen giữa."
+    },
+    {
+      "id": "gr-agreement-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Every [employees] on the night shift [receives] a free [meal].",
+      "wrong": 0,
+      "accept": [
+        "employee"
+      ],
+      "translation_vi": "Mọi nhân viên ca đêm đều được một bữa ăn miễn phí.",
+      "explain_vi": "Sau *every* là danh từ **số ít** → **employee**. *Receives* có *-s* cũng báo rằng chủ ngữ là số ít."
+    },
+    {
+      "id": "gr-agreement-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The company [bought] some new [furnitures] for the [lobby].",
+      "wrong": 1,
+      "accept": [
+        "furniture",
+        "pieces of furniture",
+        "items of furniture",
+        "furniture items",
+        "furnishings"
+      ],
+      "translation_vi": "Công ty đã mua một ít nội thất mới cho sảnh.",
+      "explain_vi": "*Furniture* **không đếm được** nên không bao giờ thêm *-s*. *Some* đi được với cả danh từ không đếm được."
+    },
+    {
+      "id": "gr-agreement-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "All the prices on the [new] menu at the [café] [is] higher than before.",
+      "wrong": 2,
+      "accept": [
+        "are",
+        "were"
+      ],
+      "translation_vi": "Mọi mức giá trên thực đơn mới của quán đều cao hơn trước.",
+      "explain_vi": "Chủ ngữ thật là *all the prices*, số nhiều → **are**. *Menu* và *café* đều nằm trong cụm chen giữa."
+    },
+    {
+      "id": "gr-agreement-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "A number of [guests] [has] complained about the [noise].",
+      "wrong": 1,
+      "accept": [
+        "have",
+        "had"
+      ],
+      "translation_vi": "Một số khách đã phàn nàn về tiếng ồn.",
+      "explain_vi": "*A number of guests* = nhiều vị khách → động từ số nhiều: **have**. Chỉ *the number of* mới đi với động từ số ít."
+    }
+  ]
+}

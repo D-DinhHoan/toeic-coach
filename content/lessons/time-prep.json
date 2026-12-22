@@ -1,0 +1,268 @@
+{
+  "id": "time-prep",
+  "idea_vi": "Mỗi giới từ thời gian trả lời một câu hỏi riêng, nên hãy tự hỏi trước khi chọn. Việc phải **xong muộn nhất lúc nào** thì dùng *by*, còn việc **kéo dài liên tục tới lúc nào** thì dùng *until*. Phía sau là **khoảng dài** (*two weeks*) thì nghĩ tới *for* hoặc *within*, là **mốc bắt đầu** của việc còn tới giờ thì nghĩ tới *since*. Tiếng Việt hay gộp hết thành \"vào\" hoặc \"trong\", nên đừng chọn chỉ theo bản dịch.",
+  "contrast": [
+    {
+      "en": "I will finish the report **by** Thursday.",
+      "vi": "Tôi sẽ viết xong báo cáo muộn nhất là thứ Năm.",
+      "note_vi": "*by*: xong vào thứ Năm hoặc sớm hơn"
+    },
+    {
+      "en": "I will work on the report **until** Thursday.",
+      "vi": "Tôi sẽ làm báo cáo cho tới thứ Năm.",
+      "note_vi": "*until*: làm liên tục, tới thứ Năm mới dừng"
+    }
+  ],
+  "forms": [
+    {
+      "label_vi": "Hạn chót",
+      "formula": "by + mốc thời gian",
+      "example": "Please reply by Monday."
+    },
+    {
+      "label_vi": "Kéo dài tới",
+      "formula": "until + mốc thời gian",
+      "example": "The shop is open until nine."
+    },
+    {
+      "label_vi": "Trong vòng",
+      "formula": "within + khoảng thời gian",
+      "example": "We answer within two days."
+    },
+    {
+      "label_vi": "Từ khi nào, bao lâu",
+      "formula": "since + mốc / for + khoảng",
+      "example": "He has been away since Monday."
+    },
+    {
+      "label_vi": "Trong lúc",
+      "formula": "during + sự kiện",
+      "example": "Please do not eat during the class."
+    },
+    {
+      "label_vi": "Giờ, ngày, tháng",
+      "formula": "at + giờ / on + ngày / in + tháng, năm",
+      "example": "We meet at 8 a.m. on May 2."
+    }
+  ],
+  "signals": [
+    "Việc làm một lần là xong (*submit, finish, return, pay*) cộng hạn chót: *by*.",
+    "Việc kéo dài (*stay, wait, be open, continue*) cộng mốc kết thúc: *until*.",
+    "Có *has / have + V3*: mốc bắt đầu đi với *since*, khoảng dài đi với *for*.",
+    "Sau chỗ trống là sự kiện (*the meeting, the trip*): *during*. Sau chỗ trống là con số cộng *days, weeks*: không dùng *during*.",
+    "Nói việc xảy ra **đúng vào** thứ hoặc ngày nào thì dùng *on*, kể cả khi kèm buổi: *on Friday afternoon*. Hạn chót vẫn là *by Friday*, mốc bắt đầu vẫn là *since Friday*."
+  ],
+  "examples": [
+    {
+      "en": "Please send me your travel receipts **by** Friday.",
+      "vi": "Vui lòng gửi tôi biên lai đi lại, muộn nhất là thứ Sáu."
+    },
+    {
+      "en": "The help desk is open **until** 10 p.m.",
+      "vi": "Quầy hỗ trợ mở cửa tới 10 giờ tối."
+    },
+    {
+      "en": "You can return any item **within** thirty days.",
+      "vi": "Bạn có thể trả lại bất kỳ món hàng nào trong vòng ba mươi ngày."
+    },
+    {
+      "en": "Mr. Sato has worked here **since** 2019.",
+      "vi": "Ông Sato làm việc ở đây từ năm 2019."
+    },
+    {
+      "en": "Several people asked questions **during** the presentation.",
+      "vi": "Vài người đã đặt câu hỏi trong lúc thuyết trình."
+    }
+  ],
+  "traps": [
+    {
+      "wrong": "Please return the form until Thursday.",
+      "right": "Please return the form by Thursday.",
+      "why_vi": "Nộp lại là việc **làm một lần**, thứ Năm là hạn chót → *by*. *By Thursday* = **muộn nhất thứ Năm**. Trong bài test đầu vào, bạn đã dịch cụm này thành \"vào thứ 5\", nhưng nghĩa đó là *on Thursday*."
+    },
+    {
+      "wrong": "The manager was away during two weeks.",
+      "right": "The manager was away for two weeks.",
+      "why_vi": "*Two weeks* trả lời câu hỏi **bao lâu** → *for*. *During* đi với tên sự kiện hoặc thời kỳ, như *during the holiday*."
+    },
+    {
+      "wrong": "Ms. Rahman has worked here since five years.",
+      "right": "Ms. Rahman has worked here for five years.",
+      "why_vi": "*Since* cần một **mốc bắt đầu** như *2020* hay *last May*. *Five years* là một **khoảng dài** nên dùng *for*."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gr-time-prep-01",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "Ms. Petrova has managed this branch ___ ten years.",
+      "choices": [
+        "since",
+        "during",
+        "by",
+        "for"
+      ],
+      "answer": 3,
+      "translation_vi": "Bà Petrova đã quản lý chi nhánh này được mười năm.",
+      "explain_vi": "*Ten years* là **khoảng dài**, trả lời câu hỏi bao lâu → **for**. *Since* cũng hay đi với *has + V3* nhưng cần mốc bắt đầu, như *since 2016*."
+    },
+    {
+      "id": "gr-time-prep-02",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B1",
+      "prompt": "The new cafeteria will open ___ Monday morning.",
+      "choices": [
+        "on",
+        "in",
+        "at",
+        "within"
+      ],
+      "answer": 0,
+      "translation_vi": "Căng tin mới sẽ mở cửa vào sáng thứ Hai.",
+      "explain_vi": "Có **thứ cụ thể** là *Monday* → **on**. *In the morning* đúng khi đứng một mình, nhưng thêm tên thứ thì phải đổi sang *on*."
+    },
+    {
+      "id": "gr-time-prep-03",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "All travel expenses must be submitted ___ the end of the month.",
+      "choices": [
+        "until",
+        "by",
+        "within",
+        "since"
+      ],
+      "answer": 1,
+      "translation_vi": "Mọi chi phí đi lại phải được nộp muộn nhất vào cuối tháng.",
+      "explain_vi": "Nộp là việc **làm một lần**, cuối tháng là **hạn chót** → **by**. *Until* dùng cho việc kéo dài, *within* cần một khoảng như *within ten days*."
+    },
+    {
+      "id": "gr-time-prep-04",
+      "part": "grammar",
+      "kind": "choose",
+      "level": "B2",
+      "prompt": "The library will remain closed ___ next Wednesday, when the new carpets will be ready.",
+      "choices": [
+        "by",
+        "since",
+        "until",
+        "within"
+      ],
+      "answer": 2,
+      "translation_vi": "Thư viện sẽ tiếp tục đóng cửa tới thứ Tư tuần sau, khi thảm mới xong.",
+      "explain_vi": "*Remain closed* là trạng thái **kéo dài** rồi dừng ở thứ Tư → **until**. *By* chỉ dùng khi việc cần xong trước một hạn chót."
+    },
+    {
+      "id": "gr-time-prep-05",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The office has been very quiet ___ (kể từ, 1 chữ) Monday.",
+      "accept": [
+        "since"
+      ],
+      "translation_vi": "Văn phòng rất yên tĩnh kể từ thứ Hai.",
+      "explain_vi": "*Has been* kéo dài tới giờ và *Monday* là **mốc bắt đầu** → **since**."
+    },
+    {
+      "id": "gr-time-prep-06",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B1",
+      "prompt": "The design team has to choose a new logo ___ (muộn nhất là, 1 chữ) Thursday.",
+      "accept": [
+        "by"
+      ],
+      "translation_vi": "Nhóm thiết kế phải chọn xong logo mới, muộn nhất là thứ Năm.",
+      "explain_vi": "Thứ Năm là **hạn chót**, chọn xong sớm hơn cũng được → **by**. *On Thursday* mới có nghĩa là đúng vào thứ Năm."
+    },
+    {
+      "id": "gr-time-prep-07",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Mr. Mensah's phone rang twice ___ (trong lúc diễn ra, 1 chữ) the job interview.",
+      "accept": [
+        "during"
+      ],
+      "translation_vi": "Điện thoại của ông Mensah reo hai lần trong lúc phỏng vấn xin việc.",
+      "explain_vi": "*The job interview* là một **sự kiện** → **during**. *While* cũng nghĩa là trong lúc, nhưng theo sau phải là một câu, như *while he was talking*."
+    },
+    {
+      "id": "gr-time-prep-08",
+      "part": "grammar",
+      "kind": "type",
+      "level": "B2",
+      "prompt": "Customers will receive a refund ___ (trong vòng, 1 chữ) five working days of their request.",
+      "accept": [
+        "within"
+      ],
+      "translation_vi": "Khách hàng sẽ được hoàn tiền trong vòng năm ngày làm việc kể từ khi yêu cầu.",
+      "explain_vi": "*Five working days* là khoảng **tối đa**, và có *of* chỉ mốc bắt đầu tính → **within … of**. *By* cần một mốc cụ thể như *by Friday*."
+    },
+    {
+      "id": "gr-time-prep-09",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "The store [opens] [on] 9 a.m. [every] day.",
+      "wrong": 1,
+      "accept": [
+        "at",
+        "from"
+      ],
+      "translation_vi": "Cửa hàng mở cửa lúc 9 giờ sáng mỗi ngày.",
+      "explain_vi": "*9 a.m.* là **giờ** → **at**. *On* chỉ đi với thứ và ngày, như *on Tuesday*."
+    },
+    {
+      "id": "gr-time-prep-10",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B1",
+      "prompt": "Mr. Bauer [has] been on [vacation] [since] two weeks.",
+      "wrong": 2,
+      "accept": [
+        "for",
+        "for the last",
+        "for the past"
+      ],
+      "translation_vi": "Ông Bauer đã nghỉ phép được hai tuần.",
+      "explain_vi": "*Two weeks* là **khoảng dài**, không phải mốc bắt đầu → **for**. Muốn dùng *since* thì phải nói *since May 3*."
+    },
+    {
+      "id": "gr-time-prep-11",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The shop will keep [selling] winter coats every day [by] March 31, the [last] day of the sale.",
+      "wrong": 1,
+      "accept": [
+        "until",
+        "till",
+        "through",
+        "to",
+        "up to",
+        "up until"
+      ],
+      "translation_vi": "Cửa hàng sẽ tiếp tục bán áo khoác mùa đông mỗi ngày tới 31 tháng Ba, ngày cuối của đợt giảm giá.",
+      "explain_vi": "*Keep selling every day* là việc **kéo dài** tới 31 tháng Ba mới dừng → **until**. *By* chỉ hợp với việc phải xong trước hạn, như *sell all the coats by March*."
+    },
+    {
+      "id": "gr-time-prep-12",
+      "part": "grammar",
+      "kind": "fix",
+      "level": "B2",
+      "prompt": "The lobby was closed [during] three weeks [while] workers [replaced] the old floor.",
+      "wrong": 0,
+      "accept": [
+        "for"
+      ],
+      "translation_vi": "Sảnh đóng cửa ba tuần trong lúc thợ thay sàn cũ.",
+      "explain_vi": "*Three weeks* cho biết **bao lâu** → **for**. *During* cần một sự kiện, như *during the repairs*. *While* đúng vì phía sau là một câu."
+    }
+  ]
+}

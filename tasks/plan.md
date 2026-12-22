@@ -70,6 +70,10 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 - [x] T25: 3 nửa đề còn lại, ưu tiên giọng Anh-Anh
 - [ ] T26: Đủ đề 200 câu
 
+### Phase 7: Ngữ pháp (spec/SPEC-grammar.md)
+- [x] T27: Khung dữ liệu, giao diện và chỗ nối
+- [x] T28: 16 bài học, 192 câu
+
 ## Risks and Mitigations
 
 | Rủi ro | Mức | Cách xử lý |

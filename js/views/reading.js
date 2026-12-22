@@ -1,5 +1,6 @@
 import { weightForRate, widthForWord } from "../mastery.js";
 import { buildSet, partStats, makeAttempt, passageAttempts, flatten, translateStats, GRADED_PARTS } from "../practice.js";
+import { lessonForQuestion } from "../grammar.js";
 
 export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 export const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
@@ -148,10 +149,12 @@ export function mountReading(root, { part, focus, content, attempts, device, onS
   function feedbackBlock(q) {
     if (picked == null) return `<p class="answer-hint key-hint mono">Phím A–D hoặc 1–4 để chọn</p>`;
     const last = index === queue.length - 1;
+    const lesson = picked !== q.answer && lessonForQuestion(q);
     return `
       <p class="feedback" role="status">${picked === q.answer ? "Chuẩn rồi!" : `Chưa đúng. Đáp án là <b lang="en">${q.passage ? LETTERS[q.answer] : escapeHtml(q.choices[q.answer])}</b>.`}</p>
       ${q.passage ? `<p class="translation">${escapeHtml(q.translation_vi)}</p>` : ""}
       <p class="explain">${rich(q.explain_vi)}</p>
+      ${lesson ? `<a class="mono link relearn" href="#/grammar/${lesson.id}">Học lại: ${lesson.title} (${lesson.sub})</a>` : ""}
       <button type="button" class="primary" data-action="next">${last ? "Xem kết quả" : "Câu tiếp"} <span class="mono key-hint">Enter</span>${arrow}</button>`;
   }
 

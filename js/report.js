@@ -1,6 +1,8 @@
 import { addDays } from "./srs.js";
 import { todayIso } from "./state.js";
 import { LESSONS, tagIndex } from "./quick.js";
+import { latestByItem } from "./practice.js";
+import { TOPICS, LESSON_SIZE, topicStats, topicOf } from "./grammar.js";
 
 export const SCORES = [["vocab", "Từ vựng"], ["grammar", "Ngữ pháp"], ["context", "Ứng biến"]];
 const PART_ORDER = ["part2", "part3", "part4", "part5", "part6", "part7"];
@@ -87,9 +89,15 @@ export function recentErrors(attempts, content, limit = 10) {
   return out.sort((x, y) => y.ts - x.ts).slice(0, limit);
 }
 
-const PART_VI = { translate: "Dịch câu", writing: "Viết" };
-const partName = (part) => LESSONS[part]?.title || PART_VI[part] || part;
+const PART_VI = { grammar: "Ngữ pháp", translate: "Dịch câu", writing: "Viết" };
+export const partName = (part) => LESSONS[part]?.title || PART_VI[part] || part;
 const cell = (text) => String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
+
+export function grammarRates(attempts) {
+  const stats = topicStats(attempts);
+  const wrong = Object.values(latestByItem(attempts)).filter((a) => a.part === "grammar" && !a.correct);
+  return TOPICS.filter((t) => stats[t.id].done).map((t) => ({ ...t, ...stats[t.id], missed: wrong.filter((a) => topicOf(a.itemId) === t.id) }));
+}
 
 export function buildReport({ attempts, cards, content, baseline, goal, today, days = 0, tagNames = {} }) {
   const label = (tag) => tagNames[tag] || tag;
@@ -123,6 +131,14 @@ export function buildReport({ attempts, cards, content, baseline, goal, today, d
     "| Part | Đã làm | Đúng | Tỉ lệ |",
     "|---|---|---|---|",
     ...partRates(attempts).map((p) => `| ${p.title} (${p.section === "reading" ? "Reading" : "Listening"}) | ${p.answered} | ${p.correct} | ${p.rate == null ? "–" : `${p.rate}%`} |`),
+    "",
+    "## Ngữ pháp theo chủ điểm",
+    "",
+    ...(grammarRates(attempts).length ? [
+      `| Chủ điểm | Đã làm (/${LESSON_SIZE}) | Đúng lần gần nhất | Đang sai |`,
+      "|---|---|---|---|",
+      ...grammarRates(attempts).map((t) => `| ${t.title}: ${t.sub} | ${t.done} | ${t.correct}${t.mastered ? " (đã nắm)" : ""} | ${t.missed.map((a) => `${a.itemId}: "${cell(a.answerText)}"`).join("; ") || "–"} |`)
+    ] : ["Chưa làm câu nào."]),
     "",
     "## Top lỗi hay mắc",
     "",
