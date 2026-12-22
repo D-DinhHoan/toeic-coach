@@ -1,5 +1,5 @@
 export const RATES = [0.8, 1, 1.2];
-const LANG_ORDER = ["en-us", "en-gb", "en-au", "en-ca", "en-in"];
+const LANG_ORDER = ["en-gb", "en-us", "en-au", "en-ca", "en-in"];
 const FEMALE = /female|\b(zira|hazel|susan|samantha|karen|moira|tessa|fiona|victoria|aria|jenny|libby|sonia|natasha|clara|emma|ava|michelle|catherine|serena|kate|heera|linda|heather|olivia|ana|google us english)\b/i;
 const MALE = /\bmale\b|\b(david|mark|george|daniel|alex|fred|guy|ryan|thomas|rishi|aaron|arthur|christopher|eric|roger|william|brian|andrew|oliver|james|ravi|sean|liam|steffan)\b/i;
 
@@ -25,10 +25,11 @@ export function castVoices(speakers, voices, picks = {}) {
   for (const speaker of [...speakers].sort((a, b) => a.length - b.length)) {
     const gender = speaker[0];
     const picked = list.find((v) => v.name === picks[gender]);
+    const taken = picks[gender === "M" ? "W" : "M"];
     const voice = (!cast[gender] && picked)
       || list.find((v) => !used.has(v) && voiceGender(v) === gender)
       || [...used].find((v) => voiceGender(v) === gender)
-      || list.find((v) => !used.has(v) && !voiceGender(v))
+      || list.find((v) => !used.has(v) && !voiceGender(v) && v.name !== taken)
       || picked || list[0] || null;
     const sounds = voice && voiceGender(voice);
     const pitch = used.has(voice) || !voice ? SHIFT[gender]

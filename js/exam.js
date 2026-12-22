@@ -5,7 +5,7 @@ export const RANGES = { part1: [1, 6], part2: [7, 31], part3: [32, 70], part4: [
 export const MINUTES = { part1: 3, part2: 11, part3: 18, part4: 13, part5: 10, part6: 10, part7: 55 };
 export const LISTENING = ["part1", "part2", "part3", "part4"];
 export const CAUSES = { vocab: "Không biết từ", grammar: "Hiểu sai ngữ pháp", listen: "Nghe không kịp", read: "Đọc không hiểu", time: "Hết giờ hoặc đoán", slip: "Nhầm lẫn" };
-export const UNITS = [{ id: "e01", title: "Đề 1" }];
+export const UNITS = ["e01", "e02", "e03", "e04"].map((id, i) => ({ id, title: `Đề ${i + 1}` }));
 export const UNIT = { part1: 3, part2: 14, part3: 18, part4: 15, part5: 15, part6: 8, part7: 27 };
 export const READING_MINUTES = 37.5;
 export const PACE = { part5: 300, part6: 300, part7: 1650 };

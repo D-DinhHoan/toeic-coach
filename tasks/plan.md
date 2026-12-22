@@ -67,7 +67,8 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 - [x] T22: Phiếu trả lời: logic, lưu trữ, ngày đạt
 - [x] T23: Phiếu trả lời: giao diện, chữa câu sai, báo cáo
 - [x] T24: Phòng thi trong app và nửa đề đầu tiên
-- [ ] T25: Đủ đề và 3 nửa đề còn lại
+- [x] T25: 3 nửa đề còn lại, ưu tiên giọng Anh-Anh
+- [ ] T26: Đủ đề 200 câu
 
 ## Risks and Mitigations
 

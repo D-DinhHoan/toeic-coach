@@ -11,7 +11,7 @@ const french = voice("Microsoft Julie", "fr-FR");
 
 test("only English voices, offline ones first", () => {
   const list = englishVoices([remote, french, hazel, zira]);
-  assert.deepEqual(list.map((v) => v.name), [zira.name, hazel.name, remote.name]);
+  assert.deepEqual(list.map((v) => v.name), [hazel.name, zira.name, remote.name]);
 });
 
 test("voice gender is guessed from the name", () => {
@@ -23,7 +23,7 @@ test("voice gender is guessed from the name", () => {
 
 test("on a laptop each speaker gets a real voice of the right gender", () => {
   const cast = castVoices(["M", "W", "M2"], [zira, david, hazel], {});
-  assert.equal(cast.W.voice, zira);
+  assert.equal(cast.W.voice, hazel);
   assert.equal(cast.M.voice, david);
   assert.equal(cast.M.pitch, 1);
   assert.equal(cast.M2.voice, david);
@@ -45,6 +45,14 @@ test("a voice the learner picked for men is trusted as is", () => {
   const cast = castVoices(["W", "M"], [us, uk], { M: uk.name });
   assert.equal(cast.M.voice, uk);
   assert.equal(cast.M.pitch, 1);
+});
+
+test("with the British pack installed every laptop role is British first", () => {
+  const george = voice("Microsoft George - English (United Kingdom)", "en-GB");
+  const susan = voice("Microsoft Susan - English (United Kingdom)", "en-GB");
+  const cast = castVoices(["W", "M", "W2", "M2"], [david, zira, susan, hazel, george], {});
+  assert.deepEqual([cast.W.voice, cast.M.voice, cast.W2.voice, cast.M2.voice], [hazel, george, susan, david]);
+  assert.ok(Object.values(cast).every((role) => role.pitch === 1));
 });
 
 test("with a single voice every speaker still sounds different", () => {

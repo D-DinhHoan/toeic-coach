@@ -295,5 +295,14 @@ Spec: `spec/SPEC-drill.md`.
 - **File:** `js/exam.js`, `js/content.js`, `js/views/examroom.js`, `js/views/exam.js`, `css/style.css`, `tests/room.test.js`
 - **Phụ thuộc:** T23. **Cỡ:** L
 
-### T25: Đủ đề và 3 nửa đề còn lại
-- **Phụ thuộc:** bạn làm thử nửa đề đầu và góp ý độ khó. **Cỡ:** L
+### T25: 3 nửa đề còn lại và giọng Anh-Anh ✅
+- **Tiêu chí đạt:**
+  - [x] `e02.json`, `e03.json`, `e04.json` đủ 3/14/18/15/15/8/27 câu, không trùng câu chữ với nhau hay với ngân hàng luyện tập. 9 ảnh CC0 mới, dưới 150 KB.
+  - [x] Trang Thi thử xếp 4 đề thành lưới 2×2, không tràn ngang ở 390px.
+  - [x] Có giọng en-GB thì app chọn trước giọng en-US. Vai kia không chiếm mất giọng bạn đã chọn.
+- **Kiểm tra:** `node --test`, chạy trọn 3 đề trên Chrome (tua nhanh Listening), đọc thử 3 giọng Windows Anh-Anh.
+- **Phụ thuộc:** T24. **Cỡ:** L
+
+### T26: Đủ đề 200 câu
+- **Mô tả:** ghép hai nửa đề theo từng Part, Reading 75 phút.
+- **Phụ thuộc:** T25, góp ý độ khó. **Cỡ:** M

@@ -49,7 +49,7 @@ GitHub Pages (https, miễn phí)  ──  web app tĩnh + content JSON
   - Trên điện thoại, hoặc khi laptop chưa bật Ollama: bài làm có trạng thái `pending`.
   - Lần sau mở app trên laptop sẽ thấy "N bài chờ chấm"; bấm một nút là chấm hết.
 - **Nội dung học:** file JSON trong `content/`, do Claude soạn, version trong git, được service worker cache để dùng offline. AI local **chỉ chấm**, không sinh đề.
-- **Âm thanh Listening:** Web Speech API (`speechSynthesis`), chọn giọng và tốc độ.
+- **Âm thanh Listening:** Web Speech API (`speechSynthesis`), chọn giọng và tốc độ. Mặc định ưu tiên giọng Anh-Anh có sẵn trong máy.
   - Trên điện thoại, giọng Android hoặc iOS có sẵn trong máy chạy được offline.
 - **Lịch ôn thẻ:** Leitner 6 hộp, khoảng cách ôn [1, 2, 4, 7, 15, 30] ngày.
   - Đúng thì lên hộp, sai thì về hộp 1.
@@ -248,7 +248,7 @@ export function nextReview(box, correct, today) {
 - **Ôn lẻ** (luyện từ trộn 3 kiểu: nghe → nghĩa, nghĩa → gõ từ, câu khuyết có nghe), vào từ màn "Hết thẻ"/"Xong" của Ôn thẻ. Chi tiết: [SPEC-drill.md](SPEC-drill.md).
 - `baseline` lưu ở `users/{uid}/meta/baseline`, ghi một lần khi đăng nhập lần đầu, không bao giờ ghi đè.
 - **Tiến độ** (lịch tháng trên Học nhanh, khối Giám sát ở màn Tiến độ, 50 câu kháy). Doc `days/{ngày}` có thêm các trường cộng dồn `reviewed`, `drilled`, `drillMissed` và `cleared`. Chi tiết: [SPEC-tiendo.md](SPEC-tiendo.md).
-- **Thi thử** (`#/exam`, `users/{uid}/exams`): phiếu trả lời có tính giờ cho đề bên ngoài, và phòng thi trong app với nửa đề 100 câu tự soạn (`content/exams/e01.json`). Chi tiết: [SPEC-exam.md](SPEC-exam.md).
+- **Thi thử** (`#/exam`, `users/{uid}/exams`): phiếu trả lời có tính giờ cho đề bên ngoài, và phòng thi trong app với 4 nửa đề 100 câu tự soạn (`content/exams/e01.json` đến `e04.json`). Chi tiết: [SPEC-exam.md](SPEC-exam.md).
 - **Thông báo 20:00** (GitHub Actions + FCM, token ở `meta/push`). Mỗi lần nhắc có câu kháy (100 câu) và câu gây tò mò (sắp thuộc, lỗi của bạn, từ nhiều nghĩa, mẹo TOEIC). Chi tiết: [SPEC-push.md](SPEC-push.md), [SPEC-hooks.md](SPEC-hooks.md).
 
 ## Out of Scope (Deferred)

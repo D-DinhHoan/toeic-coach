@@ -1,6 +1,6 @@
 # Spec Delta: Thi thử có tính giờ và đánh giá
 
-Status: approved (2026-12-22). Bước 1 (phiếu trả lời) xong ở v39, bước 2 (phòng thi và nửa đề đầu) xong ở v40, bước 3 chờ bạn làm thử Đề 1.
+Status: approved (2026-12-22). Bước 1 (phiếu trả lời) xong ở v39, bước 2 (phòng thi và nửa đề đầu) xong ở v40, bước 3 (Đề 2, 3, 4) xong ở v41. Bước 4 (đủ đề 200 câu) chưa làm.
 
 Spec gốc: [SPEC.md](SPEC.md). Phần tính ngày đạt nối tiếp [SPEC-tiendo.md](SPEC-tiendo.md).
 
@@ -18,7 +18,7 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
 
 ## Giả định
 1. Đề trong app do Claude tự soạn theo cấu trúc TOEIC. Độ khó chỉ gần giống đề thật.
-2. Listening dùng giọng đọc của máy như màn Listening hiện tại.
+2. Listening dùng giọng đọc của máy như màn Listening hiện tại, ưu tiên giọng Anh-Anh.
 3. Một bài thi làm trọn trên một máy. Bài đang làm dở không chuyển sang máy khác.
 4. Đề Prep hoặc sách thì bạn mở ở cửa sổ bên cạnh hoặc trên giấy. App chỉ giữ phiếu trả lời.
 
@@ -44,7 +44,7 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
   - Ảnh nén còn dưới 150 KB, rộng tối đa 1200px. `content/exams/photos.json` ghi nguồn, giấy phép và link gốc của từng ảnh.
 - Câu trong đề thi **không** xuất hiện ở các bài luyện hằng ngày, và ngược lại.
 - App chọn nửa đề chưa làm. Đủ đề cần hai nửa đề chưa làm. Nếu không đủ thì nói rõ và cho làm lại đề cũ, kết quả ghi "làm lại".
-- Đợt đầu có **4 nửa đề**: đủ 1 đủ đề và 2 nửa đề, khoảng một tháng. Soạn 1 nửa đề trước cho bạn làm thử, chỉnh độ khó rồi mới soạn 3 cái còn lại.
+- Đợt đầu có **4 nửa đề**: đủ 1 đủ đề và 2 nửa đề, khoảng một tháng. Cả 4 đã soạn xong (bạn chọn soạn luôn, không chờ góp ý Đề 1). Có góp ý độ khó thì chỉnh sau.
 
 **Lúc thi.**
 - **Trước khi bắt đầu:** màn chờ ghi số câu, thời gian, nút thử loa. Không có giọng tiếng Anh thì chỉ cho làm phần Reading.
@@ -58,7 +58,7 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
 - **Dải số câu** cho thấy câu nào đã chọn, câu nào còn trống, bấm để nhảy tới (Reading). Nộp khi còn câu trống thì hỏi lại một lần.
 - **Phím tắt:** `A`–`D` để chọn, `←` `→` để chuyển câu ở Reading, `↑` `↓` để đổi câu trong một bài Part 3–4.
 - **Giọng đọc lỗi giữa chừng:** app dừng lại, cho nghe tiếp từ bài đó hoặc bỏ Listening để qua Reading.
-- Đề 1 chưa có câu hỏi kèm biểu đồ như đề thật.
+- Cả 4 đề chưa có câu hỏi kèm biểu đồ như đề thật.
 - **Bố cục laptop:** bài đọc bên trái, câu hỏi bên phải, mỗi bên cuộn riêng. Điện thoại xếp dọc và vẫn làm được.
 
 **Không mất bài.**
@@ -131,7 +131,8 @@ Thêm **một** nhóm mới, không sửa nhóm nào đang có. Rules hiện t�
 Ba phần dùng chung một dạng kết quả, mỗi bước đều dùng được ngay:
 1. Phiếu trả lời, kết quả và lưu trữ (B, C, D, E). Xong bước này là làm được đề Prep hoặc sách.
 2. Phòng thi trong app và nửa đề đầu tiên (A).
-3. Đủ đề và 3 nửa đề còn lại, sau khi bạn đã làm thử nửa đề đầu.
+3. 3 nửa đề còn lại.
+4. Đủ đề 200 câu, ghép từ hai nửa đề.
 
 ## Project Structure
 ```
