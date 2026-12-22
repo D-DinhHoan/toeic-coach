@@ -1,8 +1,9 @@
-import { RANGES, MINUTES, LISTENING, CAUSES, newDraft, submitDraft, setAt, answered, parseKey, missing, grade, isFixed, previous, weakSpots, examReport, byNewest, partOf, partTitle, choicesFor, causesFor } from "../exam.js";
+import { RANGES, MINUTES, LISTENING, CAUSES, UNITS, clock, newDraft, newRoomDraft, submitDraft, setAt, answered, parseKey, missing, grade, isFixed, previous, weakSpots, examReport, byNewest, partOf, partTitle, choicesFor, causesFor } from "../exam.js";
 import { tagIndex } from "../quick.js";
 import { loadLocal, saveLocal, clearLocal, todayIso } from "../state.js";
 import { weightForRate } from "../mastery.js";
 import { escapeHtml, arrow, saveFile, TAG_VI } from "./reading.js";
+import { askTwice, countdown, loadUnit, mountLobby, mountReview, mountRoom, paceText } from "./examroom.js";
 
 const TAG_HINT = {
   voice: "is sent / sends", "disguised-opener": "Had we known… · Given…", conditional: "If · Unless · Provided that", causative: "have it done · let him go",
@@ -12,17 +13,9 @@ const TAG_HINT = {
   gist: "What are they discussing?", next: "What will he do next?", implied: "What does she mean?"
 };
 const PRESETS = [["Cả đề", Object.keys(RANGES)], ["Listening", LISTENING], ["Reading", ["part5", "part6", "part7"]]];
-const WARN = [10, 1];
 
 const dmy = (ts) => new Date(ts).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" });
 const minutesText = (ms) => `${Math.max(1, Math.round(ms / 60000))} phút`;
-const partsText = (numbers) => [...new Set(numbers.map(partOf))].map((p) => p.slice(-1)).join(", ");
-
-export function clock(ms) {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  const two = (n) => String(n).padStart(2, "0");
-  return `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ""}${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
-}
 
 export function examList(exams) {
   return `<ol class="tag-list exam-list">${byNewest(exams).map(([id, x]) => {
@@ -97,16 +90,36 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
     open(`/${draftId}`);
   }
 
+  const lastOf = (unit) => byNewest(exams).map(([, x]) => x).find((x) => x.units?.includes(unit));
+  const save = (next) => saveLocal(draftKind, next);
+  const drop = () => { clearLocal(draftKind); open(""); };
+
+  function lobby(unit) {
+    const last = lastOf(unit.id);
+    stop = mountLobby(root, { unit, last: last && grade(last), onStart: (items, { readingOnly }) => {
+      save(newRoomDraft(items, { unit: unit.id, title: unit.title, readingOnly, repeat: Boolean(last) }));
+      open("/run");
+    } });
+  }
+
+  function unitRow(unit) {
+    const last = lastOf(unit.id);
+    const g = last && grade(last);
+    return `<li><a class="part-row" href="#/exam/${unit.id}"><h2 class="word" style="--w:${weightForRate(g?.correct, g?.total)};--len:${unit.title.length};--wd:100">${unit.title}</h2>
+      <p class="readout mono">100 câu · khoảng 1 tiếng · ${g ? `lần trước ${g.correct}/${g.total}` : "chưa làm"}</p>
+      <span class="part-cta mono">${g ? "Làm lại" : "Vào phòng thi"}${arrow}</span></a></li>`;
+  }
+
   function hub() {
     const past = byNewest(exams);
-    const last = past.map(([, x]) => x).find((x) => x.key);
-    const lastGrade = last && grade(last);
     root.innerHTML = `
-      <section class="soon exam-hub" aria-labelledby="exam-title">
-        <h1 id="exam-title" class="word" style="--w:${weightForRate(lastGrade?.correct, lastGrade?.total)};--len:7;--wd:100">Thi thử</h1>
+      <section class="soon exam-hub reading-hub" aria-labelledby="exam-title">
+        <h1 id="exam-title" class="sr-only">Thi thử</h1>
         ${draft ? `
-          <p>Phiếu <b>${escapeHtml(draft.title)}</b> đang làm dở, đã chọn ${answered(draft.answers)}/${draft.numbers.length} câu. Đồng hồ vẫn chạy, còn ${clock(draft.endsAt - Date.now())}.</p>
+          <p><b>${escapeHtml(draft.title)}</b> đang làm dở, đã chọn ${answered(draft.answers)}/${draft.numbers.length} câu. ${draft.endsAt ? `Đồng hồ vẫn chạy, còn ${clock(draft.endsAt - Date.now())}.` : `Phần Listening dừng ở câu ${draft.cur}.`}</p>
           <a class="primary" href="#/exam/run">Làm tiếp${arrow}</a>` : `
+          <ol class="parts">${UNITS.map(unitRow).join("")}</ol>
+          <h2 class="answer-title">Phiếu trả lời cho đề bên ngoài</h2>
           <p>Mở đề Prep hoặc sách ở bên cạnh. App giữ giờ và phiếu trả lời, xong thì chấm và chỉ ra phần cần luyện.</p>
           <form class="exam-form">
             <label class="mono field-label" for="exam-name">Tên đề</label>
@@ -165,9 +178,7 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
         ${rowsHtml(draft.numbers, draft.answers)}
         <button type="button" class="link" data-act="drop">Bỏ bài này</button>
       </section>`;
-    const time = root.querySelector(".exam-clock");
     const send = root.querySelector('[data-act="submit"]');
-    const drop = root.querySelector('[data-act="drop"]');
     const count = () => {
       const n = answered(draft.answers);
       root.querySelector(".exam-count").textContent = `${n}/${total}`;
@@ -180,38 +191,16 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
       saveLocal(draftKind, draft);
       count();
     });
-    let warned = WARN.filter((m) => draft.endsAt - Date.now() <= m * 60000).length;
-    const tick = () => {
-      const left = draft.endsAt - Date.now();
-      if (left <= 0) return submit();
-      time.textContent = clock(left);
-      if (warned < WARN.length && left <= WARN[warned] * 60000) {
-        root.querySelector('.exam-bar [role="status"]').textContent = `Còn ${WARN[warned]} phút`;
-        time.classList.add("is-late");
-        warned += 1;
-      }
-    };
-    if (warned) time.classList.add("is-late");
     const onClick = (event) => {
       const act = event.target.closest("[data-act]")?.dataset.act;
       const blank = total - answered(draft.answers);
-      if (act === "submit" && blank && !send.dataset.sure) {
-        send.textContent = `Còn trống ${blank} câu. Nộp luôn?`;
-        send.dataset.sure = "1";
-      } else if (act === "submit") submit();
-      if (act === "drop" && !drop.dataset.sure) {
-        drop.textContent = "Bấm lần nữa để xóa phiếu này";
-        drop.dataset.sure = "1";
-      } else if (act === "drop") {
-        clearLocal(draftKind);
-        open("");
-      }
+      if (act === "submit" && (!blank || askTwice(send, `Còn trống ${blank} câu. Nộp luôn?`))) submit();
+      if (act === "drop" && askTwice(event.target.closest("button"), "Bấm lần nữa để xóa phiếu này")) drop();
     };
     root.addEventListener("click", onClick);
-    const timer = setInterval(tick, 1000);
-    stop = () => { clearInterval(timer); grid.stop(); root.removeEventListener("click", onClick); };
+    const stopClock = countdown(root, draft.endsAt, submit);
+    stop = () => { stopClock(); grid.stop(); root.removeEventListener("click", onClick); };
     count();
-    tick();
   }
 
   function keyEntry(exam) {
@@ -260,7 +249,17 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
     status();
   }
 
-  function result(exam) {
+  async function review(exam) {
+    let alive = true;
+    stop = () => { alive = false; };
+    root.innerHTML = `<section class="soon"><p role="status">Đang mở bài…</p></section>`;
+    const items = await loadUnit(exam.units[0]).catch(() => null);
+    if (alive) result(exam, items);
+  }
+
+  function result(exam, items) {
+    const app = exam.source === "app";
+    const questions = items?.flatMap((x) => x.questions);
     const index = tagIndex(content);
     const tagsOf = (part) => Object.keys(TAG_HINT).filter((tag) => Object.values(index).some((q) => q.part === part && q.tags.includes(tag)));
     const g = grade(exam);
@@ -270,15 +269,15 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
     let at = Math.max(0, g.wrong.findIndex((w) => !isFixed(exam, w)));
 
     const spotText = (s) => ({
-      tag: () => `<b>${TAG_VI[s.tag]}</b><span>Sai ${s.wrong} câu, nhiều nhất ở ${partTitle(s.part)}.</span>`,
+      tag: () => `<b>${TAG_VI[s.tag]}</b><span>Sai ${s.wrong}${s.total ? `/${s.total}` : ""} câu${s.part === "part1" ? "" : `, nhiều nhất ở ${partTitle(s.part)}`}.</span>`,
       cause: () => `<b>${CAUSES[s.cause]}</b><span>Lý do của ${s.wrong} câu sai.</span>`,
       part: () => `<b>${partTitle(s.part)}</b><span>Mới đúng ${s.total - s.wrong}/${s.total} câu.</span>`
     })[s.kind]();
     const weakHtml = () => {
-      const spots = weakSpots(exam, g);
-      const byPart = spots[0]?.kind === "part";
+      const spots = weakSpots(exam, g, questions);
+      const byPart = !app && spots[0]?.kind === "part";
       return `<div class="section-head"><h2 id="weak-title">Cần củng cố</h2></div>
-        ${spots.length ? `<ol class="weak-list">${spots.map((s) => `<li>${s.href ? `<a href="${s.href}">${spotText(s)}${arrow}</a>` : `<div>${spotText(s)}</div>`}</li>`).join("")}</ol>` : `<p class="answer-hint">Chưa thấy phần nào yếu rõ.</p>`}
+        ${spots.length ? `<ol class="weak-list">${spots.map((s) => `<li>${s.href ? `<a href="${s.href}">${spotText(s)}${arrow}</a>` : s.part === "part1" && items ? `<button type="button" data-act="photo">${spotText(s)}${arrow}</button>` : `<div>${spotText(s)}</div>`}</li>`).join("")}</ol>` : `<p class="answer-hint">Chưa thấy phần nào yếu rõ.</p>`}
         ${byPart && g.wrong.length ? `<p class="answer-hint">Mới biết theo Part. Chữa câu sai ở dưới để biết đúng dạng câu cần luyện.</p>` : ""}`;
     };
     const fixHtml = () => {
@@ -302,44 +301,46 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
         <div class="progress-main">
           <section aria-labelledby="exam-score">
             <h1 id="exam-score" class="word" style="--w:${weightForRate(g.correct, g.total)};--len:${score.length};--wd:100">${score}</h1>
-            <p class="readout mono">${escapeHtml(exam.title)} · ${dmy(exam.submittedAt)} · ${minutesText(exam.submittedAt - exam.startedAt)}${g.blank ? ` · bỏ trống ${g.blank}` : ""}</p>
+            <p class="readout mono">${escapeHtml(exam.title)} · ${dmy(exam.submittedAt)} · ${minutesText(exam.submittedAt - exam.startedAt)}${g.blank ? ` · bỏ trống ${g.blank}` : ""}${exam.interrupted ? " · có ngắt quãng" : ""}</p>
             ${before ? `<p class="watch-line">${diff > 0 ? `<b>Hơn lần trước ${diff} câu.</b>` : diff < 0 ? `<b>Kém lần trước ${-diff} câu.</b>` : "<b>Bằng lần trước.</b>"} Lần đó đúng ${before.correct}/${before.total}.</p>` : ""}
           </section>
           <section class="exam-weak" aria-labelledby="weak-title">${weakHtml()}</section>
-          ${g.wrong.length ? `<section class="exam-fix" aria-labelledby="fix-title">${fixHtml()}</section>` : ""}
+          ${app ? `<section class="exam-fix" aria-labelledby="fix-title">${items ? "" : `<h2 id="fix-title">Xem lại từng câu</h2><p class="answer-hint">Chưa tải được đề. Có mạng thì mở lại trang này để xem giải thích.</p>`}</section>` : g.wrong.length ? `<section class="exam-fix" aria-labelledby="fix-title">${fixHtml()}</section>` : ""}
         </div>
         <aside class="progress-side">
           <section aria-labelledby="rates-title">
             <div class="section-head"><h2 id="rates-title">Theo Part</h2><span class="mono">${[["L", g.listening], ["R", g.reading]].filter(([, s]) => s.total).map(([k, s]) => `${k} ${s.correct}/${s.total}`).join(" · ")}</span></div>
             <ul class="rates">${g.parts.map((p) => `<li><span class="rate-name">${partTitle(p.part)}</span><span class="rate-value mono">${Math.round((p.correct / p.total) * 100)}%</span>
-              <div class="track" style="--p:${p.correct / p.total}"><span class="fill"></span></div><span class="mono rate-note">${p.correct}/${p.total} câu đúng${p.blank ? ` · trống ${p.blank}` : ""}</span></li>`).join("")}</ul>
+              <div class="track" style="--p:${p.correct / p.total}"><span class="fill"></span></div><span class="mono rate-note">${p.correct}/${p.total} câu đúng${p.blank ? ` · trống ${p.blank}` : ""}${paceText(exam, p.part)}</span></li>`).join("")}</ul>
           </section>
           <section class="progress-tags">
-            <label class="mono field-label" for="exam-words">Từ chưa biết, cách nhau bằng dấu phẩy</label>
-            <textarea id="exam-words" class="tr-input" spellcheck="false" lang="en">${escapeHtml((exam.words || []).join(", "))}</textarea>
+            ${app ? "" : `<label class="mono field-label" for="exam-words">Từ chưa biết, cách nhau bằng dấu phẩy</label>
+            <textarea id="exam-words" class="tr-input" spellcheck="false" lang="en">${escapeHtml((exam.words || []).join(", "))}</textarea>`}
             <button type="button" class="primary" data-act="report">Tải báo cáo <span class="mono">.md</span>${arrow}</button>
-            <p class="answer-hint">Gửi file này cho Claude, kèm ảnh chụp câu sai nếu muốn giải thích kỹ.</p>
-            <button type="button" class="link" data-act="rekey">Sửa đáp án</button>
+            <p class="answer-hint">Gửi file này cho Claude${app ? " để được nhận xét kỹ hơn" : ", kèm ảnh chụp câu sai nếu muốn giải thích kỹ"}.</p>
+            ${app ? "" : `<button type="button" class="link" data-act="rekey">Sửa đáp án</button>`}
             <a class="mono link" href="#/exam">Về Thi thử</a>
           </section>
         </aside>
       </div>`;
 
-    const save = (patch) => { exam = { ...exam, ...patch }; onSave(id, exam); };
+    const reviewer = app && items && mountReview(root.querySelector(".exam-fix"), { exam, items });
+    const patch = (change) => { exam = { ...exam, ...change }; onSave(id, exam); };
     const box = root.querySelector("#exam-words");
-    box.addEventListener("change", () => save({ words: [...new Set(box.value.split(/[,;\n]/).map((w) => w.trim()).filter(Boolean))] }));
+    box?.addEventListener("change", () => patch({ words: [...new Set(box.value.split(/[,;\n]/).map((w) => w.trim()).filter(Boolean))] }));
     const onClick = (event) => {
       const target = event.target.closest("button");
       if (!target) return;
       const { cause, tag, at: jump, act } = target.dataset;
-      if (act === "report") saveFile(`thi-thu-${todayIso(new Date(exam.submittedAt))}.md`, examReport(exam, { day: todayIso(new Date(exam.submittedAt)), tagNames: TAG_VI }));
+      if (act === "report") saveFile(`thi-thu-${todayIso(new Date(exam.submittedAt))}.md`, examReport(exam, { day: todayIso(new Date(exam.submittedAt)), tagNames: TAG_VI, questions }));
+      if (act === "photo") reviewer.jump("part1");
       if (act === "rekey") { stop(); keyEntry(exam); window.scrollTo(0, 0); }
-      if (!cause && !tag && !jump) return;
+      if (app || (!cause && !tag && !jump)) return;
       if (jump) at = Number(jump);
       else {
         const w = g.wrong[at];
         const was = isFixed(exam, w);
-        save({ review: { ...exam.review, [w.n]: { ...exam.review?.[w.n], ...(cause ? { cause } : { tag }) } } });
+        patch({ review: { ...exam.review, [w.n]: { ...exam.review?.[w.n], ...(cause ? { cause } : { tag }) } } });
         const next = g.wrong.findIndex((x, i) => i > at && !isFixed(exam, x));
         if (!was && isFixed(exam, w) && next > 0) at = next;
         root.querySelector(".exam-weak").innerHTML = weakHtml();
@@ -351,12 +352,15 @@ export function mountExam(root, { id, exams, content, device, demo, onSave }) {
       root.querySelector(again)?.focus({ preventScroll: true });
     };
     root.addEventListener("click", onClick);
-    stop = () => root.removeEventListener("click", onClick);
+    stop = () => { if (reviewer) reviewer.stop(); root.removeEventListener("click", onClick); };
   }
 
-  if (draft && draft.endsAt <= Date.now()) submit();
+  const unit = UNITS.find((u) => u.id === id);
+  if (draft?.endsAt && draft.endsAt <= Date.now()) submit();
+  else if (id === "run" && draft?.source === "app") stop = mountRoom(root, { draft, save, submit, drop });
   else if (id === "run" && draft) run();
-  else if (id && exams[id]) (exams[id].key ? result : keyEntry)(exams[id]);
+  else if (unit && !draft) lobby(unit);
+  else if (id && exams[id]) (exams[id].source === "app" ? review : exams[id].key ? result : keyEntry)(exams[id]);
   else hub();
   return () => stop();
 }

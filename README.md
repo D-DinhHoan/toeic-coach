@@ -20,6 +20,7 @@ A placement test (50 sentences, translated English → Vietnamese) scored me at 
 | **Reading** | Part 5 (100 sentences), Part 6 (8 passages) and Part 7 (12 sets, single and double documents), each with a Vietnamese translation and an explanation tied to the error tags. |
 | **Listening** | Part 2/3/4 read aloud by the device's own voices through the Web Speech API: a different voice per speaker, speed 0.8× / 1× / 1.2×, transcript only after answering. Works offline. |
 | **Translation & Writing** | Answers saved on the phone, graded later on the laptop by a local LLM, with a verdict, three scores and a list of errors tagged by type. |
+| **Exam room** | A 100-question half test inside the app: Listening plays once and moves on by itself, Reading runs on a 37:30 clock with the passage and questions side by side. Answers stay hidden until submission, then every question opens with its explanation, translation and audio, next to weak spots by question type and time spent per part. |
 | **Mock test sheet** | A timed 200-question answer sheet for tests taken outside the app. It survives a reload, submits itself when time runs out, grades a pasted key, then asks why each miss happened and links to the matching drill. Only letters are stored, never test content. |
 | **Progress** | Weekly scores from the baseline, accuracy per part, top error tags, words mastered against a 1,500-word goal, and a Markdown report to hand back to an LLM for the next batch of content. |
 
@@ -84,13 +85,14 @@ css/style.css                     the whole design system in one file
 js/                               pure modules (tested) + app.js, store.js
 js/views/                         one module per screen
 content/                          vocab, grammar, part2–7, translate, writing (JSON)
+content/exams/                    half tests, photos and photo sources, loaded on demand
 tests/                            node --test
 spec/  tasks/                     spec, delta specs, plan and task list
 ```
 
 ## Content
 
-All questions, passages, conversations and writing tasks are original, written for this app in the TOEIC formats. None come from ETS material.
+All questions, passages, conversations and writing tasks are original, written for this app in the TOEIC formats. None come from ETS material. Part 1 photos are CC0 images from Wikimedia Commons, credited in [photos.json](content/exams/photos.json).
 
 ## License
 

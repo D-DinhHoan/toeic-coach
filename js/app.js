@@ -155,7 +155,8 @@ async function connectStore() {
     warmIfPending();
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, Object.keys(progress.days).length), online: navigator.onLine };
     checkCleared();
-    if (!["reading", "listening"].includes(parseRoute().route) || !parseRoute().param) render();
+    const { route, param } = parseRoute();
+    if (!["reading", "listening"].includes(route) && !(route === "exam" && param === "run") || !param) render();
   });
 }
 

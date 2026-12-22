@@ -1,0 +1,23 @@
+{
+  "vendor.jpg": {
+    "title": "Vegetable Seller",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegetable_Seller.jpg"
+  },
+  "office-laptop.jpg": {
+    "title": "Desks in an open office space",
+    "author": "Crew (Unsplash)",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Desks_in_an_open_office_space_(Unsplash).jpg"
+  },
+  "bicycle-rack.jpg": {
+    "title": "Bicycle racks Hallituspuisto Oulu",
+    "author": "Estormiz",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bicycle_racks_Hallituspuisto_Oulu_20251220.jpg"
+  }
+}

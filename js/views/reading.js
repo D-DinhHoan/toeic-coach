@@ -18,7 +18,7 @@ export const TAG_VI = {
   polysemy: "Từ nhiều nghĩa", vocab: "Từ vựng công sở", scope: "Phạm vi", structure: "Ngữ pháp câu",
   insert: "Chèn câu", detail: "Tìm chi tiết", inference: "Suy luận", purpose: "Mục đích bài",
   wh: "Câu hỏi Wh-", yesno: "Câu hỏi Yes/No", request: "Đề nghị, nhờ vả", statement: "Câu trần thuật", choice: "Câu hỏi lựa chọn",
-  gist: "Ý chính", next: "Việc sắp làm", implied: "Hàm ý câu nói",
+  photo: "Tả tranh", gist: "Ý chính", next: "Việc sắp làm", implied: "Hàm ý câu nói",
   tense: "Thì động từ", article: "Mạo từ", spelling: "Chính tả", task: "Yêu cầu đề"
 };
 const PARTS = {
@@ -86,19 +86,21 @@ export function filledGap(q, picked) {
   return `<span class="gap is-filled">${wrong}<b>${escapeHtml(q.choices[q.answer])}</b></span>`;
 }
 
-function sentence(q, picked) {
+export function sentence(q, picked) {
   const gap = picked == null ? `<span class="gap" aria-label="chỗ trống"></span>` : filledGap(q, picked);
   const [before, after] = q.prompt.split("___");
   return `${escapeHtml(before)}${gap}${escapeHtml(after)}`;
 }
 
-function docText(text, passage, current, answers) {
+export const paragraphs = (html) => html.split("\n\n").map((para) => `<p>${para.replace(/\n/g, "<br>")}</p>`).join("");
+
+export function docText(text, passage, current, answers) {
   const html = escapeHtml(text).replace(/\[(\d)\]/g, (_, n) => {
     const q = passage.questions[Number(n) - 1];
     if (answers[q.id] != null) return filledGap(q, answers[q.id]);
-    return `<span class="gap blank${q.id === current.id ? " is-current" : ""}" aria-label="chỗ trống ${n}"><span class="mono">${n}</span></span>`;
+    return `<span class="gap blank${q.id === current?.id ? " is-current" : ""}" aria-label="chỗ trống ${q.n ?? n}"><span class="mono">${q.n ?? n}</span></span>`;
   });
-  return html.split("\n\n").map((para) => `<p>${para.replace(/\n/g, "<br>")}</p>`).join("");
+  return paragraphs(html);
 }
 
 export function choiceList(q, picked) {

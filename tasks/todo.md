@@ -285,8 +285,15 @@ Spec: `spec/SPEC-drill.md`.
 - **File:** `js/views/exam.js`, `js/views/quick.js`, `js/views/progress.js`, `js/views/calendar.js`, `css/style.css`
 - **Cỡ:** M
 
-### T24: Phòng thi trong app và nửa đề đầu tiên (gồm 3 ảnh Part 1)
-- **Phụ thuộc:** T23. **Cỡ:** L, chia nhỏ khi bắt đầu.
+### T24: Phòng thi trong app và nửa đề đầu tiên (gồm 3 ảnh Part 1) ✅
+- **Tiêu chí đạt:**
+  - [x] `content/exams/e01.json` có 3/14/18/15/15/8/27 câu, qua hết hàm kiểm tra nội dung. 3 ảnh CC0, dưới 150 KB, ghi nguồn ở `photos.json`.
+  - [x] Listening tự chạy một lượt, Reading có đồng hồ, tải lại giữa hai phần không mất câu nào, hết giờ tự nộp kể cả khi đóng app.
+  - [x] Kết quả có phần cần củng cố, thời gian từng Part, xem lại từng câu, báo cáo.
+  - [x] Không có giọng đọc thì vẫn làm được Reading. Mất mạng sau khi vào đề vẫn làm và nộp được.
+- **Kiểm tra:** `node --test`, Chrome ở 390, 900, 1366×680 và 1440px.
+- **File:** `js/exam.js`, `js/content.js`, `js/views/examroom.js`, `js/views/exam.js`, `css/style.css`, `tests/room.test.js`
+- **Phụ thuộc:** T23. **Cỡ:** L
 
 ### T25: Đủ đề và 3 nửa đề còn lại
 - **Phụ thuộc:** bạn làm thử nửa đề đầu và góp ý độ khó. **Cỡ:** L

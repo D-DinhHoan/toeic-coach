@@ -1,6 +1,6 @@
 # Spec Delta: Thi thử có tính giờ và đánh giá
 
-Status: approved (2026-12-22). Bước 1 (phiếu trả lời) đã xong ở v39, bước 2 và 3 chưa làm.
+Status: approved (2026-12-22). Bước 1 (phiếu trả lời) xong ở v39, bước 2 (phòng thi và nửa đề đầu) xong ở v40, bước 3 chờ bạn làm thử Đề 1.
 
 Spec gốc: [SPEC.md](SPEC.md). Phần tính ngày đạt nối tiếp [SPEC-tiendo.md](SPEC-tiendo.md).
 
@@ -56,7 +56,9 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
 - **Reading:** đồng hồ đếm ngược **37 phút 30 giây** (nửa đề) hoặc **75 phút** (đủ đề). Qua lại giữa các câu tự do. Báo khi còn 10 phút và 1 phút. Hết giờ thì tự nộp.
 - **Không hiện** đúng sai, giải thích hay bản dịch cho tới khi nộp.
 - **Dải số câu** cho thấy câu nào đã chọn, câu nào còn trống, bấm để nhảy tới (Reading). Nộp khi còn câu trống thì hỏi lại một lần.
-- **Phím tắt:** `A`–`D` để chọn, `←` `→` để chuyển câu ở Reading.
+- **Phím tắt:** `A`–`D` để chọn, `←` `→` để chuyển câu ở Reading, `↑` `↓` để đổi câu trong một bài Part 3–4.
+- **Giọng đọc lỗi giữa chừng:** app dừng lại, cho nghe tiếp từ bài đó hoặc bỏ Listening để qua Reading.
+- Đề 1 chưa có câu hỏi kèm biểu đồ như đề thật.
 - **Bố cục laptop:** bài đọc bên trái, câu hỏi bên phải, mỗi bên cuộn riêng. Điện thoại xếp dọc và vẫn làm được.
 
 **Không mất bài.**
@@ -136,8 +138,9 @@ Ba phần dùng chung một dạng kết quả, mỗi bước đều dùng đư�
 content/exams/*.json    nửa đề, chỉ tải khi mở đề
 content/exams/img/      ảnh Part 1, nguồn và giấy phép ở photos.json
 js/exam.js              ghép đề, chấm, phần yếu, đọc chuỗi đáp án (thuần, có test)
-js/views/exam.js        phòng thi, phiếu trả lời, kết quả
-tests/exam.test.js
+js/views/exam.js        trang Thi thử, phiếu trả lời, kết quả
+js/views/examroom.js    màn chờ, phòng thi, xem lại từng câu
+tests/exam.test.js  tests/room.test.js
 ```
 Dùng lại `js/speech.js`, `js/report.js`, `js/quick.js` và các hàm kiểm tra trong `js/content.js`.
 

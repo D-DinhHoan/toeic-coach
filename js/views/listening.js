@@ -10,21 +10,22 @@ const PARTS = {
   part4: { title: "Part 4", size: 2, sets: true, cta: "Nghe 2 bài nói", time: "~6 phút", desc: "Một người nói: tin nhắn thoại, thông báo, bản tin, chuyến tham quan. Mỗi bài 3 câu hỏi." }
 };
 const SPEAKER_VI = { W: "Nữ", M: "Nam", W2: "Nữ 2", M2: "Nam 2" };
-const LABEL_VI = { Conversation: "Hội thoại", Voicemail: "Tin nhắn thoại", Announcement: "Thông báo", Meeting: "Cuộc họp", "News report": "Bản tin", Tour: "Tham quan", Workshop: "Workshop" };
+export const LABEL_VI = { Conversation: "Hội thoại", Voicemail: "Tin nhắn thoại", Announcement: "Thông báo", Meeting: "Cuộc họp", "News report": "Bản tin", Tour: "Tham quan", Workshop: "Workshop", Speech: "Bài phát biểu" };
 const SAMPLE = [
   { speaker: "W", text: "Hi, did the supplier send the invoice?", pause: 500 },
   { speaker: "M", text: "Yes, it arrived this morning.", pause: 0 }
 ];
-const ERROR_VI = {
+export const ERROR_VI = {
+  "no-voice": "Chưa thấy giọng đọc tiếng Anh nào trên máy. Đợi vài giây rồi bấm lại nha.",
   "not-allowed": "Trình duyệt chặn tự phát. Bấm Nghe để phát.",
   network: "Giọng này cần mạng. Chọn giọng khác ở trang Listening.",
   "synthesis-failed": "Giọng này không đọc được. Chọn giọng khác ở trang Listening."
 };
 const synth = globalThis.speechSynthesis;
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const loadSettings = () => ({ voiceW: "", voiceM: "", rate: 1, ...loadLocal("settings") });
-const picks = (settings) => ({ W: settings.voiceW, M: settings.voiceM });
-const voices = () => (synth ? englishVoices(synth.getVoices()) : []);
+export const loadSettings = () => ({ voiceW: "", voiceM: "", rate: 1, ...loadLocal("settings") });
+export const picks = (settings) => ({ W: settings.voiceW, M: settings.voiceM });
+export const voices = () => (synth ? englishVoices(synth.getVoices()) : []);
 
 function speedButtons(rate) {
   return `<div class="speed" role="group" aria-label="Tốc độ đọc">${RATES.map((r) =>
@@ -120,20 +121,20 @@ function mountHub(root, { content, attempts }) {
 const itemOf = (q) => q.passage || q;
 const blank = `<span class="gap" aria-hidden="true"></span>`;
 
-function part2Choices(q, picked) {
+export function part2Choices(q, picked) {
   return `
     <ol class="choices listen-choices" aria-label="Chọn câu đáp">
       ${q.choices.map((choice, index) => {
         const state = picked == null ? "" : index === q.answer ? "is-right" : index === picked ? "is-wrong" : "is-dim";
         const body = picked == null
-          ? `<span class="choice-text">${blank}<span class="sr-only">Câu đáp ${"ABC"[index]}</span></span>`
+          ? `<span class="choice-text">${blank}<span class="sr-only">Câu đáp ${"ABCD"[index]}</span></span>`
           : `<span class="choice-text"><span lang="en">${escapeHtml(choice)}</span><span class="choice-vi">${escapeHtml(q.choices_vi[index])}</span></span>`;
-        return `<li><button type="button" class="${state}" data-action="pick" data-index="${index}" ${picked != null ? "disabled" : ""}><span class="mono">${"ABC"[index]}</span>${body}</button></li>`;
+        return `<li><button type="button" class="${state}" data-action="pick" data-index="${index}" ${picked != null ? "disabled" : ""}><span class="mono">${"ABCD"[index]}</span>${body}</button></li>`;
       }).join("")}
     </ol>`;
 }
 
-function transcript(item) {
+export function transcript(item) {
   return `
     <div class="transcript">
       <p class="doc-label mono">Transcript</p>

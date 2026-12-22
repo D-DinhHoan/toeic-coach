@@ -1,6 +1,6 @@
 import { ERROR_TAGS, countWords, missingWords } from "./grader.js";
 
-export const QUIZ_TAGS = [...ERROR_TAGS, "insert", "detail", "inference", "purpose", "wh", "yesno", "request", "statement", "choice", "gist", "next", "implied"];
+export const QUIZ_TAGS = [...ERROR_TAGS, "insert", "detail", "inference", "purpose", "wh", "yesno", "request", "statement", "choice", "gist", "next", "implied", "photo"];
 
 const VOCAB_FIELDS = ["id", "word", "pos", "office_vi", "example", "example_vi"];
 const GRAMMAR_FIELDS = ["id", "pattern", "meaning_vi", "example", "example_vi", "trap_vi"];
@@ -126,6 +126,22 @@ export function checkListening(data) {
         if (!tagged(q.tags)) problems.push(`${qa}: tags lạ`);
       });
     });
+  }
+  return problems;
+}
+
+export function checkExam(unit, sizes) {
+  const problems = [...checkListening(unit), ...checkQuestions(unit.part5, "part5"), ...checkPassages(unit.part6, "part6"), ...checkPassages(unit.part7, "part7")];
+  unit.part1.forEach((q, index) => {
+    const at = `part1[${index}]`;
+    if (!q.id?.startsWith("l1-") || q.part !== "part1") problems.push(`${at}: id hoặc part sai`);
+    if (!filled(q.img) || !filled(q.explain_vi) || q.speakers?.length !== 1) problems.push(`${at}: thiếu ảnh, giải thích hoặc người đọc`);
+    if (!distinct(q.choices, 4) || !distinct(q.choices_vi, 4)) problems.push(`${at}: cần 4 câu tả khác nhau kèm bản dịch`);
+    if (![0, 1, 2, 3].includes(q.answer) || !tagged(q.tags)) problems.push(`${at}: answer hoặc tags sai`);
+  });
+  for (const [part, size] of Object.entries(sizes)) {
+    const count = unit[part].reduce((sum, item) => sum + (item.questions?.length || 1), 0);
+    if (count !== size) problems.push(`${part}: có ${count} câu, cần ${size}`);
   }
   return problems;
 }
