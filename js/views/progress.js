@@ -1,6 +1,7 @@
 import { weightForBox, weightForRate } from "../mastery.js";
 import { SCORES, weeklyScores, currentScores, partRates, topTags, boxCounts, studyDays, buildReport } from "../report.js";
-import { TAG_VI } from "./reading.js";
+import { TAG_VI, saveFile } from "./reading.js";
+import { examList } from "./exam.js";
 import { addDays } from "../srs.js";
 import { buildLog, dayStatus, monthSummary, lastMissRun, pace } from "../daylog.js";
 
@@ -136,6 +137,11 @@ export function mountProgress(root, { content, state, today, config, account, pu
             </li>`).join("")}
         </ul>
       </section>
+      <section class="progress-exams" aria-labelledby="exams-title">
+        <div class="section-head"><h2 id="exams-title">Thi thử</h2></div>
+        ${Object.keys(state.exams || {}).length ? examList(state.exams) : `<p class="answer-hint">Chưa thi thử lần nào.</p>`}
+        <a class="secondary" href="#/exam">Mở phiếu trả lời<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
       <section class="progress-tags" aria-labelledby="tags-title">
         <div class="section-head"><h2 id="tags-title">Lỗi hay mắc</h2><span class="mono">Top 5</span></div>
         ${tags.length ? `<ol class="tag-list">${tags.map((t) => `<li><span>${TAG_VI[t.tag] || t.tag}</span><span class="mono">${t.count} lần</span></li>`).join("")}</ol>`
@@ -171,12 +177,7 @@ export function mountProgress(root, { content, state, today, config, account, pu
     }
     if (!event.target.closest('[data-action="export"]')) return;
     const md = buildReport({ attempts: state.attempts, cards: state.cards, content, baseline, goal: config.VOCAB_GOAL, today, days, tagNames: TAG_VI });
-    const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
-    const link = Object.assign(document.createElement("a"), { href: url, download: `bao-cao-toeic-${today}.md` });
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveFile(`bao-cao-toeic-${today}.md`, md);
   };
   root.addEventListener("pointerover", show);
   root.addEventListener("focusin", show);

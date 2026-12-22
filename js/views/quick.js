@@ -132,6 +132,7 @@ export function renderQuick({ deck, content, state, today, config, account }) {
         <p class="readout mono">${escapeHtml(hero.id)} · ${boxText} · wght ${weightForBox(heroBox)} · <b>${dueCount} đến hạn, ${newCount} mới</b></p>
         <p class="meaning">${heroLine(hero)}</p>
         ${nextBlock(pickNext({ deck, cards: state.cards, attempts: state.attempts, content, today, newPerDay: config.NEW_PER_DAY }))}
+        <a class="mono link exam-entry" href="#/exam">Thi thử có tính giờ</a>
       </section>
       <section class="cal" aria-labelledby="cal-title">${calendarHtml(log, today, today.slice(0, 7), today)}</section>
       <section class="words" aria-labelledby="words-title">

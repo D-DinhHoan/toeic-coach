@@ -26,7 +26,7 @@ export function clearLocal(kind) {
 export function loadState(isDemo, today) {
   const config = self.APP_CONFIG;
   if (!isDemo) {
-    return { demo: false, cards: loadLocal("cards"), attempts: loadLocal("attempts"), days: loadLocal("days"), scores: { ...config.BASELINE } };
+    return { demo: false, cards: loadLocal("cards"), attempts: loadLocal("attempts"), days: loadLocal("days"), exams: loadLocal("exams"), scores: { ...config.BASELINE } };
   }
   const cards = Object.fromEntries(Object.entries(DEMO_BOXES).map(([id, box]) => [id, { box, due: today, introduced: "2026-12-01" }]));
   cards["v-invoice"] = { box: 4, due: "2027-01-03", introduced: "2026-12-01", lastReview: today };
@@ -43,5 +43,8 @@ export function loadState(isDemo, today) {
   for (const [back, part, correct] of [[1, "part5", true], [2, "part5", false], [4, "part2", true], [6, "part3", true], [9, "part5", true], [10, "part4", false], [12, "part5", true]]) {
     attempts[`demo-${back}-${part}`] = { itemId: "demo", part, ts: new Date(`${addDays(today, -back)}T09:00:00`).getTime(), correct };
   }
-  return { demo: true, cards, attempts, days, scores: { vocab: 5.4, grammar: 6.5, context: 5.2 } };
+  const numbers = Array.from({ length: 100 }, (_, i) => 101 + i);
+  const at = new Date(`${addDays(today, -4)}T09:00:00`).getTime();
+  const exams = { "x-demo": { source: "sheet", title: "Đề Reading số 1", numbers, answers: numbers.map((n) => (n > 192 ? "-" : n % 5 === 0 ? "B" : "A")).join(""), key: numbers.map((n) => (n % 15 === 0 ? "C" : "A")).join(""), review: {}, words: [], startedAt: at - 4500000, submittedAt: at, device: "laptop" } };
+  return { demo: true, cards, attempts, days, exams, scores: { vocab: 5.4, grammar: 6.5, context: 5.2 } };
 }

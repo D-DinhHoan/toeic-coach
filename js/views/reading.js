@@ -4,6 +4,14 @@ import { buildSet, partStats, makeAttempt, passageAttempts, flatten, translateSt
 export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 export const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
 export const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
+export function saveFile(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 const LETTERS = ["A", "B", "C", "D"];
 export const TAG_VI = {
   voice: "Chủ động / bị động", "disguised-opener": "Đảo ngữ đầu câu", conditional: "Câu điều kiện", causative: "Nhờ, sai khiến",

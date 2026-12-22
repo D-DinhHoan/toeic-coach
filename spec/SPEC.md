@@ -248,6 +248,7 @@ export function nextReview(box, correct, today) {
 - **Ôn lẻ** (luyện từ trộn 3 kiểu: nghe → nghĩa, nghĩa → gõ từ, câu khuyết có nghe), vào từ màn "Hết thẻ"/"Xong" của Ôn thẻ. Chi tiết: [SPEC-drill.md](SPEC-drill.md).
 - `baseline` lưu ở `users/{uid}/meta/baseline`, ghi một lần khi đăng nhập lần đầu, không bao giờ ghi đè.
 - **Tiến độ** (lịch tháng trên Học nhanh, khối Giám sát ở màn Tiến độ, 50 câu kháy). Doc `days/{ngày}` có thêm các trường cộng dồn `reviewed`, `drilled`, `drillMissed` và `cleared`. Chi tiết: [SPEC-tiendo.md](SPEC-tiendo.md).
+- **Thi thử, bước 1: phiếu trả lời có tính giờ** (`#/exam`, `users/{uid}/exams`). Chi tiết: [SPEC-exam.md](SPEC-exam.md).
 - **Thông báo 20:00** (GitHub Actions + FCM, token ở `meta/push`). Mỗi lần nhắc có câu kháy (100 câu) và câu gây tò mò (sắp thuộc, lỗi của bạn, từ nhiều nghĩa, mẹo TOEIC). Chi tiết: [SPEC-push.md](SPEC-push.md), [SPEC-hooks.md](SPEC-hooks.md).
 
 ## Out of Scope (Deferred)

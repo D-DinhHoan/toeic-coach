@@ -11,7 +11,7 @@ const fakeApi = (server, cache) => ({
     getDocsFromCache: async (kind) => snap(cache?.[kind] || {}, true)
   }
 });
-const saved = { cards: { "v-meet": { box: 4 } }, attempts: { a: { ts: 1 } }, days: { "2026-12-21": { reviewed: 3 } } };
+const saved = { cards: { "v-meet": { box: 4 } }, attempts: { a: { ts: 1 } }, days: { "2026-12-21": { reviewed: 3 } }, exams: { "x-1": { title: "Đề 1" } } };
 
 test("loadProgress: đọc từ server, người mới chưa có thẻ vẫn vào được", async () => {
   assert.deepEqual(await loadProgress("u", fakeApi(saved)), saved);

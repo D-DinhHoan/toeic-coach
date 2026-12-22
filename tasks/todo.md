@@ -264,3 +264,29 @@ Spec: `spec/SPEC-drill.md`.
 - [x] `js/hooks.js` chọn từ 4 nguồn: sắp thuộc, lỗi của bạn, từ nhiều nghĩa, mẹo TOEIC (`content/tips.json`, 22 mẹo). Có test.
 - [x] `content/jabs.json` có 100 câu. Thêm chủ đề tương lai đen tối và tiền, công sức bố mẹ.
 - [x] Màn Học nhanh: câu tò mò nằm dưới câu kháy. Thông báo: tiêu đề là câu kháy, nội dung là câu tò mò, bấm vào thì mở đúng thẻ hoặc bài.
+
+## Phase 5: Thi thử (spec/SPEC-exam.md)
+
+### T22: Phiếu trả lời: logic, lưu trữ, ngày đạt ✅
+- **Tiêu chí đạt:**
+  - [x] `js/exam.js`: tạo phiếu, đọc chuỗi đáp án (2 dạng), chấm, phần yếu, báo cáo. Có test.
+  - [x] `users/{uid}/exams` được tải, gộp từ máy lên và lưu. Lịch, Tiến độ và thông báo 20:00 tính lần nộp bài là 1 bài.
+- **Kiểm tra:** `node --test`
+- **File:** `js/exam.js`, `js/daylog.js`, `js/store.js`, `js/app.js`, `js/jabs.js`, `scripts/nudge.mjs`
+- **Cỡ:** M
+
+### T23: Phiếu trả lời: giao diện ✅
+- **Tiêu chí đạt:**
+  - [x] `#/exam`: tạo phiếu, làm có đồng hồ, tải lại trang không mất câu nào, hết giờ tự nộp.
+  - [x] Nhập đáp án, xem kết quả, chữa câu sai, tải báo cáo.
+  - [x] Lối vào ở Học nhanh và Tiến độ. 390px và 1440px không cuộn ngang, console sạch.
+- **Kiểm tra:** Chrome ở 390px, 900px (nửa màn hình cạnh Prep) và 1440px.
+- **Phụ thuộc:** T22
+- **File:** `js/views/exam.js`, `js/views/quick.js`, `js/views/progress.js`, `js/views/calendar.js`, `css/style.css`
+- **Cỡ:** M
+
+### T24: Phòng thi trong app và nửa đề đầu tiên (gồm 3 ảnh Part 1)
+- **Phụ thuộc:** T23. **Cỡ:** L, chia nhỏ khi bắt đầu.
+
+### T25: Đủ đề và 3 nửa đề còn lại
+- **Phụ thuộc:** bạn làm thử nửa đề đầu và góp ý độ khó. **Cỡ:** L

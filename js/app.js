@@ -14,6 +14,7 @@ import { warmUp } from "./grader.js";
 import { translateStats, GRADED_PARTS } from "./practice.js";
 import { mountProgress } from "./views/progress.js";
 import { wireCalendar } from "./views/calendar.js";
+import { mountExam } from "./views/exam.js";
 
 const config = self.APP_CONFIG;
 const view = document.getElementById("view");
@@ -27,7 +28,7 @@ let unmount = null;
 
 function parseRoute() {
   const [route, param, focus] = location.hash.replace(/^#\/?/, "").split("/");
-  return { route: ["quick", "review", "reading", "listening", "progress"].includes(route) ? route : "quick", param, focus };
+  return { route: ["quick", "review", "reading", "listening", "progress", "exam"].includes(route) ? route : "quick", param, focus };
 }
 
 function persist(kind, id, data) {
@@ -48,8 +49,9 @@ function checkCleared() {
   if (account.status !== "loading" && content.deck.length && !state.days[today]?.cleared && !buildSession(content.deck, state.cards, today, config.NEW_PER_DAY).length) noteDay({ cleared: true });
 }
 
-function waitingView(route) {
-  if (account.status === "loading" && route === "review") return `<section class="soon"><p role="status">Đang tải tiến độ của bạn…</p></section>`;
+function waitingView(route, param) {
+  if (route === "exam" && param === "run") return "";
+  if (account.status === "loading" && ["review", "exam"].includes(route)) return `<section class="soon"><p role="status">Đang tải tiến độ của bạn…</p></section>`;
   if (account.status === "failed" && !["reading", "listening"].includes(route)) {
     return `<section class="soon"><h1>Chưa tải được tiến độ</h1>
       <p>Tiến độ của bạn vẫn an toàn trên tài khoản. App tạm khóa Ôn thẻ để không ghi đè lên nó. Kiểm tra mạng rồi tải lại nha. Trong lúc chờ, bạn vẫn làm được Reading và Listening.</p>
@@ -59,7 +61,7 @@ function waitingView(route) {
 }
 
 function reloadIfNewDay() {
-  if (todayIso() === today) return false;
+  if (todayIso() === today || parseRoute().route === "exam") return false;
   location.reload();
   return true;
 }
@@ -68,7 +70,7 @@ function render() {
   const { route, param, focus } = parseRoute();
   unmount?.();
   unmount = null;
-  const waiting = waitingView(route);
+  const waiting = waitingView(route, param);
   document.querySelectorAll(".nav a").forEach((link) => {
     if (link.dataset.route === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -93,6 +95,8 @@ function render() {
     unmount = mountReading(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "listening") {
     unmount = mountListening(view, { part: param, focus, content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
+  } else if (route === "exam") {
+    unmount = mountExam(view, { id: param, exams: state.exams, content, device, demo: state.demo, onSave: (id, exam) => persist("exams", id, exam) });
   } else if (route === "progress") {
     const push = { supported: account.status === "signed-in" && "Notification" in window && "PushManager" in window, on: Boolean(loadLocal("push").on) && globalThis.Notification?.permission === "granted" };
     unmount = mountProgress(view, { content, state, today, config, account, push, onPush: async (on) => {
@@ -101,7 +105,7 @@ function render() {
       return result;
     } });
   }
-  const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent;
+  const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent || (route === "exam" && "Thi thử");
   document.title = route === "quick" || !label ? config.APP_NAME : `${label} · ${config.APP_NAME}`;
 }
 
@@ -131,7 +135,7 @@ async function connectStore() {
       account = { status: "failed", online: navigator.onLine };
       return render();
     }
-    for (const kind of ["cards", "attempts"]) {
+    for (const kind of ["cards", "attempts", "exams"]) {
       for (const [id, data] of Object.entries(loadLocal(kind))) {
         if (!progress[kind][id]) {
           progress[kind][id] = data;
@@ -147,7 +151,7 @@ async function connectStore() {
     }
     clearLocal("days");
     const baseline = await ensureBaseline(user.uid, config.BASELINE).catch(() => config.BASELINE);
-    state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts, days: progress.days, baseline, scores: { ...baseline } };
+    state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts, days: progress.days, exams: progress.exams, baseline, scores: { ...baseline } };
     warmIfPending();
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, Object.keys(progress.days).length), online: navigator.onLine };
     checkCleared();

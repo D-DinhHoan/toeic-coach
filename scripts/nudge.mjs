@@ -29,8 +29,8 @@ for (const user of await db.collection("users").listDocuments()) {
   const pushRef = user.collection("meta").doc("push");
   const devices = Object.entries((await pushRef.get()).data()?.tokens || {});
   if (!devices.length) continue;
-  const [cards, attempts, days] = await Promise.all(["cards", "attempts", "days"].map((kind) => user.collection(kind).get().then(toMap)));
-  const jab = nudgeFor({ cards, attempts, days, deck, today, config, jabs });
+  const [cards, attempts, days, exams] = await Promise.all(["cards", "attempts", "days", "exams"].map((kind) => user.collection(kind).get().then(toMap)));
+  const jab = nudgeFor({ cards, attempts, days, exams, deck, today, config, jabs });
   if (!jab || jab.kind === "done") {
     console.log(`${today}: đạt, bỏ qua`);
     continue;

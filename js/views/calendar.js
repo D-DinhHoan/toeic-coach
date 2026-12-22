@@ -1,6 +1,7 @@
 import { addDays } from "../srs.js";
 import { buildLog, dayInfo, dayStatus, monthSummary } from "../daylog.js";
 import { LESSONS } from "../quick.js";
+import { escapeHtml } from "./reading.js";
 
 const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 const WEEKDAY_VI = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
@@ -18,6 +19,7 @@ function shortLine(d) {
   const answered = Object.values(d.parts).reduce((sum, p) => sum + p.n, 0) + d.graded.n;
   if (answered) parts.push(`${answered} câu`);
   if (d.drilled) parts.push(`${d.drilled} ôn lẻ`);
+  if (d.exams.length) parts.push(`${d.exams.length} thi thử`);
   return parts.join(", ");
 }
 
@@ -33,6 +35,7 @@ function detailView(log, iso, today) {
   const pending = d.attempts - Object.values(d.parts).reduce((sum, p) => sum + p.n, 0) - d.graded.n;
   if (d.graded.n) rows.push(["Dịch, viết", `${d.graded.n} bài · TB ${(d.graded.sum / d.graded.n).toFixed(1)}`]);
   if (pending) rows.push(["Chờ chấm", `${pending} bài`]);
+  for (const x of d.exams) rows.push([`Thi thử: ${escapeHtml(x.title)}`, x.total ? `${x.correct}/${x.total} đúng` : "chờ đáp án"]);
   const missing = status === "open" ? (d.cleared ? "Còn thiếu 1 bài luyện là đạt." : "Còn thẻ chưa ôn hết.") : "";
   return `
     <h3 id="cal-detail-title">${WEEKDAY_VI[weekday(iso)]} ${dmy(iso)} <span class="mono cal-state cal-${status}">${STATUS_VI[status]}</span></h3>

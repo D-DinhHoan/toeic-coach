@@ -1,10 +1,11 @@
 import { addDays } from "./srs.js";
 import { todayIso } from "./state.js";
+import { grade, answered } from "./exam.js";
 
 export const COUNTERS = ["reviewed", "drilled", "drillMissed"];
 const GRADED = ["translate", "writing"];
 const dayOf = (ts) => todayIso(new Date(ts));
-const blank = () => ({ reviewed: null, newWords: 0, drilled: 0, drillMissed: 0, cleared: false, logged: false, parts: {}, graded: { n: 0, sum: 0 }, attempts: 0, touched: 0 });
+const blank = () => ({ reviewed: null, newWords: 0, drilled: 0, drillMissed: 0, cleared: false, logged: false, parts: {}, graded: { n: 0, sum: 0 }, attempts: 0, touched: 0, exams: [] });
 
 export function addToDay(record = {}, delta) {
   const next = { ...record };
@@ -13,7 +14,7 @@ export function addToDay(record = {}, delta) {
   return next;
 }
 
-export function buildLog({ days = {}, attempts = {}, cards = {} }) {
+export function buildLog({ days = {}, attempts = {}, cards = {}, exams = {} }) {
   const byDay = {};
   const at = (iso) => (byDay[iso] ||= blank());
   for (const [iso, rec] of Object.entries(days)) {
@@ -41,7 +42,11 @@ export function buildLog({ days = {}, attempts = {}, cards = {} }) {
     p.n += 1;
     if (a.correct) p.correct += 1;
   }
-  for (const d of Object.values(byDay)) d.activity = (d.reviewed ?? d.touched) + d.newWords + d.drilled + d.attempts;
+  for (const x of Object.values(exams)) {
+    const n = answered(x.answers);
+    if (n) at(dayOf(x.submittedAt)).exams.push({ title: x.title, n, ...(x.key && grade(x)) });
+  }
+  for (const d of Object.values(byDay)) d.activity = (d.reviewed ?? d.touched) + d.newWords + d.drilled + d.attempts + d.exams.reduce((sum, x) => sum + x.n, 0);
   const first = Object.keys(byDay).filter((iso) => byDay[iso].activity > 0).sort()[0] || null;
   return { byDay, first };
 }
@@ -53,7 +58,7 @@ export function dayInfo(log, iso) {
 export function dayStatus(log, iso, today) {
   if (iso > today || !log.first || iso < log.first) return iso === today ? "open" : "empty";
   const d = dayInfo(log, iso);
-  if (d.cleared && d.attempts + d.drilled > 0) return "met";
+  if (d.cleared && d.attempts + d.drilled + d.exams.length > 0) return "met";
   if (iso === today) return "open";
   return d.activity > 0 ? "partial" : "missed";
 }

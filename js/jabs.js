@@ -21,7 +21,7 @@ export function pickJab(jabs, situation, today) {
   return { kind: situation.kind, text: pool[seed % pool.length].replace(/\{(\w+)\}/g, (_, key) => situation[key] ?? "") };
 }
 
-export function nudgeFor({ cards, attempts, days, deck, today, config, jabs, log = buildLog({ days, attempts, cards }) }) {
+export function nudgeFor({ cards, attempts, days, exams, deck, today, config, jabs, log = buildLog({ days, attempts, cards, exams }) }) {
   const left = buildSession(deck, cards, today, config.NEW_PER_DAY).length;
   const rate = pace({ cards, first: log.first, today, examDate: config.EXAM_DATE, goal: config.VOCAB_GOAL });
   return pickJab(jabs, jabSituation({ log, today, left, pace: rate }), today);
