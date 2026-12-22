@@ -79,9 +79,11 @@ export function saveDoc(uid, kind, id, data) {
   setDoc(doc(api.db, "users", uid, kind, id), data).catch(() => {});
 }
 
-export async function loadProgress(uid) {
-  const { collection, getDocs } = api.fs;
-  const [cards, attempts, days] = await Promise.all(["cards", "attempts", "days"].map((kind) => getDocs(collection(api.db, "users", uid, kind))));
+export async function loadProgress(uid, { db, fs } = api) {
+  const { collection, getDocs, getDocsFromCache } = fs;
+  const read = (ref) => getDocs(ref).catch(() => getDocsFromCache(ref));
+  const [cards, attempts, days] = await Promise.all(["cards", "attempts", "days"].map((kind) => read(collection(db, "users", uid, kind))));
+  if (cards.metadata.fromCache && !cards.docs.length) throw new Error("progress-unavailable");
   const toMap = (snap) => Object.fromEntries(snap.docs.map((d) => [d.id, d.data()]));
   return { cards: toMap(cards), attempts: toMap(attempts), days: toMap(days) };
 }

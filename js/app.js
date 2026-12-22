@@ -48,15 +48,34 @@ function checkCleared() {
   if (account.status !== "loading" && content.deck.length && !state.days[today]?.cleared && !buildSession(content.deck, state.cards, today, config.NEW_PER_DAY).length) noteDay({ cleared: true });
 }
 
+function waitingView(route) {
+  if (account.status === "loading" && route === "review") return `<section class="soon"><p role="status">Đang tải tiến độ của bạn…</p></section>`;
+  if (account.status === "failed" && !["reading", "listening"].includes(route)) {
+    return `<section class="soon"><h1>Chưa tải được tiến độ</h1>
+      <p>Tiến độ của bạn vẫn an toàn trên tài khoản. App tạm khóa Ôn thẻ để không ghi đè lên nó. Kiểm tra mạng rồi tải lại nha. Trong lúc chờ, bạn vẫn làm được Reading và Listening.</p>
+      <button type="button" class="secondary" data-action="reload">Tải lại</button></section>`;
+  }
+  return "";
+}
+
+function reloadIfNewDay() {
+  if (todayIso() === today) return false;
+  location.reload();
+  return true;
+}
+
 function render() {
   const { route, param, focus } = parseRoute();
   unmount?.();
   unmount = null;
+  const waiting = waitingView(route);
   document.querySelectorAll(".nav a").forEach((link) => {
     if (link.dataset.route === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  if (route === "quick") {
+  if (waiting) {
+    view.innerHTML = waiting;
+  } else if (route === "quick") {
     view.innerHTML = renderQuick({ deck: content.deck, content, state, today, config, account });
     settleQuick(view);
     wireCalendar(view, { state, today });
@@ -107,7 +126,11 @@ async function connectStore() {
       return render();
     }
     markDay(user.uid, today, device);
-    const progress = await loadProgress(user.uid).catch(() => ({ cards: {}, attempts: {}, days: {} }));
+    const progress = await loadProgress(user.uid).catch(() => null);
+    if (!progress) {
+      account = { status: "failed", online: navigator.onLine };
+      return render();
+    }
     for (const kind of ["cards", "attempts"]) {
       for (const [id, data] of Object.entries(loadLocal(kind))) {
         if (!progress[kind][id]) {
@@ -125,10 +148,10 @@ async function connectStore() {
     clearLocal("days");
     const baseline = await ensureBaseline(user.uid, config.BASELINE).catch(() => config.BASELINE);
     state = { ...loadState(false, today), cards: progress.cards, attempts: progress.attempts, days: progress.days, baseline, scores: { ...baseline } };
-    checkCleared();
     warmIfPending();
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, Object.keys(progress.days).length), online: navigator.onLine };
-    if (!["review", "reading", "listening"].includes(parseRoute().route) || !parseRoute().param) render();
+    checkCleared();
+    if (!["reading", "listening"].includes(parseRoute().route) || !parseRoute().param) render();
   });
 }
 
@@ -143,6 +166,7 @@ view.addEventListener("click", async (event) => {
     }
   }
   if (action === "sign-out") await signOut();
+  if (action === "reload") location.reload();
 });
 
 for (const type of ["online", "offline"]) {
@@ -162,7 +186,8 @@ async function start() {
   render();
   warmIfPending();
   if (account.status === "loading") connectStore();
-  window.addEventListener("hashchange", () => { render(); view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && ![...view.querySelectorAll("textarea")].some((box) => box.value.trim())) reloadIfNewDay(); });
+  window.addEventListener("hashchange", () => { if (reloadIfNewDay()) return; render(); view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
   let resizeTimer;
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => fitCells(view), 150); });
 }

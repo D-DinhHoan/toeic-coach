@@ -21,7 +21,7 @@ Câu kháy chỉ làm bạn cay, chưa cho lý do để mở app ra ngay. Đợt
      - Bấm vào: mở bài luyện đúng dạng `#/<section>/<part>/<tag>`.
   3. **Đố từ nhiều nghĩa:**
      - Điều kiện: từ có `common_vi`. Ưu tiên từ đã học nhưng còn yếu (hộp ≤ 1), sau đó đến từ chưa học.
-     - Câu đố có dạng "Trong công sở, '*decline*' không phải '*giảm*'. Vậy là gì?".
+     - Câu đố có dạng "Trong công sở, '*decline*' không phải '*từ chối*'. Vậy là gì?".
      - Bấm vào: mở `#/review/<id>`. Đáp án nằm ở mặt sau thẻ.
   4. **Mẹo TOEIC giấu nửa sau:**
      - Nguồn: `content/tips.json`, mẹo có thật do Claude viết sẵn, mỗi mẹo gồm câu hỏi `q` và đáp án `a`.
