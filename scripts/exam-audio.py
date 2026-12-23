@@ -30,7 +30,25 @@ kokoro = Kokoro.from_session(session, str(HOME / "models/voices-v1.0.bin"))
 g2p = {k: en.G2P(trf=False, british=b, fallback=espeak.EspeakFallback(british=b)) for k, b in (("a", False), ("b", True))}
 
 
-def spoken(text):
+SAY = {
+    "Achebe": "əʧˈAbA", "Aoki": "ɑˈOki", "Duarte": "dwˈɑɹtA", "Hwang": "hwˈɑŋ", "IT": "ˌItˈi", "Keogh": "kˈiO", "Mateus": "mətˈAəs",
+    "Moreau": "məɹˈO", "Nkemelu": "ənkəmˈɛlu", "Okafor": "Okˈɑfɔɹ", "Osei": "OsˈA", "Pavel": "pˈɑvᵊl", "Pilar": "pilˈɑɹ",
+    "Reyes": "ɹˈAəs", "Tours": "tˈʊɹz", "payroll": "pˈAɹˌOl",
+}
+BRITISH = (("ɑɹ", "ɑ"), ("ɑ", "ɑː"), ("ɔɹ", "ɔː"), ("ʊɹ", "ʊə"), ("O", "Q"))
+DIGITS = "oh one two three four five six seven eight nine".split()
+
+
+def say(word, british):
+    sounds = SAY[word]
+    for us, uk in BRITISH if british else ():
+        sounds = sounds.replace(us, uk)
+    return f"[{word}](/{sounds}/)"
+
+
+def spoken(text, british):
+    text = re.sub(rf"\b({'|'.join(SAY)})\b", lambda m: say(m[1], british), text)
+    text = re.sub(r"\b(\d{3})-(\d{4})\b", lambda m: ", ".join(" ".join(DIGITS[int(d)] for d in part) for part in m.groups()), text)
     text = re.sub(r"(\d):00", r"\1", text)
     text = re.sub(r"(\d):0(\d)", r"\1 oh \2", text)
     return re.sub(r"(\d):(\d\d)", r"\1 \2", text)
@@ -42,7 +60,7 @@ def trim(wave):
 
 
 def speak(text, voice):
-    sounds, _ = g2p[voice[0]](spoken(text))
+    sounds, _ = g2p[voice[0]](spoken(text, voice[0] == "b"))
     wave, _ = kokoro.create(sounds, voice=voice, speed=SPEED, is_phonemes=True)
     wave = trim(wave)
     level = np.sqrt(np.mean(wave[np.abs(wave) > 0.05 * np.abs(wave).max()] ** 2))

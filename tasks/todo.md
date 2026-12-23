@@ -321,12 +321,12 @@ Spec: `spec/SPEC-drill.md`.
 - **Kiểm tra:** `node --test`, chạy trọn 4 đề ở 1440px và đủ đề 7 + 8, Đề 5, Đề 6 ở 390px trên Chrome (tua nhanh Listening).
 - **Phụ thuộc:** T26. **Cỡ:** L
 
-### T30: Giọng thi tự nhiên và chọn được, Enter qua câu, đồng hồ Listening
+### T30: Giọng thi tự nhiên và chọn được, Enter qua câu, đồng hồ Listening ✅
 - **Tiêu chí đạt:**
   - [x] 4 giọng thu sẵn, mỗi giọng đủ mọi câu nghe của 8 đề và mọi cặp Đủ đề, có test canh. Mất file thì dùng giọng của máy.
   - [x] Chọn giọng nữ và giọng nam ở phòng chờ, nghe mẫu ngay, app nhớ lựa chọn.
   - [x] Chữ A, B, C, D đọc đúng và không cụt ở cả 4 giọng.
-  - [ ] Whisper nghe lại toàn bộ và đối chiếu với đề, câu nào lệch thì kiểm tra lại.
+  - [x] Whisper nghe lại toàn bộ và đối chiếu với đề, câu nào lệch thì kiểm tra lại.
   - [x] Enter và nút Câu tiếp bỏ khoảng chờ khi đã chọn xong. Chưa chọn thì không lỡ tay bỏ mất bài đang nghe.
   - [x] Đồng hồ còn lại của Listening và số giây chờ của từng câu.
 - **Kiểm tra:** `node --test`, Chrome ở 390px và 1440px với tiếng thật.
