@@ -27,6 +27,8 @@ export const loadSettings = () => ({ voiceW: "", voiceM: "", rate: 1, ...loadLoc
 export const picks = (settings) => ({ W: settings.voiceW, M: settings.voiceM });
 export const voices = () => (synth ? englishVoices(synth.getVoices()) : []);
 
+export const voiceOptions = (chosen) => voices().map((v) => `<option value="${escapeHtml(v.name)}" ${v.name === chosen ? "selected" : ""}>${escapeHtml(v.name.split(" - ")[0])} · ${escapeHtml(v.lang)}${v.localService ? "" : " · cần mạng"}</option>`).join("");
+
 function speedButtons(rate) {
   return `<div class="speed" role="group" aria-label="Tốc độ đọc">${RATES.map((r) =>
     `<button type="button" class="mono" data-action="rate" data-rate="${r}" aria-pressed="${r === rate}">${r}×</button>`).join("")}</div>`;
@@ -39,7 +41,7 @@ function castLine(cast) {
 function settingsBlock(settings) {
   if (!synth) return `<section class="voice-settings"><p class="answer-hint">Trình duyệt này không có giọng đọc. Mở app bằng Chrome nha.</p></section>`;
   const list = voices();
-  const options = (chosen) => `<option value="">Tự chọn</option>${list.map((v) => `<option value="${escapeHtml(v.name)}" ${v.name === chosen ? "selected" : ""}>${escapeHtml(v.name.split(" - ")[0])} · ${escapeHtml(v.lang)}${v.localService ? "" : " · cần mạng"}</option>`).join("")}`;
+  const options = (chosen) => `<option value="">Tự chọn</option>${voiceOptions(chosen)}`;
   return `
     <section class="voice-settings" aria-labelledby="voice-title">
       <h2 id="voice-title" class="settings-title">Giọng đọc</h2>

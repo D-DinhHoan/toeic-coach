@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { UNIT, UNITS, READING_MINUTES, LISTENING, examItems, examScript, fullPair, newRoomDraft, submitDraft, grade, weakSpots, previous, examReport, partOf, setAt } from "../js/exam.js";
+import { UNIT, UNITS, READING_MINUTES, LISTENING, LISTENING_END, SOUND_CHECK, STUDIO, skipTo, examItems, examScript, fullPair, newRoomDraft, submitDraft, grade, weakSpots, previous, examReport, partOf, setAt } from "../js/exam.js";
 import { checkExam } from "../js/content.js";
+import { clipKey, readPack } from "../js/speech.js";
 
 const path = (name) => new URL(`../${name}`, import.meta.url);
 const read = (name) => JSON.parse(readFileSync(path(name), "utf8"));
@@ -61,6 +62,34 @@ test("đáp án đúng rải đều A đến D", () => {
     for (const n of [0, 1, 2, 3]) {
       const share = four.filter((q) => q.answer === n).length / four.length;
       assert.ok(share >= 0.15 && share <= 0.35, `${"ABCD"[n]} ${share}`);
+    }
+  }
+});
+
+test("Enter: chưa chọn thì phải nghe hết, chọn đủ thì qua bài sau, phần câu hỏi thì qua câu kế", () => {
+  const pair = items.find((x) => x.part === "part2");
+  const two = examScript(pair);
+  assert.equal(skipTo(two, 1, 1, false), null);
+  assert.equal(skipTo(two, two.length - 1, 1, false), null);
+  assert.equal(skipTo(two, two.length - 1, 1, true), two.length);
+  assert.equal(skipTo(two, 1, 0, false), two.length);
+  const talk = items.find((x) => x.part === "part3");
+  const lines = examScript(talk);
+  const heard = talk.questions.map((q) => lines.findIndex((l) => l.n === q.n));
+  assert.equal(skipTo(lines, heard[0] - 1, 2, false), null);
+  assert.equal(skipTo(lines, heard[0], 3, false), heard[1]);
+  assert.equal(skipTo(lines, heard[1] + 1, 2, true), heard[2]);
+  assert.equal(skipTo(lines, heard[2], 1, true), lines.length);
+});
+
+test("tiếng thu sẵn: mỗi giọng đủ mọi câu của từng đề và mọi cặp Đủ đề", () => {
+  const papers = units.map((u) => u.data);
+  for (const gender of ["W", "M"]) {
+    for (const voice of Object.keys(STUDIO[gender])) {
+      const clips = new Map(["say", ...UNITS.map((u) => u.id)].flatMap((name) => readPack(readFileSync(path(`content/exams/audio/${voice}/${name}.bin`)))));
+      const check = (lines) => lines.filter((l) => l.speaker[0] === gender).forEach((l) => assert.ok(clips.get(clipKey(l))?.size > 1500, `${voice} ${clipKey(l)}`));
+      check([...SOUND_CHECK, ...LISTENING_END]);
+      papers.forEach((a, i) => papers.slice(i).forEach((b) => check(examItems(...new Set([a, b])).filter((x) => LISTENING.includes(x.part)).flatMap(examScript))));
     }
   }
 });

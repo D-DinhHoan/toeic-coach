@@ -49,7 +49,7 @@ GitHub Pages (https, miễn phí)  ──  web app tĩnh + content JSON
   - Trên điện thoại, hoặc khi laptop chưa bật Ollama: bài làm có trạng thái `pending`.
   - Lần sau mở app trên laptop sẽ thấy "N bài chờ chấm"; bấm một nút là chấm hết.
 - **Nội dung học:** file JSON trong `content/`, do Claude soạn, version trong git, được service worker cache để dùng offline. AI local **chỉ chấm**, không sinh đề.
-- **Âm thanh Listening:** Web Speech API (`speechSynthesis`), chọn giọng và tốc độ. Mặc định ưu tiên giọng Anh-Anh có sẵn trong máy.
+- **Âm thanh Listening:** Web Speech API (`speechSynthesis`), chọn giọng và tốc độ. Mặc định ưu tiên giọng Anh-Anh có sẵn trong máy. Riêng đề thi thử dùng tiếng thu sẵn, xem `SPEC-exam.md`.
   - Trên điện thoại, giọng Android hoặc iOS có sẵn trong máy chạy được offline.
 - **Lịch ôn thẻ:** Leitner 6 hộp, khoảng cách ôn [1, 2, 4, 7, 15, 30] ngày.
   - Đúng thì lên hộp, sai thì về hộp 1.

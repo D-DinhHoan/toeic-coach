@@ -50,22 +50,57 @@ export function scriptFor(item) {
   ];
 }
 
-export function play(lines, cast, rate, { onLine = () => {}, onEnd = () => {}, onError = () => {} } = {}) {
+export const clipKey = (line) => `${line.speaker}|${line.text}`;
+
+export function readPack(buffer) {
+  const bytes = new Uint8Array(buffer);
+  const head = bytes.indexOf(10);
+  const index = JSON.parse(new TextDecoder().decode(bytes.subarray(0, head)));
+  return Object.entries(index).map(([key, [start, size]]) => [key, new Blob([bytes.subarray(head + 1 + start, head + 1 + start + size)], { type: "audio/mpeg" })]);
+}
+
+const CLIP_BYTES_PER_MS = 6;
+export const lineMs = (line, clips) => (clips?.get(clipKey(line))?.size / CLIP_BYTES_PER_MS || line.text.length * 70) + line.pause;
+
+export function play(lines, cast, rate, { onLine = () => {}, onRest = () => {}, onEnd = () => {}, onError = () => {} } = {}) {
   const synth = globalThis.speechSynthesis;
   let stopped = false;
   let timer;
   let current;
+  let audio;
+  let url;
   const step = (index) => {
     if (stopped) return;
+    URL.revokeObjectURL(url);
     if (index >= lines.length) return onEnd();
     const line = lines[index];
     const role = cast[line.speaker] || {};
+    const clip = role.clips?.get(clipKey(line));
+    const rest = () => {
+      if (stopped) return;
+      timer = setTimeout(() => step(index + 1), line.pause / rate);
+      onRest(index);
+    };
+    if (clip) {
+      url = URL.createObjectURL(clip);
+      audio ||= new Audio();
+      audio.src = url;
+      audio.playbackRate = rate;
+      audio.onended = rest;
+      onLine(index);
+      audio.play().catch((error) => {
+        if (stopped) return;
+        stopped = true;
+        onError(error.name === "NotAllowedError" ? "not-allowed" : "audio");
+      });
+      return;
+    }
     current = new SpeechSynthesisUtterance(line.text);
     current.lang = role.voice?.lang || "en-US";
     if (role.voice) current.voice = role.voice;
     current.pitch = role.pitch ?? 1;
     current.rate = rate;
-    current.onend = () => { if (!stopped) timer = setTimeout(() => step(index + 1), line.pause / rate); };
+    current.onend = rest;
     current.onerror = (event) => {
       if (stopped || ["interrupted", "canceled"].includes(event.error)) return;
       stopped = true;
@@ -74,11 +109,13 @@ export function play(lines, cast, rate, { onLine = () => {}, onEnd = () => {}, o
     onLine(index);
     synth.speak(current);
   };
-  synth.cancel();
+  synth?.cancel();
   step(0);
   return () => {
     stopped = true;
     clearTimeout(timer);
-    synth.cancel();
+    audio?.pause();
+    URL.revokeObjectURL(url);
+    synth?.cancel();
   };
 }

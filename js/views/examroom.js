@@ -1,18 +1,30 @@
-import { LISTENING, PACE, READING_MINUTES, clock, examItems, examScript, partTitle, setAt } from "../exam.js";
-import { castVoices, play } from "../speech.js";
+import { LISTENING, LISTENING_END, PACE, READING_MINUTES, SOUND_CHECK, STUDIO, clock, examItems, examScript, partTitle, setAt, skipTo } from "../exam.js";
+import { castVoices, clipKey, lineMs, play, readPack } from "../speech.js";
+import { saveLocal } from "../state.js";
 import { weightForRate } from "../mastery.js";
 import { arrow, choiceList, docText, escapeHtml, paragraphs, rich, sentence } from "./reading.js";
-import { ERROR_VI, LABEL_VI, loadSettings, part2Choices, picks, transcript, voices } from "./listening.js";
+import { ERROR_VI, LABEL_VI, loadSettings, part2Choices, transcript, voiceOptions, voices } from "./listening.js";
 
 const WARN = [10, 1];
+const ANSWER_MS = 5000;
 const LETTERS = ["A", "B", "C", "D"];
 const synth = globalThis.speechSynthesis;
 const papers = new Map();
+const packs = new Map();
+const studio = { W: null, M: null };
+const examVoice = (gender) => loadSettings()[`exam${gender}`] || Object.keys(STUDIO[gender])[0];
+const devicePick = (gender) => (STUDIO[gender][examVoice(gender)] ? loadSettings()[`voice${gender}`] : examVoice(gender));
+const canSpeak = (lines) => voices().length > 0 || lines.every((line) => studio[line.speaker[0]]?.has(clipKey(line)));
+const lineTime = (line) => lineMs(line, studio[line.speaker[0]]);
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 function speak(lines, speakers, on = {}) {
-  if (voices().length) return play(lines, castVoices(new Set(["M", ...speakers]), synth.getVoices(), picks(loadSettings())), 1, on);
-  on.onError?.("no-voice");
-  return () => {};
+  if (!canSpeak(lines)) {
+    on.onError?.("no-voice");
+    return () => {};
+  }
+  const cast = castVoices(new Set(["M", ...speakers]), synth?.getVoices() || [], { W: devicePick("W"), M: devicePick("M") });
+  Object.entries(cast).forEach(([speaker, role]) => { role.clips = studio[speaker[0]]; });
+  return play(lines, cast, 1, on);
 }
 const photo = (img) => `content/exams/img/${img}`;
 const rangeText = (questions) => (questions.length > 1 ? `${questions[0].n}–${questions.at(-1).n}` : `${questions[0].n}`);
@@ -22,6 +34,19 @@ export async function loadPaper(units) {
   const key = String(units);
   if (!papers.has(key)) papers.set(key, examItems(...await Promise.all(units.map(async (id) => (await fetch(`content/exams/${id}.json`)).json()))));
   return papers.get(key);
+}
+
+function loadPack(name) {
+  if (!packs.has(name)) packs.set(name, fetch(`content/exams/audio/${name}.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then(readPack));
+  return packs.get(name).catch((error) => { packs.delete(name); throw error; });
+}
+
+export function loadVoices(units) {
+  return Promise.all(["W", "M"].map(async (gender) => {
+    const voice = examVoice(gender);
+    const own = STUDIO[gender][voice] && await Promise.all(["say", ...units].map((name) => loadPack(`${voice}/${name}`))).catch(() => null);
+    if (voice === examVoice(gender)) studio[gender] = own ? new Map(own.flat()) : null;
+  }));
 }
 
 export function askTwice(button, text) {
@@ -60,11 +85,18 @@ export function mountLobby(root, { title, units, intro, last, onStart }) {
       <h1 id="lobby-title" class="word" style="--w:${weightForRate(last?.correct, last?.total)};--len:${title.length};--wd:100">${title}</h1>
       <p>${intro} Ngồi chỗ yên tĩnh, đeo tai nghe rồi làm một mạch.</p>
       <dl class="lobby-parts">
-        <div><dt>Listening</dt><dd class="mono">${50 * size} câu, khoảng ${20 * size} phút</dd><dd>Mỗi bài phát đúng một lần rồi tự qua bài sau. Không dừng, không tua lại được.</dd></div>
+        <div><dt>Listening</dt><dd class="mono">${50 * size} câu, khoảng ${20 * size} phút</dd><dd>Mỗi bài phát đúng một lần, không dừng, không tua lại. Chọn xong thì bấm Enter để qua câu tiếp, khỏi đợi.</dd></div>
         <div><dt>Reading</dt><dd class="mono">${50 * size} câu, ${clock(READING_MINUTES * size * 60000)}</dd><dd>Đồng hồ chạy ngay khi hết Listening. Chuyển qua lại giữa các câu thoải mái, hết giờ thì tự nộp.</dd></div>
       </dl>
+      <fieldset class="lobby-voices">
+        <legend>Giọng đọc</legend>
+        <label class="field-label mono" for="exam-w">Giọng nữ</label>
+        <select id="exam-w" class="voice-pick" data-gender="W"></select>
+        <label class="field-label mono" for="exam-m">Giọng nam và người dẫn</label>
+        <select id="exam-m" class="voice-pick" data-gender="M"></select>
+      </fieldset>
       <div class="exam-actions">
-        <button type="button" class="secondary" data-act="sound">Thử loa${icon("play")}</button>
+        <button type="button" class="secondary" data-act="sound" disabled>Nghe thử cả hai${icon("play")}</button>
         <button type="button" class="primary" data-act="start" disabled>Đang tải đề…</button>
       </div>
       <p class="answer-hint" role="status"></p>
@@ -72,9 +104,16 @@ export function mountLobby(root, { title, units, intro, last, onStart }) {
   const start = root.querySelector('[data-act="start"]');
   const sound = root.querySelector('[data-act="sound"]');
   const note = root.querySelector('[role="status"]');
+  const canListen = () => canSpeak(items.filter(isListening).flatMap(examScript));
   const sync = () => {
+    root.querySelectorAll(".voice-pick").forEach((select) => {
+      const { gender } = select.dataset;
+      select.innerHTML = `<optgroup label="Thu sẵn">${Object.entries(STUDIO[gender]).map(([id, name]) => `<option value="${id}">${name}</option>`).join("")}</optgroup>${voices().length ? `<optgroup label="Giọng của máy">${voiceOptions()}</optgroup>` : ""}`;
+      select.value = examVoice(gender);
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+    });
     if (!items) return;
-    const mute = !voices().length;
+    const mute = !canListen();
     start.disabled = false;
     start.innerHTML = `${mute ? "Chỉ làm Reading" : "Vào thi"}${arrow}`;
     sound.disabled = mute;
@@ -83,7 +122,7 @@ export function mountLobby(root, { title, units, intro, last, onStart }) {
   async function load() {
     start.disabled = true;
     try {
-      const loaded = await loadPaper(units);
+      const [loaded] = await Promise.all([loadPaper(units), loadVoices(units)]);
       await Promise.all(loaded.filter((x) => x.part === "part1").map(({ item }) => Object.assign(new Image(), { src: photo(item.img) }).decode()));
       items = loaded;
       if (alive) sync();
@@ -94,23 +133,39 @@ export function mountLobby(root, { title, units, intro, last, onStart }) {
       start.textContent = "Tải lại đề";
     }
   }
+  function sample(lines) {
+    quiet();
+    const missing = ["W", "M"].filter((g) => STUDIO[g][examVoice(g)] && !studio[g]);
+    note.textContent = missing.length ? "Chưa tải được giọng thu sẵn nên tạm dùng giọng của máy. Có mạng thì chọn lại nha." : "Đang đọc thử đúng giọng của bài thi.";
+    quiet = speak(lines, ["W"], { onEnd: () => { note.textContent = ""; }, onError: (error) => { note.textContent = ERROR_VI[error] || "Không phát được âm thanh."; } });
+  }
+  const onChange = async (event) => {
+    const { gender } = event.target.dataset;
+    saveLocal("settings", { ...loadSettings(), [`exam${gender}`]: event.target.value });
+    quiet();
+    start.disabled = sound.disabled = true;
+    note.textContent = "Đang tải giọng…";
+    await loadVoices(units);
+    if (!alive) return;
+    sync();
+    sample(SOUND_CHECK.filter((line) => line.speaker === gender));
+  };
   const onClick = (event) => {
     const act = event.target.closest("[data-act]")?.dataset.act;
-    if (act === "sound") {
-      quiet();
-      note.textContent = "Đang đọc thử. Nghe chưa rõ thì chỉnh âm lượng hoặc đổi giọng ở trang Listening.";
-      quiet = speak([{ speaker: "W", text: "This is a sound check. Can you hear me clearly?", pause: 400 }, { speaker: "M", text: "Yes, I can hear you very well.", pause: 0 }], ["W"], { onError: (error) => { note.textContent = ERROR_VI[error] || "Không phát được âm thanh."; } });
-    }
+    if (act === "sound") sample(SOUND_CHECK);
     if (act === "start" && !items) load();
-    else if (act === "start") onStart(items, { readingOnly: !voices().length });
+    else if (act === "start") onStart(items, { readingOnly: !canListen() });
   };
   root.addEventListener("click", onClick);
+  root.addEventListener("change", onChange);
   synth?.addEventListener("voiceschanged", sync);
+  sync();
   load();
   return () => {
     alive = false;
     quiet();
     root.removeEventListener("click", onClick);
+    root.removeEventListener("change", onChange);
     synth?.removeEventListener("voiceschanged", sync);
   };
 }
@@ -140,6 +195,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
   let shown = null;
   let quiet = () => {};
   let stopClock = () => {};
+  let turn = null;
   let watchdog;
   let lock;
   const $ = (selector) => root.querySelector(selector);
@@ -150,7 +206,9 @@ export function mountRoom(root, { draft, save, submit, drop }) {
 
   function message(text, buttons) {
     quiet();
+    stopClock();
     clearTimeout(watchdog);
+    turn = null;
     shown = null;
     root.innerHTML = `<section class="soon exam-gate"><h1 class="answer-title">${escapeHtml(draft.title)}</h1><p role="status">${text}</p><div class="exam-actions">${buttons}</div></section>`;
   }
@@ -158,7 +216,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
   function counts() {
     const [n, total] = [chosen(), phase().length];
     const send = $('[data-act="submit"]');
-    $(".exam-count").textContent = `Đã chọn ${n}/${total}`;
+    $(".exam-count").textContent = `Chọn ${n}/${total}`;
     if (!draft.endsAt) return;
     $(".exam-bar .track").style.setProperty("--p", n / total);
     send.textContent = "Nộp bài";
@@ -184,9 +242,10 @@ export function mountRoom(root, { draft, save, submit, drop }) {
       <section class="exam-run exam-room${reading ? " is-reading" : ""}" aria-labelledby="run-title">
         <h1 id="run-title" class="sr-only">${escapeHtml(draft.title)}, phần ${reading ? "Reading" : "Listening"}</h1>
         <div class="exam-bar">
-          <span class="exam-clock" ${reading ? `role="timer" aria-label="Thời gian còn lại"` : ""}></span>
+          <span class="exam-clock" role="timer" aria-label="Thời gian còn lại"></span>
           <span class="mono exam-count"></span>
-          ${reading ? `<button type="button" class="primary" data-act="submit">Nộp bài</button>` : `<span class="mono exam-now" role="status"></span>`}
+          ${reading ? `<button type="button" class="primary" data-act="submit">Nộp bài</button>` : `<span class="mono exam-now" role="status"></span>
+          <button type="button" class="primary exam-next" data-act="next" disabled><span></span><b class="mono" aria-hidden="true"></b><span class="key">Enter</span></button>`}
           <div class="track"><span class="fill"></span></div>
           ${reading ? `<p class="sr-only" role="status"></p>` : ""}
         </div>
@@ -212,7 +271,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
             ${answerButtons(q, value(q.n))}
           </section>`).join("")}
         ${reading ? `<div class="exam-steps"><button type="button" class="secondary" data-step="-1" ${draft.cur === list[0] ? "disabled" : ""}>Câu trước</button><button type="button" class="secondary" data-step="1" ${draft.cur === list.at(-1) ? "disabled" : ""}>Câu tiếp${arrow}</button></div>` : ""}
-        <p class="answer-hint key-hint mono">${reading ? "Phím A–D để chọn, ← → để chuyển câu" : entry.questions.length > 1 ? "Phím A–D để chọn, ↑ ↓ để đổi câu" : `Phím A–${LETTERS[entry.questions[0].choices.length - 1]} để chọn`}</p>
+        <p class="answer-hint key-hint mono">${reading ? "Phím A–D để chọn, ← → để chuyển câu" : entry.questions.length > 1 ? "Phím A–D để chọn, ↑ ↓ để đổi câu, Enter để qua câu tiếp" : `Phím A–${LETTERS[entry.questions[0].choices.length - 1]} để chọn, Enter để qua câu tiếp`}</p>
         <button type="button" class="link exam-drop" data-act="drop">Bỏ bài này</button>
       </div>`;
     mark();
@@ -250,6 +309,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
     const following = !draft.endsAt && shown.questions.find((x) => x.n === n + 1);
     save(draft);
     counts();
+    syncNext();
     if (following) go(n + 1);
     else mark();
     return true;
@@ -263,6 +323,32 @@ export function mountRoom(root, { draft, save, submit, drop }) {
       <button type="button" class="link exam-drop" data-act="drop">Bỏ bài này</button>`);
   }
 
+  const target = () => skipTo(turn.lines, turn.at, turn.entry.questions.filter((q) => value(q.n) === "-").length, turn.resting);
+
+  function syncNext() {
+    if (!turn) return;
+    const next = $(".exam-next");
+    next.disabled = target() === null;
+    next.classList.toggle("is-resting", turn.resting);
+    next.style.setProperty("--rest", `${turn.lines[turn.at].pause}ms`);
+  }
+
+  function tick() {
+    const left = turn.due - Date.now();
+    $(".exam-clock").textContent = clock(left);
+    $(".exam-next b").textContent = turn.resting ? Math.max(0, Math.ceil((left - turn.after) / 1000)) : "";
+  }
+
+  function next() {
+    const to = turn && target();
+    if (to === null) return;
+    quiet();
+    clearTimeout(watchdog);
+    if (to === turn.lines.length) return turn.finish();
+    go(turn.lines[to].n);
+    turn.run(to);
+  }
+
   function listen(entry) {
     draft.cur = entry.questions[0].n;
     draft.heard = true;
@@ -273,34 +359,52 @@ export function mountRoom(root, { draft, save, submit, drop }) {
     const lines = examScript(entry);
     const first = entry.questions[0].n;
     const total = phase().length;
+    const rest = items.slice(items.indexOf(entry) + 1).filter(isListening);
+    const later = rest.flatMap(examScript).reduce((sum, line) => sum + lineTime(line), 0);
     const fail = (error) => { if (alive) resume(ERROR_VI[error] || "Âm thanh bị ngắt giữa chừng. Kiểm tra loa rồi nghe tiếp nha."); };
-    $(".exam-clock").textContent = `${rangeText(entry.questions)}/${total}`;
+    $(".exam-next span").textContent = rest.length ? "Câu tiếp" : "Qua Reading";
     $(".exam-bar .track").style.setProperty("--p", (first - 1) / total);
-    quiet = speak(lines, entry.item.speakers, {
-      onLine: (i) => {
+    const follow = (i, silent) => {
+      const after = lines.slice(i + 1).reduce((sum, line) => sum + lineTime(line), later);
+      Object.assign(turn, { at: i, resting: silent && lines[i].pause >= ANSWER_MS, after, due: Date.now() + after + (silent ? lines[i].pause : lineTime(lines[i])) });
+      syncNext();
+      tick();
+    };
+    const finish = () => {
+      clearTimeout(watchdog);
+      if (rest.length) listen(rest[0]);
+      else read(true);
+    };
+    const run = (from) => { quiet = speak(lines.slice(from), entry.item.speakers, {
+      onLine: (k) => {
+        const i = from + k;
         clearTimeout(watchdog);
         watchdog = setTimeout(fail, lines[i].text.length * 130 + lines[i].pause + 12000);
         $(".exam-number")?.style.setProperty("--w", 100 + Math.round((i / (lines.length - 1)) * 800));
-        $(".exam-now").textContent = lines[i].n ? `Trả lời câu ${lines[i].n}` : partTitle(entry.part);
+        follow(i, false);
+        $(".exam-now").textContent = lines[i].n ? `Trả lời ${lines[i].n}` : `Câu ${rangeText(entry.questions)}`;
         root.querySelectorAll(".exam-q").forEach((el) => el.classList.toggle("is-asked", Number(el.dataset.n) === lines[i].n));
       },
-      onEnd: () => {
-        clearTimeout(watchdog);
-        const next = items[items.indexOf(entry) + 1];
-        if (isListening(next)) listen(next);
-        else read(true);
-      },
+      onRest: (k) => follow(from + k, true),
+      onEnd: finish,
       onError: fail
-    });
+    }); };
+    turn = { entry, lines, run, finish };
+    stopClock();
+    const timer = setInterval(tick, 250);
+    stopClock = () => clearInterval(timer);
+    run(0);
   }
 
   function read(fresh) {
+    stopClock();
+    turn = null;
     lock?.release();
     if (fresh) {
       draft.endsAt = Date.now() + READING_MINUTES * draft.units.length * 60000;
       draft.cur = items.find((x) => !isListening(x)).questions[0].n;
       save(draft);
-      quiet = speak([{ speaker: "M", text: "This is the end of the Listening test. Turn to Part 5.", pause: 0 }], []);
+      quiet = speak(LISTENING_END, []);
     }
     frame();
     paint(items[at(draft.cur)]);
@@ -315,7 +419,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
   async function open() {
     message("Đang tải đề…", "");
     try {
-      items = await loadPaper(draft.units);
+      [items] = await Promise.all([loadPaper(draft.units), draft.endsAt || loadVoices(draft.units)]);
     } catch {
       if (alive) message("Chưa tải được đề. Câu đã chọn vẫn còn trên máy. Kiểm tra mạng rồi thử lại nha.", `<button type="button" class="primary" data-act="open">Tải lại đề</button>`);
       return;
@@ -333,6 +437,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
     if (letter) pick(Number(n), letter);
     if (jump) go(Number(jump), true);
     if (step) go(draft.cur + Number(step), true);
+    if (act === "next") next();
     if (act === "open") open();
     if (act === "resume") { draft.interrupted = true; listen(items[at(draft.cur)]); }
     if (act === "skip") { draft.interrupted = true; read(true); }
@@ -341,6 +446,12 @@ export function mountRoom(root, { draft, save, submit, drop }) {
   };
   const onKey = (event) => {
     if (!shown || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "Enter") {
+      if (!turn || event.target.closest("button:not([aria-pressed=true])")) return;
+      event.preventDefault();
+      if (!event.repeat) next();
+      return;
+    }
     const move = (draft.endsAt ? { ArrowRight: 1, ArrowLeft: -1 } : { ArrowDown: 1, ArrowUp: -1 })[event.key];
     if (move && (draft.endsAt || shown.questions.some((q) => q.n === draft.cur + move))) go(draft.cur + move, true);
     else if (!/^[a-d]$/i.test(event.key) || !pick(draft.cur, event.key.toUpperCase())) return;
@@ -371,6 +482,7 @@ export function mountReview(box, { exam, items }) {
   let list = missed.length ? missed : all;
   let at = 0;
   let quiet = null;
+  loadVoices(exam.units);
 
   function body({ q, entry: { item, part, questions } }, picked) {
     const choices = choiceList(q, picked);

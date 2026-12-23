@@ -18,7 +18,7 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
 
 ## Giả định
 1. Đề trong app do Claude tự soạn theo cấu trúc TOEIC. Độ khó chỉ gần giống đề thật.
-2. Listening dùng giọng đọc của máy như màn Listening hiện tại, ưu tiên giọng Anh-Anh.
+2. Listening dùng tiếng thu sẵn (từ v46), tạo bằng model Kokoro-82M (Apache 2.0) trên laptop. Không tải được thì dùng giọng của máy.
 3. Một bài thi làm trọn trên một máy. Bài đang làm dở không chuyển sang máy khác.
 4. Đề Prep hoặc sách thì bạn mở ở cửa sổ bên cạnh hoặc trên giấy. App chỉ giữ phiếu trả lời.
 
@@ -50,16 +50,21 @@ Làm đề dài dưới áp lực giờ thật ngay trong app, rồi biết mìn
 - Đợt hai (v45) thêm **Đề 5–8** cùng khuôn, tổng cộng 8 nửa đề: ví dụ 2 đủ đề và 4 nửa đề, khoảng hai tháng.
 
 **Lúc thi.**
-- **Trước khi bắt đầu:** màn chờ ghi số câu, thời gian, nút thử loa. Không có giọng tiếng Anh thì chỉ cho làm phần Reading.
+- **Trước khi bắt đầu:** màn chờ ghi số câu, thời gian và ô **Giọng đọc**: một giọng nữ, một giọng nam (kiêm người dẫn), chọn giọng thu sẵn hoặc giọng của máy. Đổi giọng là nghe mẫu ngay, app nhớ cho lần sau. Không có tiếng thu sẵn và máy cũng không có giọng tiếng Anh thì chỉ cho làm phần Reading.
 - **Listening:** chạy theo audio, tốc độ 1×.
+  - Có 4 giọng thu sẵn: Nữ Mỹ, Nữ Anh, Nam Mỹ, Nam Anh. Mỗi giọng một thư mục trong `content/exams/audio/`, mỗi đề một file, thêm `say.bin` cho lời người dẫn. Bài có hai người cùng giới thì vai thứ hai lấy giọng còn lại.
+  - Chữ A, B, C, D trước đáp án là 16 đoạn riêng trong `scripts/letters/`, cắt từ câu nói trọn vẹn. Không để model đọc chữ cái một mình vì hay sai âm và cụt.
+  - Soạn hoặc sửa đề xong thì chạy lại `scripts/exam-audio.py`. Test báo lỗi nếu còn câu nào thiếu tiếng.
   - Mỗi bài phát **một lần**, không tua, không dừng, tự chuyển bài.
+  - **Câu tiếp (Enter):** đã chọn đủ câu của bài thì qua bài sau ngay. Còn câu trống thì phải nghe hết bài. Tới phần đọc câu hỏi của Part 3–4 thì Enter qua câu hỏi kế.
+  - **Đồng hồ:** thời gian còn lại của cả phần Listening, giảm theo khi bạn qua câu sớm. Trong lúc chờ trả lời, nút Câu tiếp đếm ngược số giây còn lại.
   - Part 1 hiện ảnh và chữ A–D, 4 câu mô tả chỉ nghe, chờ 5 giây.
   - Part 2 chỉ hiện chữ A, B, C và chờ 5 giây sau mỗi câu.
   - Part 3 và 4 hiện câu hỏi cùng 4 đáp án, đọc từng câu hỏi rồi chờ 8 giây.
 - **Reading:** đồng hồ đếm ngược **37 phút 30 giây** (nửa đề) hoặc **75 phút** (đủ đề). Qua lại giữa các câu tự do. Báo khi còn 10 phút và 1 phút. Hết giờ thì tự nộp.
 - **Không hiện** đúng sai, giải thích hay bản dịch cho tới khi nộp.
 - **Dải số câu** cho thấy câu nào đã chọn, câu nào còn trống, bấm để nhảy tới (Reading). Nộp khi còn câu trống thì hỏi lại một lần.
-- **Phím tắt:** `A`–`D` để chọn, `←` `→` để chuyển câu ở Reading, `↑` `↓` để đổi câu trong một bài Part 3–4.
+- **Phím tắt:** `A`–`D` để chọn, `←` `→` để chuyển câu ở Reading, `↑` `↓` để đổi câu trong một bài Part 3–4, `Enter` để qua câu tiếp ở Listening.
 - **Giọng đọc lỗi giữa chừng:** app dừng lại, cho nghe tiếp từ bài đó hoặc bỏ Listening để qua Reading.
 - Cả 8 đề chưa có câu hỏi kèm biểu đồ như đề thật.
 - **Bố cục laptop:** bài đọc bên trái, câu hỏi bên phải, mỗi bên cuộn riêng. Điện thoại xếp dọc và vẫn làm được.

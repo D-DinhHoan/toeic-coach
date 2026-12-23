@@ -10,6 +10,12 @@ export const UNIT = { part1: 3, part2: 14, part3: 18, part4: 15, part5: 15, part
 export const READING_MINUTES = 37.5;
 export const PACE = { part5: 300, part6: 300, part7: 1650 };
 const NARRATOR = "M";
+export const STUDIO = {
+  W: { af_heart: "Nữ Mỹ", bf_isabella: "Nữ Anh" },
+  M: { am_fenrir: "Nam Mỹ", bm_fable: "Nam Anh" }
+};
+export const SOUND_CHECK = [{ speaker: "W", text: "This is a sound check. Can you hear me clearly?", pause: 400 }, { speaker: "M", text: "Yes, I can hear you very well.", pause: 0 }];
+export const LISTENING_END = [{ speaker: NARRATOR, text: "This is the end of the Listening test. Turn to Part 5.", pause: 0 }];
 const TALKS = { Conversation: "conversation", Voicemail: "telephone message", Announcement: "announcement", Meeting: "excerpt from a meeting", "News report": "news report", Speech: "speech" };
 const WEAK_PART = { min: 3, rate: 0.7 };
 const WEAK_FIXED = 2;
@@ -62,12 +68,20 @@ export function examScript({ item, part, opens, questions }) {
   const say = (text, pause = 700) => ({ speaker: NARRATOR, text, pause });
   const [first, final] = [questions[0].n, questions.at(-1).n];
   const intro = opens ? [say(`Part ${part.slice(-1)}.`, 1200)] : [];
-  const wait = (lines, pause) => [...lines.slice(0, -1), { ...lines.at(-1), pause }];
+  const wait = (lines, pause) => lines.map((line, i) => ({ ...line, pause: i === lines.length - 1 ? pause : line.pause }));
   if (part === "part1") return [...intro, say(`Number ${first}. Look at the picture.`, 1200), ...wait(item.choices.map((c, i) => ({ speaker: item.speakers[0], text: `${"ABCD"[i]}. ${c}`, pause: 700 })), 5000)];
   if (part === "part2") return [...intro, say(`Number ${first}.`), ...wait(scriptFor(item), 5000)];
   const people = item.speakers.length > 2 ? " with three speakers" : "";
   return [...intro, say(`Questions ${first} through ${final} refer to the following ${TALKS[item.label] || "talk"}${people}.`, 1200), ...wait(scriptFor(item), 1500),
-    ...questions.map((q) => ({ ...say(`Number ${q.n}. ${q.prompt}`, 8000), n: q.n }))];
+    ...questions.flatMap((q) => [{ ...say(`Number ${q.n}.`, 300), n: q.n }, { ...say(q.prompt, 8000), n: q.n }])];
+}
+
+export function skipTo(lines, at, blanks, resting) {
+  if (!blanks) return lines.length;
+  const asked = lines[at].n;
+  if (!asked) return resting && at === lines.length - 1 ? lines.length : null;
+  const next = lines.findIndex((line) => line.n > asked);
+  return next < 0 ? lines.length : next;
 }
 
 export function submitDraft(draft, device, now = Date.now()) {
