@@ -2,6 +2,7 @@ import { LISTENING, LISTENING_END, PACE, READING_MINUTES, SOUND_CHECK, STUDIO, c
 import { castVoices, clipKey, lineMs, play, readPack } from "../speech.js";
 import { saveLocal } from "../state.js";
 import { weightForRate } from "../mastery.js";
+import { slide } from "../motion.js";
 import { arrow, choiceList, docText, escapeHtml, paragraphs, rich, sentence } from "./reading.js";
 import { ERROR_VI, LABEL_VI, loadSettings, part2Choices, transcript, voiceOptions, voices } from "./listening.js";
 
@@ -260,6 +261,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
     const texts = ["part6", "part7"].includes(entry.part);
     const list = phase();
     const cur = entry.questions.find((q) => q.n === draft.cur);
+    const back = shown && items.indexOf(entry) < items.indexOf(shown);
     shown = entry;
     $(".exam-body").className = `exam-body is-${entry.part}`;
     $(".exam-body").innerHTML = `
@@ -275,6 +277,7 @@ export function mountRoom(root, { draft, save, submit, drop }) {
         <button type="button" class="link exam-drop" data-act="drop">Bỏ bài này</button>
       </div>`;
     mark();
+    slide(root.querySelectorAll(".exam-stage > *, .exam-questions > *"), { x: back ? -28 : 28 });
   }
 
   function go(n, focus) {

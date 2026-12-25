@@ -111,6 +111,8 @@ The material is paper and ink: flat warm-white paper, near-black 1px rules, a si
 
 Motion has one job: when a view settles, the hero word's `wght` interpolates from 100 to its mastery value and the axis knob travels with it, over 0.9s on a long damped ease. Reduced motion snaps.
 
+Everything else is quick ink on still paper, 0.25–0.4s on the same ease: a tab slides in from its side while the blue nav mark travels to it; the next question enters from the right; a chosen or right answer fills with blue ink; a wrong one takes a heavy red strike that thins to 2px; explanations settle 10px upward. Paper rules never move, nothing bounces, and no input waits for motion. Shared code lives in `js/motion.js` and the keyframes above the reduced-motion block in `css/style.css`.
+
 **Key Characteristics:**
 - Variable-font axes as data: `wght` from mastery, `wdth` from word length, `opsz` from size.
 - Paper, ink and one blue; red only for a struck wrong meaning.

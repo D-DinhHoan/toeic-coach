@@ -2,6 +2,7 @@ import { addDays } from "../srs.js";
 import { buildLog, dayInfo, dayStatus, monthSummary } from "../daylog.js";
 import { partName } from "../report.js";
 import { escapeHtml } from "./reading.js";
+import { slide } from "../motion.js";
 
 const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 const WEEKDAY_VI = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
@@ -99,7 +100,9 @@ export function wireCalendar(root, { state, today }) {
       month = step.dataset.month;
       const lastDay = addDays(`${addDays(`${month}-28`, 7).slice(0, 7)}-01`, -1);
       selected = lastDay < today ? lastDay : today;
-      draw(step.classList.contains("prev") ? ".cal-step.prev" : ".cal-step:not(.prev)");
+      const back = step.classList.contains("prev");
+      draw(back ? ".cal-step.prev" : ".cal-step:not(.prev)");
+      slide(section.querySelectorAll(".cal-grid, .cal-detail"), { x: back ? -24 : 24 });
     }
   });
   section.addEventListener("keydown", (event) => {

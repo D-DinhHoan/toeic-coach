@@ -4,6 +4,7 @@ import { weakestTag, tagIndex } from "../quick.js";
 import { castVoices, play } from "../speech.js";
 import { loadLocal } from "../state.js";
 import { escapeHtml, rich, arrow, sentence, choiceList, TAG_VI } from "./reading.js";
+import { nextQuestion } from "../motion.js";
 
 const synth = globalThis.speechSynthesis;
 const KIND_VI = { choose: "Chọn đáp án", type: "Gõ dạng đúng", fix: "Tìm và sửa lỗi" };
@@ -235,13 +236,17 @@ export function mountGrammar(root, { id, run, content, attempts, device, onSave 
 
   function act(action, value) {
     if (action === "play") return speak(lesson.examples[value].en);
-    if (action === "again") return startRun();
+    if (action === "again") {
+      startRun();
+      return nextQuestion(root);
+    }
     const q = queue[index];
     if (!q) return;
     if (action === "next" && results[index]) {
       index += 1;
       slot = null;
-      return enter();
+      enter();
+      return nextQuestion(root);
     }
     if (results[index]) return;
     if (action === "pick" && q.choices?.[value]) submit({ index: value });

@@ -1,6 +1,7 @@
 import { weightForBox, widthForWord } from "../mastery.js";
 import { buildSession, nextReview } from "../srs.js";
 import { buildChoices, needsChoice, summarize } from "../review.js";
+import { nextQuestion } from "../motion.js";
 
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 const arrow = `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`;
@@ -140,6 +141,7 @@ export function mountReview(root, { deck, cards, today, config, startId, onSave 
     picked = null;
     busy = false;
     draw();
+    nextQuestion(root);
     root.querySelector("button, .primary")?.focus({ preventScroll: true });
   }
 

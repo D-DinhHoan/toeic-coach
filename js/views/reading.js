@@ -1,6 +1,7 @@
 import { weightForRate, widthForWord } from "../mastery.js";
 import { buildSet, partStats, makeAttempt, passageAttempts, flatten, translateStats, GRADED_PARTS } from "../practice.js";
 import { lessonForQuestion } from "../grammar.js";
+import { nextQuestion } from "../motion.js";
 
 export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 export const rich = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
@@ -262,6 +263,7 @@ export function mountReading(root, { part, focus, content, attempts, device, onS
       picked = null;
       draw();
       if (!samePassage) window.scrollTo(0, 0);
+      nextQuestion(root, samePassage ? ".quiz-panel > *" : undefined);
       root.querySelector(".choices button, .primary")?.focus({ preventScroll: true });
     }
     if (action === "again") {
@@ -271,6 +273,7 @@ export function mountReading(root, { part, focus, content, attempts, device, onS
       index = 0;
       draw();
       window.scrollTo(0, 0);
+      nextQuestion(root);
     }
   }
 

@@ -3,6 +3,7 @@ import { buildSet, makeTranslation, gradedAttempt, translationQueue, translateSt
 import { gradeAnswer, isOllamaReady, warmUp } from "../grader.js";
 import { TAG_VI, escapeHtml, rich, arrow } from "./reading.js";
 import { WRITING } from "./writing.js";
+import { nextQuestion } from "../motion.js";
 
 const SET_SIZE = 5;
 const mean = (ai) => Math.round(((ai.vocab + ai.grammar + ai.context) / 3) * 10) / 10;
@@ -217,6 +218,7 @@ function mountPractice(root, { mode, items, attempts, device, config, onSave }) 
       index += 1;
       draw();
       window.scrollTo(0, 0);
+      nextQuestion(root);
       root.querySelector("#tr-input")?.focus({ preventScroll: true });
     }
     if (action === "again") {
@@ -225,6 +227,7 @@ function mountPractice(root, { mode, items, attempts, device, config, onSave }) 
       index = 0;
       draw();
       window.scrollTo(0, 0);
+      nextQuestion(root);
     }
   }
 

@@ -3,6 +3,7 @@ import { buildSet, partStats, makeAttempt, passageAttempts, flatten } from "../p
 import { loadLocal, saveLocal } from "../state.js";
 import { RATES, englishVoices, castVoices, scriptFor, play } from "../speech.js";
 import { TAG_VI, escapeHtml, rich, arrow, choiceList, filledGap, focusPool, focusLabel } from "./reading.js";
+import { nextQuestion } from "../motion.js";
 
 const PARTS = {
   part2: { title: "Part 2", size: 10, cta: "Nghe 10 câu", time: "~5 phút", desc: "Nghe một câu hỏi và ba câu đáp, chọn câu đáp hợp lý. Giống đề thật: không in chữ, chỉ có A, B, C." },
@@ -348,6 +349,7 @@ export function mountListening(root, { part, focus, content, attempts, device, o
       draw();
       if (!sameItem) window.scrollTo(0, 0);
       if (!sameItem && queue[index] && canAutoplay()) startPlay();
+      nextQuestion(root, sameItem ? ".quiz-panel > *" : undefined);
       root.querySelector(".choices button, .primary")?.focus({ preventScroll: true });
     }
     if (action === "again") {
@@ -361,6 +363,7 @@ export function mountListening(root, { part, focus, content, attempts, device, o
       draw();
       window.scrollTo(0, 0);
       if (canAutoplay()) startPlay();
+      nextQuestion(root);
     }
   }
 

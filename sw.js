@@ -10,6 +10,7 @@ const SHELL = [
   "css/style.css",
   "js/app.js",
   "js/mastery.js",
+  "js/motion.js",
   "js/state.js",
   "js/store.js",
   "js/grader.js",

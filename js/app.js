@@ -16,9 +16,12 @@ import { mountProgress } from "./views/progress.js";
 import { wireCalendar } from "./views/calendar.js";
 import { mountExam } from "./views/exam.js";
 import { mountGrammar } from "./views/grammar.js";
+import { slide } from "./motion.js";
 
 const config = self.APP_CONFIG;
 const view = document.getElementById("view");
+const nav = document.querySelector(".nav");
+const tabs = [...nav.querySelectorAll("a")].map((link) => link.dataset.route);
 const today = todayIso();
 const isDemo = new URLSearchParams(location.search).has("demo");
 const device = matchMedia("(min-width: 1024px)").matches ? "laptop" : "phone";
@@ -76,6 +79,7 @@ function render() {
     if (link.dataset.route === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
+  if (tabs.includes(route)) nav.style.setProperty("--at", tabs.indexOf(route));
   if (waiting) {
     view.innerHTML = waiting;
   } else if (route === "quick") {
@@ -110,6 +114,18 @@ function render() {
   }
   const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent || (route === "exam" && "Thi thử");
   document.title = route === "quick" || !label ? config.APP_NAME : `${label} · ${config.APP_NAME}`;
+}
+
+const place = () => {
+  const tab = tabs.indexOf(parseRoute().route);
+  return { tab: tab < 0 ? 0.5 : tab, depth: location.hash.split("/").length };
+};
+let here = place();
+function slidePage() {
+  const from = here;
+  here = place();
+  const step = 24 * (Math.sign(here.tab - from.tab || here.depth - from.depth) || 1);
+  slide(view.children, here.tab !== from.tab && device === "laptop" ? { y: step } : { x: step });
 }
 
 let warmed = false;
@@ -195,7 +211,7 @@ async function start() {
   warmIfPending();
   if (account.status === "loading") connectStore();
   document.addEventListener("visibilitychange", () => { if (!document.hidden && ![...view.querySelectorAll("textarea")].some((box) => box.value.trim())) reloadIfNewDay(); });
-  window.addEventListener("hashchange", () => { if (reloadIfNewDay()) return; render(); view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", () => { if (reloadIfNewDay()) return; render(); view.focus({ preventScroll: true }); window.scrollTo(0, 0); slidePage(); });
   let resizeTimer;
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => fitCells(view), 150); });
 }

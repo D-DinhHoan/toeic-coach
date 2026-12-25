@@ -4,6 +4,7 @@ import { shuffle } from "../review.js";
 import { castVoices, play } from "../speech.js";
 import { loadLocal } from "../state.js";
 import { escapeHtml, arrow } from "./reading.js";
+import { nextQuestion } from "../motion.js";
 
 const synth = globalThis.speechSynthesis;
 const MODE_VI = { listen: "Nghe → chọn nghĩa", type: "Nghĩa → gõ từ", cloze: "Câu khuyết từ" };
@@ -181,10 +182,12 @@ export function mountDrill(root, { deck, cards, today, onSave, onAnswer }) {
       index += 1;
       stop?.();
       enterTask();
+      nextQuestion(root);
     }
     if (action === "again") {
       startRound();
       enterTask();
+      nextQuestion(root);
     }
   }
 
