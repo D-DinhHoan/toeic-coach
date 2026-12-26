@@ -76,6 +76,9 @@ Chi tiết từng task (tiêu chí đạt, cách kiểm tra, file sẽ sửa) n�
 - [x] T27: Khung dữ liệu, giao diện và chỗ nối
 - [x] T28: 16 bài học, 192 câu
 
+### Phase 8: Giao diện (spec/SPEC-look.md)
+- [x] T31: Tùy chỉnh giao diện cho cả app
+
 ## Risks and Mitigations
 
 | Rủi ro | Mức | Cách xử lý |

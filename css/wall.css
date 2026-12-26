@@ -1,0 +1,35 @@
+html[data-look] { background: var(--base); }
+html[data-look] body { background: none; }
+
+.wall { --x: .5; --y: .5; position: fixed; inset: 0; z-index: -1; overflow: hidden; contain: strict; pointer-events: none; background: var(--base); }
+.wall > *, .wall-aurora, .wall-media { position: absolute; inset: 0; }
+.wall > .wall-scene { inset: -4%; transition: transform .6s ease-out; }
+.wall.motion .wall-scene { transform: translate(calc((.5 - var(--x)) * 2.5%), calc((.5 - var(--y)) * 2.5%)); }
+
+.wall-aurora { opacity: .4; }
+html[data-look="light"] .wall-aurora { opacity: .45; }
+.wall.pictured .wall-aurora { display: none; }
+.wall-aurora i { position: absolute; width: 110vmax; height: 110vmax; background: radial-gradient(closest-side, var(--c), transparent); animation: wall-drift 26s ease-in-out infinite alternate paused; }
+.wall-aurora i:nth-child(1) { --c: var(--c1); left: -35%; top: -60%; }
+.wall-aurora i:nth-child(2) { --c: var(--c2); right: -35%; bottom: -65%; animation-duration: 34s; animation-direction: alternate-reverse; }
+.wall-aurora i:nth-child(3) { --c: color-mix(in srgb, var(--c1), var(--c2)); left: 0; top: 0; opacity: .4; animation-duration: 19s; }
+
+.wall-media { inset: calc(var(--blur) * -2); filter: blur(var(--blur)); }
+.wall-media > * { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.wall-media img { animation: wall-zoom 40s ease-in-out infinite alternate paused; }
+.wall.motion :is(i, img) { animation-play-state: running; }
+
+.wall > .wall-light {
+  inset: calc(50% - var(--light-size)) auto auto calc(50% - var(--light-size)); width: calc(var(--light-size) * 2); aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c2) 25%, transparent), transparent);
+  mix-blend-mode: screen;
+  transform: translate(calc((var(--x) - .5) * 100vw), calc((var(--y) - .5) * 100vh));
+  transition: transform var(--light-lag) ease-out;
+}
+html[data-look="light"] .wall-light { background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 25%, transparent), transparent); mix-blend-mode: normal; }
+.wall-dim { background: var(--base); opacity: var(--dim); }
+.wall canvas { width: 100%; height: 100%; }
+
+@media (hover: none) { .wall-light { display: none; } }
+@keyframes wall-drift { to { transform: translate(22vw, 16vh) scale(1.25); } }
+@keyframes wall-zoom { to { transform: scale(1.1); } }

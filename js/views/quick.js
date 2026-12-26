@@ -168,6 +168,6 @@ export function settleQuick(root) {
   document.fonts.ready.then(() => fitCells(root));
   requestAnimationFrame(() => requestAnimationFrame(() => {
     hero.style.setProperty("--w", hero.dataset.weight);
-    root.querySelector(".axis .track").style.setProperty("--p", hero.dataset.progress);
+    root.querySelector(".axis .track")?.style.setProperty("--p", hero.dataset.progress);
   }));
 }

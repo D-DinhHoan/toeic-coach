@@ -12,6 +12,18 @@
 <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/wall.css">
+<link rel="stylesheet" href="css/look.css">
+<script>
+try {
+  const paint = JSON.parse(localStorage.getItem("toeic-coach-look-paint"));
+  if (paint?.mode) {
+    document.documentElement.dataset.look = paint.mode;
+    document.documentElement.style.cssText = paint.css;
+    document.querySelector('meta[name="theme-color"]').content = paint.bar;
+  }
+} catch {}
+</script>
 <script src="config.js"></script>
 <script type="module" src="js/app.js"></script>
 </head>
@@ -24,6 +36,7 @@
     <symbol id="i-grammar" viewBox="0 0 24 24"><path d="M3 18.5 8 5.5l5 13M4.8 14h6.4M16 21.5h5M18.5 18.5v-9M16 9.5h5"/></symbol>
     <symbol id="i-listening" viewBox="0 0 24 24"><path d="M3.5 15v-3a8.5 8.5 0 0 1 17 0v3"/><rect x="3.5" y="14.5" width="4" height="6" rx="1"/><rect x="16.5" y="14.5" width="4" height="6" rx="1"/></symbol>
     <symbol id="i-progress" viewBox="0 0 24 24"><path d="M3 20.5h18M6.5 16.5v-4M11.5 16.5v-9M16.5 16.5v-6M21 3.5l-4.5 3.5-5-2.5-5 3"/></symbol>
+    <symbol id="i-look" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.6 0 2.2-1 1.8-2.2-.5-1.5.4-2.8 2-2.8h1.7a3 3 0 0 0 3-3c0-5-3.8-9-8.5-9z"/><path d="M7.5 12.5v.01M9.5 8.5v.01M14.5 8v.01"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
@@ -33,6 +46,7 @@
   <header class="top">
     <a class="brand" href="#/quick">Juan's TOEIC Coach</a>
     <span class="mono countdown" id="countdown"></span>
+    <a class="look-open" href="#/look" data-route="look" aria-label="Giao diện" title="Giao diện"><svg><use href="#i-look"/></svg></a>
   </header>
   <nav class="nav" aria-label="Điều hướng chính">
     <a href="#/quick" data-route="quick"><svg><use href="#i-quick"/></svg><span>Học nhanh</span></a>

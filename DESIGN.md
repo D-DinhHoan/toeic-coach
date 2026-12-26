@@ -140,7 +140,9 @@ A specimen-sheet palette: warm paper, near-black ink, one saturated foundry blue
 - **Muted Steel** (muted): scrollbar thumb only.
 
 ### Named Rules
-**The One Blue Rule.** Foundry Blue is the only accent; anything interactive or progressing is blue, nothing decorative is.
+**The Two Worlds Rule.** The paper world above is the base and must stay intact when the custom look is off. With `html[data-look]` on, `js/look.js` rewrites the same variables from the two colors the user picked: main and the nav become edge-to-edge sheets of glass over a wallpaper, split by the same 1px line, with no gaps or rounded corners; guide lines go away, text sits directly on the sheet. Accent, secondary text and glass opacity are computed for at least 4.5:1, so never hard-code a color, never set opacity on text, and use `--on-blue`, `--on-ink`, `--knock`, `--bar`, `--line`, `--hint` instead of reusing `--paper` or `--ink` for those jobs. No effects in the exam room.
+
+**The One Blue Rule.** Foundry Blue is the only accent of the paper world; anything interactive or progressing is blue, nothing decorative is.
 
 **The Red Strike Rule.** Red appears only as a struck-through wrong meaning. It is never a warning color, badge or button.
 

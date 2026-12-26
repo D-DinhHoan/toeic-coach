@@ -72,7 +72,7 @@ export function calendarHtml(log, today, month, selected) {
     <p class="mono cal-sum">Đạt <b>${sum.met}</b> · có học ${sum.partial} · bỏ <b>${sum.missed}</b>${sum.counted ? ` / ${sum.counted} ngày` : ""}</p>
     <ol class="cal-week mono" aria-hidden="true">${WEEKDAYS.map((w) => `<li>${w}</li>`).join("")}</ol>
     <ul class="cal-grid" aria-label="Lịch tháng ${Number(month.slice(5))}">${cells.join("")}</ul>
-    <p class="mono cal-key"><span class="k-met">Gạch xanh = đạt</span><span class="k-missed">Viền đứt = bỏ</span><span>Số càng đậm, học càng nhiều</span></p>
+    <p class="mono cal-key"><span class="k-met">Gạch dưới = đạt</span><span class="k-missed">Viền đứt = bỏ</span><span>Số càng đậm, học càng nhiều</span></p>
     <div class="cal-detail" aria-live="polite" aria-labelledby="cal-detail-title">${detailView(log, selected, today)}</div>`;
 }
 

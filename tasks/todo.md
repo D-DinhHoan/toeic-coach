@@ -333,6 +333,18 @@ Spec: `spec/SPEC-drill.md`.
 - **File:** `js/speech.js`, `js/exam.js`, `js/views/examroom.js`, `css/style.css`, `scripts/exam-audio.py`, `scripts/exam-lines.mjs`, `scripts/letters/`
 - **Phụ thuộc:** T29. **Cỡ:** M
 
+## Phase 8: Giao diện (spec/SPEC-look.md)
+
+### T31: Tùy chỉnh giao diện cho cả app ✅
+- **Tiêu chí đạt:**
+  - [x] Trang `#/look`: bật tắt, nền tối hoặc sáng, 24 bộ màu, 2 màu riêng, ảnh hoặc video, 5 hiệu ứng, các thanh chỉnh, về mặc định.
+  - [x] Tương phản chữ từ 4.5:1 với mọi bộ màu và ảnh, có test canh.
+  - [x] Tắt đi thì giống bản cũ. Phòng thi không có hiệu ứng.
+  - [x] Ảnh còn sau khi tải lại, file hỏng không làm mất ảnh cũ.
+- **Kiểm tra:** `node --test`, Chrome ở 360, 390, 1024 và 1440px.
+- **File:** `js/look.js`, `js/wall.js`, `js/views/look.js`, `css/look.css`, `css/wall.css`, `css/style.css`, `js/app.js`, `index.html`
+- **Cỡ:** L
+
 ## Phase 7: Ngữ pháp (spec/SPEC-grammar.md)
 
 ### T27: Khung dữ liệu, giao diện và chỗ nối ✅

@@ -16,6 +16,9 @@ import { mountProgress } from "./views/progress.js";
 import { wireCalendar } from "./views/calendar.js";
 import { mountExam } from "./views/exam.js";
 import { mountGrammar } from "./views/grammar.js";
+import { mountLook } from "./views/look.js";
+import { loadLook, paintLook } from "./look.js";
+import { showWall } from "./wall.js";
 import { slide } from "./motion.js";
 
 const config = self.APP_CONFIG;
@@ -32,7 +35,7 @@ let unmount = null;
 
 function parseRoute() {
   const [route, param, focus] = location.hash.replace(/^#\/?/, "").split("/");
-  return { route: ["quick", "review", "reading", "listening", "progress", "exam", "grammar"].includes(route) ? route : "quick", param, focus };
+  return { route: ["quick", "review", "reading", "listening", "progress", "exam", "grammar", "look"].includes(route) ? route : "quick", param, focus };
 }
 
 function persist(kind, id, data) {
@@ -54,15 +57,17 @@ function checkCleared() {
 }
 
 function waitingView(route, param) {
-  if (route === "exam" && param === "run") return "";
+  if (inRoom(route, param)) return "";
   if (account.status === "loading" && ["review", "exam"].includes(route)) return `<section class="soon"><p role="status">Đang tải tiến độ của bạn…</p></section>`;
-  if (account.status === "failed" && !["reading", "listening", "grammar"].includes(route)) {
+  if (account.status === "failed" && !["reading", "listening", "grammar", "look"].includes(route)) {
     return `<section class="soon"><h1>Chưa tải được tiến độ</h1>
       <p>Tiến độ của bạn vẫn an toàn trên tài khoản. App tạm khóa Ôn thẻ để không ghi đè lên nó. Kiểm tra mạng rồi tải lại nha. Trong lúc chờ, bạn vẫn làm được Ngữ pháp, Reading và Listening.</p>
       <button type="button" class="secondary" data-action="reload">Tải lại</button></section>`;
   }
   return "";
 }
+
+const inRoom = (route, param) => route === "exam" && param === "run";
 
 function reloadIfNewDay() {
   if (todayIso() === today || parseRoute().route === "exam") return false;
@@ -75,7 +80,8 @@ function render() {
   unmount?.();
   unmount = null;
   const waiting = waitingView(route, param);
-  document.querySelectorAll(".nav a").forEach((link) => {
+  showWall(loadLook(), { calm: inRoom(route, param) });
+  document.querySelectorAll("[data-route]").forEach((link) => {
     if (link.dataset.route === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
@@ -104,6 +110,8 @@ function render() {
     unmount = mountGrammar(view, { id: param, run: focus === "run", content, attempts: state.attempts, device, onSave: (id, attempt) => persist("attempts", id, attempt) });
   } else if (route === "exam") {
     unmount = mountExam(view, { id: param, exams: state.exams, content, device, demo: state.demo, onSave: (id, exam) => persist("exams", id, exam) });
+  } else if (route === "look") {
+    unmount = mountLook(view);
   } else if (route === "progress") {
     const push = { supported: account.status === "signed-in" && "Notification" in window && "PushManager" in window, on: Boolean(loadLocal("push").on) && globalThis.Notification?.permission === "granted" };
     unmount = mountProgress(view, { content, state, today, config, account, push, onPush: async (on) => {
@@ -112,7 +120,7 @@ function render() {
       return result;
     } });
   }
-  const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent || (route === "exam" && "Thi thử");
+  const label = document.querySelector(`.nav a[data-route="${route}"] span`)?.textContent || { exam: "Thi thử", look: "Giao diện" }[route];
   document.title = route === "quick" || !label ? config.APP_NAME : `${label} · ${config.APP_NAME}`;
 }
 
@@ -175,7 +183,7 @@ async function connectStore() {
     account = { status: "signed-in", uid: user.uid, name: user.displayName || user.email, days: Math.max(1, Object.keys(progress.days).length), online: navigator.onLine };
     checkCleared();
     const { route, param } = parseRoute();
-    if (!["reading", "listening", "grammar"].includes(route) && !(route === "exam" && param === "run") || !param) render();
+    if (!["reading", "listening", "grammar", "look"].includes(route) && !inRoom(route, param) || !param) render();
   });
 }
 
@@ -222,4 +230,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
+const dress = (look) => { paintLook(look); showWall(look, { calm: inRoom(...Object.values(parseRoute())) }); };
+window.addEventListener("look", (event) => dress(event.detail));
+dress(loadLook());
 start();
